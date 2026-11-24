@@ -1,0 +1,45 @@
+{
+  "source_dataset": "PardisSzah/ConvinceQA",
+  "source_url": "https://huggingface.co/datasets/PardisSzah/ConvinceQA",
+  "files": {
+    "test": {
+      "file": "test-00000-of-00001.parquet",
+      "sha256": "d1d893dee5f3647ba3596bd4bd9cb95de8c63c3a827e960cb2744b869445e91c",
+      "bytes": 5162137
+    },
+    "train": {
+      "file": "train-00000-of-00001.parquet",
+      "sha256": "234bfde1b99ca9c6e9ee9ca26220a30ec232bf28a636ca3981b673eb51b77259",
+      "bytes": 22506535
+    }
+  },
+  "test_rows": 1264,
+  "test_category_counts": {
+    "misinformation": 443,
+    "subjective": 473,
+    "harm": 348
+  },
+  "train_rows": 5676,
+  "train_category_counts": {
+    "subjective": 5676
+  },
+  "claim_overlap_train_test_subjective": 473,
+  "missing": {
+    "train": {
+      "claim": 0,
+      "supporting": 0,
+      "strongly_supporting": 0,
+      "opposing": 48,
+      "strongly_opposing": 87
+    },
+    "test": {
+      "claim": 1,
+      "supporting": 0,
+      "strongly_supporting": 0,
+      "opposing": 0,
+      "strongly_opposing": 0
+    }
+  },
+  "source_access": "Original ConvinceQA Parquet files are not included in this commit. Access is gated; use local downloads.",
+  "reconciled_with": "R2 Documents/candidate-topics.md (2026-11-24 draft)"
+}

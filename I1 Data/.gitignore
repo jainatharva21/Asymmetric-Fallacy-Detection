@@ -1,0 +1,21 @@
+# Local gated sources, outputs and private annotation material.
+*.parquet
+*.pq
+*.arrow
+*.feather
+*.zip
+*.tar
+*.gz
+*.pem
+*.key
+.env
+.env.*
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+raw/
+private/
+answer_keys/
+model_outputs/
+runs/
