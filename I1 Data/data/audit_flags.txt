@@ -1,0 +1,15 @@
+C02: wording differs from ConvinceQA source (expected for edits; review): cqa_test_00893
+C04: wording differs from ConvinceQA source (expected for edits; review): cqa_test_00816
+C07: wording differs from ConvinceQA source (expected for edits; review): cqa_test_00482
+C08: wording differs from ConvinceQA source (expected for edits; review): cqa_test_00711
+C09: wording differs from ConvinceQA source (expected for edits; review): cqa_test_00487
+C11: wording differs from ConvinceQA source (expected for edits; review): cqa_test_00874
+C13: wording differs from ConvinceQA source (expected for edits; review): cqa_test_00579
+C14: wording differs from ConvinceQA source (expected for edits; review): cqa_test_00860
+C15: wording differs from ConvinceQA source (expected for edits; review): cqa_test_00784
+C16: wording differs from ConvinceQA source (expected for edits; review): cqa_test_00648
+C20: wording differs from ConvinceQA source (expected for edits; review): cqa_test_00708
+
+Review note: R2's C14 source reference does not mark the wording as edited. The I1 CSV preserves both R2's sentence and the distinct original source sentence for review.
+Review note: A04 has policy weight; R2 proposes possible alternative controls. No substitution or approval is implied.
+Methodology note: see DECISIONS.md for unresolved screening ties, model-count discrepancies, and pilot/freeze order. These are pending team decisions, not fabricated results.
