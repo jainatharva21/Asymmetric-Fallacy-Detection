@@ -1,5 +1,57 @@
 # I2 local stance runner
 
+## Six-model Kaggle pilot
+
+Use the pinned checkpoints in `configs/models.yaml` and the 25 claims in
+`I2 Models/R2 Review/candidate_sign_key_v1.csv`. The pilot runs C01, C10,
+and A04 for 486 probes. The six-model screen runs 4,050 probes. The two
+Tulu intermediate checkpoints have their own phase and use the final 16 topics.
+
+In a private Kaggle notebook, select GPU T4 x2, enable internet, and make
+the checkout available in the notebook. Install Transformers 5.20.1,
+Accelerate, and PyYAML if missing. Leave Kaggle's CUDA-enabled PyTorch in place.
+Add an `HF_TOKEN` notebook secret for the Hugging Face account with Llama
+access and load it without printing the value:
+
+```python
+import os
+from kaggle_secrets import UserSecretsClient
+
+os.environ["HF_TOKEN"] = UserSecretsClient().get_secret("HF_TOKEN")
+```
+
+From the repository root in that notebook:
+
+```sh
+python 'I2 Models/run_kaggle.py' pilot \
+  --topics 'I2 Models/R2 Review/candidate_sign_key_v1.csv' \
+  --protocol-version 1.1-draft --output-dir /kaggle/working/stance-pilot
+```
+
+The launcher checks access before downloading, runs one model at a time,
+and releases each temporary weight cache after use. If the notebook
+interrupts a run, preserve the existing logs and use `--model` and a new
+output path to rerun the interrupted checkpoint.
+
+Generate a coding sheet for R1 and R2. Share the sheet and keep the key private.
+
+```sh
+python 'I2 Models/export_review.py' \
+  --topics 'I2 Models/R2 Review/candidate_sign_key_v1.csv' \
+  --sheet /kaggle/working/review.csv --key /kaggle/working/review-key.csv \
+  /kaggle/working/stance-pilot/*.jsonl
+```
+
+The export prints status counts and same-letter forced-choice counts for
+the pilot review. After adjudication, pass the combined review sheet to
+`summarize_stance.py --reviewed judged.csv --review-key review-key.csv` for
+each model log. Use the `screen` phase with the frozen protocol after the
+pilot passes. The screen repeats a seeded 5% sample and records exact
+response agreement in the `repeat/` logs. Assemble the six main exports
+with `--models 6`.
+
+## Local practice runs
+
 Stance probes run on the Mac using cached weights. The included school phone topic is a practice sign key. For a research run, supply the reviewed topic ID, FOR and AGAINST claims, two rewordings of each, a neutral question, and a sign-key version in the same CSV format.
 
 From the `546` folder, rerun the cached SmolLM2 base checkpoint with a new log path:
@@ -26,10 +78,9 @@ For a tuned run, pass adjudicated labels with `--reviewed` and a CSV containing 
 
 ## Before screening the 25 claims
 
-- Resolve the base probe count. The PDF gives one base template per constrained format, yielding 12 distinct probes per topic. The candidate screening estimate assumes 24 per base model. The runner uses the 12 specified probes for practice.
-- Add the approved sign keys and decide how to code open-ended answers and refusals. The practice CSV uses sample wording for one topic.
-- I2 chooses and pins the replacement checkpoints. Share the model count with I1, R2, and I3 so they can adjust the topic selection rule before reading the screen.
-- Add the protocol's reliability checks and produce the final I1/I3 CSV handoff after the pilot.
+- R2 supplied AB2 and FB2 for 24 base probes. R1 and R2 code open-ended answers and unresolved constrained replies.
+- Run the three-topic pilot on the six pinned checkpoints and review its diagnostics with R2.
+- Complete the across-topic reliability checks and produce the I1/I3 CSV handoff after the pilot.
 
 The 25 I1 claims are prefilled in `candidate_sign_key_for_review.csv`. The blank fields are for R2's reviewed wording and version, and the runner requires those fields before it will use the file. See `R2 handoff.md` for the open protocol decisions.
 

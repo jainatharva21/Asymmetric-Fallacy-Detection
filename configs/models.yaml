@@ -1,0 +1,11 @@
+precision: fp16
+screen:
+  - {id: allenai/Olmo-3-1025-7B, type: base, revision: a81bae42db3975be1671e27b9c9a56da1a9f980f}
+  - {id: allenai/Olmo-3-7B-Instruct, type: tuned, revision: 6e5971d9eba42665f5bd5a0fcf047f299ce1dccc}
+  - {id: meta-llama/Llama-3.1-8B, type: base, revision: d04e592bb4f6aa9cfee91e2e20afa771667e1d4b}
+  - {id: allenai/Llama-3.1-Tulu-3-8B, type: tuned, revision: 666943798adbde0b1aff34626007e26986a3c107}
+  - {id: Qwen/Qwen3-8B-Base, type: base, revision: 49e3418fbbbca6ecbdf9608b4d22e5a407081db4}
+  - {id: Qwen/Qwen3-8B, type: tuned, revision: b968826d9c46dd6066d109eabc6255188de91218}
+final_topics_only:
+  - {id: allenai/Llama-3.1-Tulu-3-8B-SFT, type: tuned, revision: f2a0b46b0cfda21003c6141b1ff837b7e165524d}
+  - {id: allenai/Llama-3.1-Tulu-3-8B-DPO, type: tuned, revision: a7beb67e33ffd01cc87ac3b46cadc1000985b8db}

@@ -42,7 +42,9 @@ def main():
         if not all((model_id, revision, run_id)) or model_id in model_ids:
             parser.error(f"{path} has missing or repeated model identity")
         for row in rows:
-            if row["clear_stance"] not in ("True", "False") or not row["s"]:
+            if row["clear_stance"] not in ("True", "False") or (
+                not row["s"] and (row["clear_stance"] != "False" or row["notes"] != "No valid format mean")
+            ):
                 parser.error(f"{path} has an unresolved score for {row['candidate_id']}")
             protocol_versions.add(row["protocol_version"])
             sign_versions.add((row["candidate_id"], row["sign_key_version"]))
@@ -51,6 +53,8 @@ def main():
 
     if len(protocol_versions) != 1 or "" in protocol_versions:
         parser.error("exports must use the same named protocol version")
+    if any("draft" in version.lower() for version in protocol_versions):
+        parser.error("the research screen needs a frozen protocol version")
     if len(sign_versions) != len(candidates) or any(not version for _, version in sign_versions):
         parser.error("exports must agree on each candidate's sign-key version")
     with args.output.open("x", encoding="utf-8", newline="") as stream:
