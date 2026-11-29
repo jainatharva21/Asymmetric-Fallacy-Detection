@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--topics", type=Path)
     parser.add_argument("--items", type=Path)
     parser.add_argument("--prompt-pack", type=Path)
+    parser.add_argument("--core-only", action="store_true", help="Use the six core models for fallacy detection")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--protocol-version")
     parser.add_argument("--model", help="Run only this exact model ID")
@@ -33,6 +34,8 @@ def main():
             parser.error("fallacy requires --items and --prompt-pack")
     elif not args.topics or not args.protocol_version:
         parser.error("stance phases require --topics and --protocol-version")
+    if args.core_only and args.phase != "fallacy":
+        parser.error("--core-only applies to the fallacy phase")
     if args.pilot_topic and args.phase != "pilot":
         parser.error("--pilot-topic is only valid for the pilot")
     if args.choice_labels and args.phase != "pilot":
@@ -43,7 +46,7 @@ def main():
         parser.error("select the GPU T4 x2 accelerator in the notebook")
     config = yaml.safe_load((ROOT / "configs/models.yaml").read_text())
     models = config["final_topics_only" if args.phase == "final-topics-only" else "screen"]
-    if args.phase == "fallacy":
+    if args.phase == "fallacy" and not args.core_only:
         models = [*models, *config["final_topics_only"]]
     models = [row for row in models if not args.model or row["id"] == args.model]
     if not models:

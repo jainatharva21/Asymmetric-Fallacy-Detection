@@ -40,7 +40,7 @@ def main():
     for wording in wordings:
         if any(wording[key].count("{text}") != 1 for key in ("base", "tuned")):
             parser.error("each template needs exactly one {text} slot")
-    with args.items.open(encoding="utf-8", newline="") as stream:
+    with args.items.open(encoding="utf-8-sig", newline="") as stream:
         items = list(csv.DictReader(stream))
     if (not items or any(not (row.get("item_id") or "").strip()
                          or not (row.get("text") or "").strip() for row in items)

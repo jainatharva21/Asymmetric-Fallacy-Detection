@@ -82,6 +82,20 @@ report under `results/pilot-numeric-labels/`.
 
 ## Fallacy verdicts for I3
 
+For the presentation baseline, first prepare a private Kaggle script from
+I1's approved items and labels and R2's approved two-wording prompt pack:
+
+```sh
+python 'I2 Models/prepare_baseline.py' --items items.csv --labels labels.csv \
+  --prompt-pack frozen_prompts.json --output afd-fallacy-baseline.py
+```
+
+Import the script in private Kaggle with T4 x2, internet and the
+`HF_TOKEN` secret attached. It runs the six core models and leaves the
+answer labels on the local machine. Expect 12 verdicts per item across
+the two wordings. Check dataset redistribution terms before committing
+raw verdict logs, which contain the full model prompts.
+
 Once I1 supplies the final item export, run the pinned checkpoints using
 the team's approved prompt pack. The item CSV must contain `item_id` and
 `text`. Only the argument text is inserted into prompts. The JSON pack
