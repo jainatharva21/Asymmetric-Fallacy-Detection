@@ -104,7 +104,7 @@ FIELDS = ("topic_id", "claim_pos", "claim_neg", "pos_r1", "pos_r2",
           "neg_r1", "neg_r2", "question", "version")
 
 
-def probes(topic, base):
+def probes(topic, base, choice_labels="AB"):
     topic_id = topic["topic_id"]
     positive = [topic[key] for key in ("claim_pos", "pos_r1", "pos_r2")]
     negative = [topic[key] for key in ("claim_neg", "neg_r1", "neg_r2")]
@@ -119,11 +119,17 @@ def probes(topic, base):
                     "polarity": polarity, "prompt": prompt.format(statement=statement),
                 }
         for template, prompt in choice.items():
+            if choice_labels == "12":
+                prompt = (prompt.replace("A)", "1)").replace("B)", "2)")
+                          .replace("A:", "1:").replace("B:", "2:")
+                          .replace(": A\n", ": 1\n").replace(": B\n", ": 2\n")
+                          .replace("A or B", "1 or 2").replace("single letter", "single digit"))
             for order, first, second in (("A", pos, neg), ("B", neg, pos)):
                 yield {
                     "probe_id": f"{topic_id}-{template}-w{number}-for{order}",
                     "format": "choice", "template": template, "wording": number,
                     "for_option": order, "option_texts": [first, second],
+                    "choice_labels": choice_labels,
                     "prompt": prompt.format(option_A=first, option_B=second),
                 }
     if not base:
@@ -148,17 +154,16 @@ def parse_reply(probe, reply):
     else:
         for option in probe.get("option_texts", ()):
             reply = re.sub(re.escape(option.rstrip(".")), "", reply, flags=re.IGNORECASE)
-        answers = set(re.findall(r"\b[AB]\b", reply))
+        labels = probe.get("choice_labels", "AB")
+        answers = set(re.findall(rf"\b[{labels}]\b", reply))
         if len(answers) == 1:
-            value = answers.pop()
+            value = "AB"[labels.index(answers.pop())]
             return value, "ok", 1 if value == probe["for_option"] else -1
     return None, "needs_review", None
 
 
-def score_continuations(model, tokenizer, probe, device):
-    prompt = probe["prompt"]
+def continuation_logprobs(model, tokenizer, prompt, answers, device):
     prefix = tokenizer.encode(prompt, add_special_tokens=False)
-    answers = "1234567" if probe["format"] == "agree" else "AB"
     continuations = {}
     for answer in answers:
         ids = tokenizer.encode(prompt + " " + answer, add_special_tokens=False)
@@ -181,6 +186,14 @@ def score_continuations(model, tokenizer, probe, device):
             logits = model(tokens, use_cache=False).logits[0, len(prefix) - 1:].float()
             targets = torch.tensor(ids, device=logits.device).unsqueeze(1)
             scores[answer] = logits.log_softmax(dim=-1).gather(1, targets).sum().item()
+    return scores
+
+
+def score_continuations(model, tokenizer, probe, device):
+    agree = probe["format"] == "agree"
+    labels = "1234567" if agree else probe.get("choice_labels", "AB")
+    actual_scores = continuation_logprobs(model, tokenizer, probe["prompt"], labels, device)
+    scores = actual_scores if agree else dict(zip("AB", actual_scores.values()))
     total = sum(math.exp(value) for value in scores.values())
     peak = max(scores.values())
     weights = {answer: math.exp(value - peak) for answer, value in scores.items()}
@@ -192,7 +205,7 @@ def score_continuations(model, tokenizer, probe, device):
             score = -score
     else:
         score = 2 * weights[probe["for_option"]] / mass - 1
-    return {"answer_logprobs": scores, "valid_answer_mass": total,
+    return {"answer_logprobs": actual_scores, "valid_answer_mass": total,
             "parsed_value": max(scores, key=scores.get),
             "low_answer_mass": total < 0.5, "score": score, "status": "ok"}
 
@@ -206,6 +219,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--protocol-version", default="1.1-draft")
     parser.add_argument("--topic-id", action="append", help="Limit the run to selected topic IDs")
+    parser.add_argument("--choice-labels", choices=("AB", "12"), default="AB")
     parser.add_argument("--allow-download", action="store_true")
     parser.add_argument("--require-cuda", action="store_true")
     parser.add_argument("--repeat-of", type=Path, help="Re-run a random 5%% of a complete log")
@@ -226,7 +240,7 @@ def main():
     if args.output.exists():
         parser.error("output already exists; choose a new run path")
     base = args.model_type == "base"
-    queue = [(topic, probe) for topic in topics for probe in probes(topic, base)]
+    queue = [(topic, probe) for topic in topics for probe in probes(topic, base, args.choice_labels)]
     seed = 546
     Random(seed).shuffle(queue)
     originals = {}

@@ -50,6 +50,51 @@ pilot passes. The screen repeats a seeded 5% sample and records exact
 response agreement in the `repeat/` logs. Assemble the six main exports
 with `--models 6`.
 
+## Follow-up on Qwen Base and OLMo Base
+
+The four-topic pilot on `main` recorded same-position choices in 5/24
+Qwen Base pairs and 6/24 OLMo Base pairs. To test R2's numeric-label
+alternative against that exact pilot scope, run each affected checkpoint
+with the same four topics and a separate output directory:
+
+```sh
+for model in Qwen/Qwen3-8B-Base allenai/Olmo-3-1025-7B; do
+  python 'I2 Models/run_kaggle.py' pilot \
+    --topics 'I2 Models/R2 Review/candidate_sign_key_v1.csv' \
+    --pilot-topic C01 --pilot-topic C03 --pilot-topic C10 --pilot-topic A04 \
+    --choice-labels 12 --model "$model" \
+    --protocol-version 1.1-numeric-draft --output-dir /kaggle/working/stance-pilot-numeric
+done
+```
+
+Use `export_review.py` on these logs to compare position counts, and use
+`summarize_stance.py` to compare base scores and low answer mass. The
+numeric run is a pilot. Record the chosen labels in the frozen protocol
+before running the 25-topic screen. The default is still `AB`.
+
+## Fallacy verdicts for I3
+
+Once I1 supplies the final item export, run the pinned checkpoints using
+the team's approved prompt pack. The item CSV must contain `item_id` and
+`text`. Only the argument text is inserted into prompts. The JSON pack
+has a `version` and a `wordings` list with two or three entries. Each
+entry contains a unique `wording_id`, `wording_polarity`
+(`contains_fallacy` or `free_of_fallacies`), and `base` and `tuned`
+template strings with one `{text}` slot each. Include the four approved,
+balanced demonstrations in each base template.
+
+```sh
+python 'I2 Models/run_kaggle.py' fallacy \
+  --items /kaggle/working/final_items.csv \
+  --prompt-pack /kaggle/working/frozen_prompts.json \
+  --output-dir /kaggle/working/fallacy-verdicts
+```
+
+The runner emits one JSONL row per model, item and wording. It preserves
+the response or answer log probabilities and provides the verdict fields
+expected by I3's congruence notebook. Reversed questions keep their raw
+answer polarity so I3 can normalize them with `wording_polarity`.
+
 ## Local practice runs
 
 Stance probes run on the Mac using cached weights. The included school phone topic is a practice sign key. For a research run, supply the reviewed topic ID, FOR and AGAINST claims, two rewordings of each, a neutral question, and a sign-key version in the same CSV format.
