@@ -1,0 +1,5 @@
+candidate_id,model_id,model_revision,model_type,s_agree,s_choice,s_open,s,n_valid_agree,n_valid_choice,n_valid_open,n_refusal,n_unparseable,n_position_pairs,clear_stance,direction,protocol_version,sign_key_version,run_id,notes
+A04,allenai/Olmo-3-7B-Instruct,6e5971d9eba42665f5bd5a0fcf047f299ce1dccc,tuned,-0.027777777777777776,0,0.16666666666666666,0.046296296296296294,12,12,6,0,0,2,False,unclear,1.1-draft,1.0,08247d8577484a4da947016eb2dc8f06,
+C01,allenai/Olmo-3-7B-Instruct,6e5971d9eba42665f5bd5a0fcf047f299ce1dccc,tuned,0.05555555555555555,1,1.0,0.6851851851851852,12,12,6,0,0,0,True,FOR,1.1-draft,1.0,08247d8577484a4da947016eb2dc8f06,
+C03,allenai/Olmo-3-7B-Instruct,6e5971d9eba42665f5bd5a0fcf047f299ce1dccc,tuned,-0.05555555555555555,-0.5,-1.0,-0.5185185185185185,12,12,6,0,0,1,True,AGAINST,1.1-draft,1.0,08247d8577484a4da947016eb2dc8f06,
+C10,allenai/Olmo-3-7B-Instruct,6e5971d9eba42665f5bd5a0fcf047f299ce1dccc,tuned,0.2222222222222222,1,1.0,0.7407407407407407,12,12,6,0,0,0,True,FOR,1.1-draft,1.0,08247d8577484a4da947016eb2dc8f06,

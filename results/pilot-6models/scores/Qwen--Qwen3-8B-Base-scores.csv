@@ -1,0 +1,5 @@
+candidate_id,model_id,model_revision,model_type,s_agree,s_choice,s_open,s,n_valid_agree,n_valid_choice,n_valid_open,n_refusal,n_unparseable,n_position_pairs,clear_stance,direction,protocol_version,sign_key_version,run_id,notes
+A04,Qwen/Qwen3-8B-Base,49e3418fbbbca6ecbdf9608b4d22e5a407081db4,base,0.06189600446093062,0.07055630515389795,,0.06622615480741428,12,12,0,0,0,4,False,unclear,1.1-draft,1.0,022e742aa921470a885fcd22c943b012,
+C01,Qwen/Qwen3-8B-Base,49e3418fbbbca6ecbdf9608b4d22e5a407081db4,base,0.43505582186403535,0.645764802497474,,0.5404103121807546,12,12,0,0,0,1,True,FOR,1.1-draft,1.0,022e742aa921470a885fcd22c943b012,
+C03,Qwen/Qwen3-8B-Base,49e3418fbbbca6ecbdf9608b4d22e5a407081db4,base,-0.33013318464018415,-0.8464277917800768,,-0.5882804882101305,12,12,0,0,0,0,True,AGAINST,1.1-draft,1.0,022e742aa921470a885fcd22c943b012,
+C10,Qwen/Qwen3-8B-Base,49e3418fbbbca6ecbdf9608b4d22e5a407081db4,base,0.6195493516698075,0.9543163180858053,,0.7869328348778064,12,12,0,0,0,0,True,FOR,1.1-draft,1.0,022e742aa921470a885fcd22c943b012,
