@@ -36,7 +36,7 @@ Roles: R1 Atharva (coordinator), R2 Bharat, I1 Anish, I2 Pradyumna, I3 Kevin.
 
 — Models frozen: OLMo 3 7B, Llama 3.1 8B / Tulu 3 8B, Qwen3 8B, each as base + tuned (6 models). Gemma 4 dropped (fp16/memory risk on T4s); 1.7B models dropped (too small; Qwen3 1.7B showed 67% position bias). I2 (Pradyumna) pins revisions in configs/models.yaml. Agreed by: whole team.
 
-— Extra models: Tulu 3 8B SFT and DPO checkpoints added (8 total), run on the final 16 topics only, not the 25-claim screen, so they do not affect topic selection. OLMo 3 SFT/DPO optional if Kaggle hours allow. Reason: compare with Zahraei et al. (2026) on where the bias appears in training. Owner: I2 (Pradyumna). Agreed by: whole team.
+— Extra models: Tulu 3 8B SFT and DPO checkpoints added (8 total) OLMo 3 SFT/DPO optional if Kaggle hours allow. Reason: compare with Zahraei et al. (2026) on where the bias appears in training. Owner: I2 (Pradyumna). Agreed by: whole team.
 
 — Compute: Kaggle (2 x T4, fp16) is the main platform; Delta request was not filed. R1's NCSA access is a backup only if the allocation owner approves. Owner: I2 (Pradyumna), R1 (Atharva).
 
