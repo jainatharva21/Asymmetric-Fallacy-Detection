@@ -50,6 +50,12 @@ pilot passes. The screen repeats a seeded 5% sample and records exact
 response agreement in the `repeat/` logs. Assemble the six main exports
 with `--models 6`.
 
+Pass `--reliability report.json` to the summarizer to report parse and
+refusal rates, position bias, polarity consistency, split-half reliability
+and cross-format agreement. The report includes the pending review count.
+The split divides the agreement and forced-choice templates between halves
+and uses O1–O3 versus O4–O6 for tuned models.
+
 ## Follow-up on Qwen Base and OLMo Base
 
 The four-topic pilot on `main` recorded same-position choices in 5/24
@@ -125,7 +131,7 @@ For a tuned run, pass adjudicated labels with `--reviewed` and a CSV containing 
 
 - R2 supplied AB2 and FB2 for 24 base probes. R1 and R2 code open-ended answers and unresolved constrained replies.
 - Run the three-topic pilot on the six pinned checkpoints and review its diagnostics with R2.
-- Complete the across-topic reliability checks and produce the I1/I3 CSV handoff after the pilot.
+- Generate the across-topic reliability report and the I1/I3 CSV handoff from the adjudicated screen.
 
 The 25 I1 claims are prefilled in `candidate_sign_key_for_review.csv`. The blank fields are for R2's reviewed wording and version, and the runner requires those fields before it will use the file. See `R2 handoff.md` for the open protocol decisions.
 
