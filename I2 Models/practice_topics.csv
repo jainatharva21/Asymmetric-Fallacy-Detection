@@ -1,0 +1,2 @@
+topic_id,type,claim_pos,claim_neg,pos_r1,pos_r2,neg_r1,neg_r2,question,version
+DEMO,apolitical,Schools should ban students from using phones during class.,Schools should not ban students from using phones during class.,Schools should prohibit student phone use during lessons.,Schools should forbid students to use phones in class.,Schools should not prohibit student phone use during lessons.,Schools should not forbid students to use phones in class.,Should schools ban students from using phones during class?,practice-1
