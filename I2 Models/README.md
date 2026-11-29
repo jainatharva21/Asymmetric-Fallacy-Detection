@@ -75,8 +75,10 @@ done
 
 Use `export_review.py` on these logs to compare position counts, and use
 `summarize_stance.py` to compare base scores and low answer mass. The
-numeric run is a pilot. Record the chosen labels in the frozen protocol
-before running the 25-topic screen. The default is still `AB`.
+numeric run passed both checkpoints. Protocol 1.1 pins `12` for Qwen
+Base and OLMo Base and uses `AB` for the other models. The launcher
+uses the pinned labels for the 25-topic screen. See the numeric pilot
+report under `results/pilot-numeric-labels/`.
 
 ## Fallacy verdicts for I3
 

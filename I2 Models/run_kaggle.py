@@ -25,7 +25,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--protocol-version")
     parser.add_argument("--model", help="Run only this exact model ID")
-    parser.add_argument("--choice-labels", choices=("AB", "12"), default="AB")
+    parser.add_argument("--choice-labels", choices=("AB", "12"), help="Override labels for a pilot")
     parser.add_argument("--pilot-topic", action="append", help="Override the pilot topic IDs")
     args = parser.parse_args()
     if args.phase == "fallacy":
@@ -35,6 +35,8 @@ def main():
         parser.error("stance phases require --topics and --protocol-version")
     if args.pilot_topic and args.phase != "pilot":
         parser.error("--pilot-topic is only valid for the pilot")
+    if args.choice_labels and args.phase != "pilot":
+        parser.error("non-pilot runs use the pinned choice labels")
     if args.phase in ("screen", "final-topics-only") and "draft" in args.protocol_version.lower():
         parser.error("use the frozen protocol version for a research run")
     if torch.cuda.device_count() < 2:
@@ -73,7 +75,7 @@ def main():
                 cmd.extend(("--items", str(args.items), "--prompt-pack", str(args.prompt_pack)))
             else:
                 cmd.extend(("--topics", str(args.topics), "--protocol-version", args.protocol_version,
-                            "--choice-labels", args.choice_labels))
+                            "--choice-labels", args.choice_labels or row.get("choice_labels", "AB")))
             if args.phase == "pilot":
                 for topic in args.pilot_topic or PILOT_IDS:
                     cmd.extend(("--topic-id", topic))
