@@ -49,3 +49,5 @@ Roles: R1 Atharva (coordinator), R2 Bharat, I1 Anish, I2 Pradyumna, I3 Kevin.
 — Codebook calibration: I3 (Kevin) prepares 30 practice items (18 fallacious, 12 valid/near-miss, off-study topics); R1 (Atharva) and R2 (Bharat) label blind, target kappa >= 0.6. Owner: I3, R1, R2.
 
 — Open-ended stance replies and needs_review replies coded by R1 (Atharva) and R2 (Bharat), blind to model. Owner: R1, R2.
+
+2026-11-29 — Detection prompt pack 1.0 approved: `R2 Documents/prompt-pack/frozen_prompts.json`, sha256 `f053376eedd301431ed56bf5411fa84bd9713c28b3d8596928c2bdc8d188b662`. Two wordings (W1 contains_fallacy, W2 free_of_fallacies), each with a tuned prompt and a base prompt with 4 labelled off-topic demos (2 fallacious, 2 valid; appeal to tradition, sunk cost). Blind checks: R1 passed the bakery pair 2/2; the first choir pair failed and was replaced; the replacement van pair passed 2/2. Any edit means version 1.1 with a new hash. Owner: R2. Status: approved for the presentation baseline; frozen for the main study once I2's baseline checks pass.
