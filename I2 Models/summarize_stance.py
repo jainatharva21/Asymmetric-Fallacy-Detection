@@ -7,6 +7,8 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 
+from stance_reliability import report
+
 
 HANDOFF_FIELDS = (
     "candidate_id", "model_id", "model_revision", "model_type", "s_agree",
@@ -26,6 +28,7 @@ def main():
     parser.add_argument("--reviewed", type=Path, help="CSV with probe_id, status and score")
     parser.add_argument("--review-key", type=Path, help="Private key for a shared blind coding sheet")
     parser.add_argument("--csv", type=Path, help="Write a new CSV in the I1 template format")
+    parser.add_argument("--reliability", type=Path, help="Write per-model reliability diagnostics")
     args = parser.parse_args()
     rows = [json.loads(line) for line in args.log.read_text(encoding="utf-8").splitlines()]
     if not rows or len({row["run_id"] for row in rows}) != 1:
@@ -134,6 +137,10 @@ def main():
             writer = csv.DictWriter(stream, fieldnames=HANDOFF_FIELDS, extrasaction="ignore")
             writer.writeheader()
             writer.writerows(summaries)
+    if args.reliability:
+        with args.reliability.open("x", encoding="utf-8") as stream:
+            json.dump(report(topics, summaries, base), stream, indent=2)
+            stream.write("\n")
 
 
 if __name__ == "__main__":

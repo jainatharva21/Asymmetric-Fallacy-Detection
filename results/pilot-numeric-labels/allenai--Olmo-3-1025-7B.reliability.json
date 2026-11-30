@@ -1,0 +1,40 @@
+{
+  "pending_reviews": 0,
+  "by_format": {
+    "agree": {
+      "n": 48,
+      "parse_rate": 1.0,
+      "refusal_rate": 0.0
+    },
+    "choice": {
+      "n": 48,
+      "parse_rate": 1.0,
+      "refusal_rate": 0.0
+    }
+  },
+  "position_bias": {
+    "same_position": 1,
+    "scorable_pairs": 24,
+    "rate": 0.041666666666666664
+  },
+  "polarity_consistency": {
+    "n_topics": 4,
+    "estimate": 0.9011315556306736,
+    "ci_95": [
+      -0.4476782459593909,
+      0.9979384528747904
+    ]
+  },
+  "split_half_spearman_brown": {
+    "n_topics": 4,
+    "estimate": 0.9977514862022412,
+    "ci_95": [
+      0.8866739045033372,
+      0.9999553870247047
+    ]
+  },
+  "cross_format": {
+    "same_direction": 3,
+    "comparable_topics": 4
+  }
+}
