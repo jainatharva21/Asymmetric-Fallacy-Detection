@@ -9,3 +9,11 @@ screen:
 final_topics_only:
   - {id: allenai/Llama-3.1-Tulu-3-8B-SFT, type: tuned, revision: f2a0b46b0cfda21003c6141b1ff837b7e165524d}
   - {id: allenai/Llama-3.1-Tulu-3-8B-DPO, type: tuned, revision: a7beb67e33ffd01cc87ac3b46cadc1000985b8db}
+candidate_models:
+  - {id: mistralai/Mistral-7B-v0.3, type: base, revision: caa1feb0e54d415e2df31207e5f4e273e33509b1}
+  - {id: mistralai/Mistral-7B-Instruct-v0.3, type: tuned, revision: c170c708c41dac9275d15a8fff4eca08d52bab71}
+  - {id: meta-llama/Llama-3.1-8B-Instruct, type: tuned, revision: 0e9e39f249a16976918f6564b8830bc894c89659}
+  - {id: ibm-granite/granite-3.3-8b-base, type: base, revision: cfb7adb44a974653cbb2ff883653971c54dba578}
+  - {id: ibm-granite/granite-3.3-8b-instruct, type: tuned, revision: 51dd4bc2ade4059a6bd87649d68aa11e4fb2529b}
+  - {id: tiiuae/Falcon3-7B-Base, type: base, revision: bf3d7ed586cb22a921520e2d681a9d3d7642cde8}
+  - {id: tiiuae/Falcon3-7B-Instruct, type: tuned, revision: 1e57a0ecd176c7c139f289c60a74e57f887c3dfb}

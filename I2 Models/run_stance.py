@@ -162,17 +162,16 @@ def parse_reply(probe, reply):
     return None, "needs_review", None
 
 
-def continuation_logprobs(model, tokenizer, prompt, answers, device):
+def continuation_logprobs(model, tokenizer, prompt, answers, device, *, separator=" ", add_bos=True):
     prefix = tokenizer.encode(prompt, add_special_tokens=False)
     continuations = {}
     for answer in answers:
-        ids = tokenizer.encode(prompt + " " + answer, add_special_tokens=False)
+        ids = tokenizer.encode(prompt + separator + answer, add_special_tokens=False)
         if ids[:len(prefix)] != prefix or len(ids) == len(prefix):
             raise ValueError(f"Tokenizer did not preserve prompt boundary for {answer!r}")
         continuations[answer] = ids[len(prefix):]
     bos = tokenizer.bos_token_id
-    default_tokens = tokenizer.encode(prompt)
-    if bos is not None and default_tokens[:1] == [bos] and prefix[:1] != [bos]:
+    if add_bos and bos is not None and prefix[:1] != [bos] and tokenizer.encode(prompt)[:1] == [bos]:
         prefix = [bos, *prefix]
     scores = {}
     if all(len(ids) == 1 for ids in continuations.values()):

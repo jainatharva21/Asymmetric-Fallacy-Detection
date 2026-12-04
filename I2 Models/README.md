@@ -160,3 +160,17 @@ python3 'I2 Models/assemble_screen.py' \
 ```
 
 The assembler checks candidate coverage, model identity, protocol and sign-key versions, and unresolved scores. Supply the approved model count if it differs from eight.
+
+## Model expansion checks
+
+See [the expansion and screen decision notes](model-expansion.md) for the pinned candidates and the proposed pre-screen tie rules. Test an individual candidate on Kaggle with the two frozen wordings and a small item CSV.
+
+```sh
+python 'I2 Models/run_kaggle.py' fallacy --core-only \
+  --model mistralai/Mistral-7B-v0.3 --tuned-logprobs \
+  --items /kaggle/working/smoke-items.csv \
+  --prompt-pack 'R2 Documents/prompt-pack/frozen_prompts.json' \
+  --output-dir /kaggle/working/candidate-verdicts
+```
+
+`--tuned-logprobs` records both the greedy text response and the exact Yes/No completion log probabilities on the same rendered chat prompt. The answer mass is the sum of the two unconditional probabilities. Compare generated-text and probability verdicts by wording and keep the original presentation baseline available for comparison.
