@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Adjudication and inter-annotator agreement scorer for CS 546 codebook calibration.
 
-Computes Cohen's kappa and raw % agreement between R1 (Atharva) and R2 (Bharat)
+Computes Cohen's kappa and raw % agreement between R1 and R2
 on fallacy presence (yes/no), fallacy type (HG, SS, FD, AH, AP, AFA, other, none),
 and side (FOR, AGAINST, unclear). Prints confusion matrices (R1 vs R2, R1 vs key,
 R2 vs key), lists every disagreement and every confidence=1 item, and checks the
