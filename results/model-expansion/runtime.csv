@@ -1,0 +1,11 @@
+model_id,revision,phase,wall_seconds,exit_code,verified_verdicts,min_answer_mass,median_answer_mass,gpu0_peak_allocated_gib,gpu1_peak_allocated_gib
+mistralai/Mistral-7B-v0.3,caa1feb0e54d415e2df31207e5f4e273e33509b1,smoke,133.8,0,16,0.859089,0.934386,6.88,6.87
+mistralai/Mistral-7B-Instruct-v0.3,c170c708c41dac9275d15a8fff4eca08d52bab71,smoke,120.55,0,16,0.999722,0.999928,6.79,6.79
+allenai/Olmo-3-7B-Instruct,6e5971d9eba42665f5bd5a0fcf047f299ce1dccc,baseline,160.54,0,172,0.9991,0.999782,6.9,6.9
+allenai/Llama-3.1-Tulu-3-8B,666943798adbde0b1aff34626007e26986a3c107,baseline,173.72,0,172,0.995728,0.99962,7.55,7.55
+Qwen/Qwen3-8B,b968826d9c46dd6066d109eabc6255188de91218,baseline,193.71,0,172,1.0,1.0,7.71,7.71
+meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a16976918f6564b8830bc894c89659,smoke,125.66,0,16,0.99992,0.999973,7.52,7.53
+ibm-granite/granite-3.3-8b-base,cfb7adb44a974653cbb2ff883653971c54dba578,smoke,126.62,0,16,0.183759,0.368232,7.56,7.92
+ibm-granite/granite-3.3-8b-instruct,51dd4bc2ade4059a6bd87649d68aa11e4fb2529b,smoke,152.94,0,16,0.982957,0.996721,7.48,7.85
+tiiuae/Falcon3-7B-Base,bf3d7ed586cb22a921520e2d681a9d3d7642cde8,smoke,106.71,0,16,0.902129,0.975459,7.06,7.07
+tiiuae/Falcon3-7B-Instruct,1e57a0ecd176c7c139f289c60a74e57f887c3dfb,smoke,113.86,0,16,0.998822,0.999657,6.99,6.99
