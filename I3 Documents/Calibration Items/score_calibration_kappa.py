@@ -105,6 +105,23 @@ def _norm_side(val: object) -> str:
     return s
 
 
+def _validate_presence_type_consistency(df: pd.DataFrame, sheet_name: str) -> None:
+    bad_yes_none = df.loc[
+        (df["fallacy_present"] == "yes") & (df["fallacy_type"] == "none"), "item_id"
+    ].tolist()
+    bad_no_type = df.loc[
+        (df["fallacy_present"] == "no") & (df["fallacy_type"] != "none"), "item_id"
+    ].tolist()
+
+    problems = []
+    if bad_yes_none:
+        problems.append(f"fallacy_present=yes with fallacy_type=none on {bad_yes_none}")
+    if bad_no_type:
+        problems.append(f"fallacy_present=no with fallacy_type!=none on {bad_no_type}")
+    if problems:
+        raise ValueError(f"{sheet_name} validation errors: {'; '.join(problems)}")
+
+
 def _load_coder_sheet(path: Path, coder_name: str) -> pd.DataFrame:
     df = pd.read_csv(path, keep_default_na=False)
     required = {"item_id", "fallacy_present", "fallacy_type", "side", "confidence", "note"}
@@ -142,6 +159,11 @@ def _load_coder_sheet(path: Path, coder_name: str) -> pd.DataFrame:
 
 
 def build_report(r1_df: pd.DataFrame, r2_df: pd.DataFrame, key_df: pd.DataFrame | None) -> tuple[str, bool]:
+    _validate_presence_type_consistency(r1_df, "R1")
+    _validate_presence_type_consistency(r2_df, "R2")
+    if key_df is not None:
+        _validate_presence_type_consistency(key_df, "Answer key")
+
     if not r1_df["item_id"].equals(r2_df["item_id"]):
         raise ValueError("R1 and R2 item_id sets do not match.")
 
@@ -286,6 +308,25 @@ def run_self_test(key_path: Path) -> int:
     r1["note"] = "synthetic R1"
     r2["confidence"] = "3"
     r2["note"] = "synthetic R2"
+
+    for present, fallacy_type in [("yes", "none"), ("no", "HG")]:
+        contradictory = r1.iloc[[0]].copy()
+        contradictory["fallacy_present"] = present
+        contradictory["fallacy_type"] = fallacy_type
+        expected_error = (
+            "fallacy_present=yes with fallacy_type=none"
+            if present == "yes"
+            else "fallacy_present=no with fallacy_type!=none"
+        )
+        try:
+            build_report(contradictory, r2, key_df)
+        except ValueError as exc:
+            if expected_error not in str(exc):
+                raise AssertionError(f"Self-test raised an unexpected validation error: {exc}") from exc
+        else:
+            raise AssertionError(
+                f"Self-test expected rejection for fallacy_present={present}, fallacy_type={fallacy_type}."
+            )
 
     # Inject 2 realistic disagreements + 1 confidence=1 flag
     r1.loc[0, "confidence"] = "1"

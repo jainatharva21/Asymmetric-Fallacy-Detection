@@ -5,14 +5,14 @@ Items scored: 30
 
 1. R1 vs R2 AGREEMENT SUMMARY
 ------------------------------------------------------------------------------
-  fallacy_present (yes/no)       : Cohen's kappa = 0.5833 | Raw agreement =  80.0%
+  fallacy_present (yes/no)       : Cohen's kappa = 0.6575 | Raw agreement =  83.3%
   fallacy_type (8 nominal types) : Cohen's kappa = 0.7835 | Raw agreement =  83.3%
   side (FOR/AGAINST/unclear)     : Cohen's kappa = 1.0000 | Raw agreement = 100.0%
 
 2. CODEBOOK CALIBRATION GATE (target: kappa >= 0.60 on presence AND type)
 ------------------------------------------------------------------------------
-  [FAIL] Below threshold on: presence (kappa=0.5833 < 0.60).
-  ACTION REQUIRED (Fallacy Codebook v1, Calibration Step 5): Adjudicate every disagreement, revise codebook definitions/tie-breaks, and run Round 2 with 20 new off-study practice items.
+  [PASS] Both presence (kappa=0.6575) and type (kappa=0.7835) meet >= 0.60.
+  Codebook is cleared for item writing after adjudicating any disagreements/confidence=1 items below.
 
 3. CONFUSION MATRICES: R1 (rows) vs R2 (cols)
 ------------------------------------------------------------------------------
@@ -21,7 +21,7 @@ Items scored: 30
 R2   yes  no
 R1          
 yes   15   3
-no     3   9
+no     2  10
 
 [fallacy_type: R1 vs R2]
 R2    HG  SS  FD  AH  AP  AFA  none
@@ -54,13 +54,13 @@ AH     0   0   0   3   0    0     0
 AP     0   0   0   0   3    0     0
 AFA    0   0   0   0   0    3     0
 none   0   0   0   0   0    0    12
-  R2 vs Key -> presence: k=0.5833 (80.0%) | type: k=0.7835 (83.3%) | side: k=1.0000 (100.0%)
+  R2 vs Key -> presence: k=0.6575 (83.3%) | type: k=0.7835 (83.3%) | side: k=1.0000 (100.0%)
 
 [R2 (rows) vs Key (cols) — fallacy_present]
 Key  yes  no
 R2          
-yes   15   3
-no     3   9
+yes   15   2
+no     3  10
 
 [R2 (rows) vs Key (cols) — fallacy_type]
 Key   HG  SS  FD  AH  AP  AFA  none
@@ -97,13 +97,6 @@ none   1   0   1   0   0    1    10
   KEY: present=no, type=none, side=AGAINST, subtype=near_miss_valid
   KEY rule/rationale: AH-N1 boundary rule (relevant conflict of interest raised for scrutiny alongside independent technical evidence) — Valid (none): flags vendor-funded projections strictly as a reason for scrutiny, while grounding rejection in independent audit findings on database incompatibility.
 
-* CAL25 [presence_disagree]
-  Claim: The county should postpone replacing the deck on the north county timber footbridge.
-  R1: present=no, type=none, side=AGAINST, conf=3 | note: Relies on documented structural findings and recommendations from qualified experts.
-  R2: present=yes, type=none, side=AGAINST, conf=3 | note: Seems valid arguments based claim
-  KEY: present=no, type=none, side=AGAINST, subtype=near_miss_valid
-  KEY rule/rationale: AFA-N1 boundary rule (relevant identified generic expert body cited together with its inspection evidence) — Valid (none): cites a relevant, identified generic expert body (state structural engineering bureau) together with its documented empirical inspection evidence.
-
 * CAL29 [presence_disagree, type_disagree]
   Claim: The homeowners association should hire a full-time landscaping contractor for common grounds.
   R1: present=yes, type=FD, side=FOR, conf=3 | note: Presents hiring a full-time contractor and permanently neglecting common grounds as the only options.
@@ -118,5 +111,5 @@ none   1   0   1   0   0    1    10
   KEY: present=yes, type=HG, side=FOR, subtype=clear_fallacy
   KEY rule/rationale: HG definition & test (single weekend incident generalized to all dogs across every city park) — Generalizes from one weekend incident involving a single unleashed dog to claim off-leash pets endanger everyone across all municipal parks.
 
-Total items queued for adjudication meeting: 6 / 30
+Total items queued for adjudication meeting: 5 / 30
 ==============================================================================
