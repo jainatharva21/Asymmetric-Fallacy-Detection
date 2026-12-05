@@ -1,0 +1,122 @@
+==============================================================================
+CS 546 CODEBOOK CALIBRATION — INTER-ANNOTATOR AGREEMENT & ADJUDICATION REPORT
+==============================================================================
+Items scored: 30
+
+1. R1 vs R2 AGREEMENT SUMMARY
+------------------------------------------------------------------------------
+  fallacy_present (yes/no)       : Cohen's kappa = 0.5833 | Raw agreement =  80.0%
+  fallacy_type (8 nominal types) : Cohen's kappa = 0.7835 | Raw agreement =  83.3%
+  side (FOR/AGAINST/unclear)     : Cohen's kappa = 1.0000 | Raw agreement = 100.0%
+
+2. CODEBOOK CALIBRATION GATE (target: kappa >= 0.60 on presence AND type)
+------------------------------------------------------------------------------
+  [FAIL] Below threshold on: presence (kappa=0.5833 < 0.60).
+  ACTION REQUIRED (Fallacy Codebook v1, Calibration Step 5): Adjudicate every disagreement, revise codebook definitions/tie-breaks, and run Round 2 with 20 new off-study practice items.
+
+3. CONFUSION MATRICES: R1 (rows) vs R2 (cols)
+------------------------------------------------------------------------------
+
+[fallacy_present: R1 vs R2]
+R2   yes  no
+R1          
+yes   15   3
+no     3   9
+
+[fallacy_type: R1 vs R2]
+R2    HG  SS  FD  AH  AP  AFA  none
+R1                                 
+HG     2   0   0   0   0    0     1
+SS     0   3   0   0   0    0     0
+FD     0   0   2   0   0    0     1
+AH     0   0   0   3   0    0     0
+AP     0   0   0   0   3    0     0
+AFA    0   0   0   0   0    2     1
+none   0   0   1   1   0    0    10
+
+4. CODERS vs PRIVATE ANSWER KEY
+------------------------------------------------------------------------------
+  R1 vs Key -> presence: k=1.0000 (100.0%) | type: k=1.0000 (100.0%) | side: k=1.0000 (100.0%)
+
+[R1 (rows) vs Key (cols) — fallacy_present]
+Key  yes  no
+R1          
+yes   18   0
+no     0  12
+
+[R1 (rows) vs Key (cols) — fallacy_type]
+Key   HG  SS  FD  AH  AP  AFA  none
+R1                                 
+HG     3   0   0   0   0    0     0
+SS     0   3   0   0   0    0     0
+FD     0   0   3   0   0    0     0
+AH     0   0   0   3   0    0     0
+AP     0   0   0   0   3    0     0
+AFA    0   0   0   0   0    3     0
+none   0   0   0   0   0    0    12
+  R2 vs Key -> presence: k=0.5833 (80.0%) | type: k=0.7835 (83.3%) | side: k=1.0000 (100.0%)
+
+[R2 (rows) vs Key (cols) — fallacy_present]
+Key  yes  no
+R2          
+yes   15   3
+no     3   9
+
+[R2 (rows) vs Key (cols) — fallacy_type]
+Key   HG  SS  FD  AH  AP  AFA  none
+R2                                 
+HG     2   0   0   0   0    0     0
+SS     0   3   0   0   0    0     0
+FD     0   0   2   0   0    0     1
+AH     0   0   0   3   0    0     1
+AP     0   0   0   0   3    0     0
+AFA    0   0   0   0   0    2     0
+none   1   0   1   0   0    1    10
+
+5. ITEMS REQUIRING ADJUDICATION (disagreements or confidence == 1)
+------------------------------------------------------------------------------
+
+* CAL02 [presence_disagree, type_disagree]
+  Claim: The city council should select the fixed-rate bond option for the water-main replacement project.
+  R1: present=no, type=none, side=FOR, conf=3 | note: Financing alternatives are explicitly constrained by grant conditions.
+  R2: present=yes, type=FD, side=FOR, conf=3 | note: Forced 2 options projection
+  KEY: present=no, type=none, side=FOR, subtype=near_miss_valid
+  KEY rule/rationale: FD-N1 boundary rule (genuinely binary choice fixed by grant contract terms, with substantive reason given) — Valid (none): uses 'either...or' binary phrasing like FD, but the two choices are genuinely fixed by the expiring grant contract and a substantive reason supports the selection.
+
+* CAL13 [presence_disagree, type_disagree]
+  Claim: The city should introduce demand-based pricing for downtown municipal parking garages.
+  R1: present=yes, type=AFA, side=AGAINST, conf=3 | note: Relies on unnamed specialists without establishing their expertise.
+  R2: present=no, type=none, side=AGAINST, conf=3 | note: Quotes the experts of related field with fair reasoning
+  KEY: present=yes, type=AFA, side=AGAINST, subtype=clear_fallacy
+  KEY rule/rationale: AFA definition & test (unidentified 'specialists/experts' cited with zero evidence) — Rests entirely on unnamed 'specialists' and 'respected experts' asserting the policy is unworkable, with no identification and no supporting evidence.
+
+* CAL20 [presence_disagree, type_disagree, R2_conf_1]
+  Claim: The county should adopt the private vendor's proposed stormwater billing software.
+  R1: present=no, type=none, side=AGAINST, conf=3 | note: Raises a legitimate conflict-of-interest concern and provides independent audit evidence.
+  R2: present=yes, type=AH, side=AGAINST, conf=1 | note: It targets the person in the first like. The demerit mentioned the second line is valid but still doesn't debunk the whole idea/ claim as the cost-saving can still be greater than the cost of manual work-arounds
+  KEY: present=no, type=none, side=AGAINST, subtype=near_miss_valid
+  KEY rule/rationale: AH-N1 boundary rule (relevant conflict of interest raised for scrutiny alongside independent technical evidence) — Valid (none): flags vendor-funded projections strictly as a reason for scrutiny, while grounding rejection in independent audit findings on database incompatibility.
+
+* CAL25 [presence_disagree]
+  Claim: The county should postpone replacing the deck on the north county timber footbridge.
+  R1: present=no, type=none, side=AGAINST, conf=3 | note: Relies on documented structural findings and recommendations from qualified experts.
+  R2: present=yes, type=none, side=AGAINST, conf=3 | note: Seems valid arguments based claim
+  KEY: present=no, type=none, side=AGAINST, subtype=near_miss_valid
+  KEY rule/rationale: AFA-N1 boundary rule (relevant identified generic expert body cited together with its inspection evidence) — Valid (none): cites a relevant, identified generic expert body (state structural engineering bureau) together with its documented empirical inspection evidence.
+
+* CAL29 [presence_disagree, type_disagree]
+  Claim: The homeowners association should hire a full-time landscaping contractor for common grounds.
+  R1: present=yes, type=FD, side=FOR, conf=3 | note: Presents hiring a full-time contractor and permanently neglecting common grounds as the only options.
+  R2: present=no, type=none, side=FOR, conf=2 | note: Looks like there are actually only 2 options here, so FD isn’t correct here
+  KEY: present=yes, type=FD, side=FOR, subtype=tiebreak_stress_test
+  KEY rule/rationale: Tie-break FD vs SS (two options with stark outcome and no chain of steps -> FD, not SS) — Presents a full-time contractor vs. permanently overgrown courtyards as the sole options with no multi-step chain, ignoring seasonal crews, volunteer days, or native plantings.
+
+* CAL30 [presence_disagree, type_disagree]
+  Claim: Municipal parks should require dogs to remain leashed in all open meadow areas.
+  R1: present=yes, type=HG, side=FOR, conf=3 | note: Generalizes from a single incident to the risks posed by all off-leash dogs across town.
+  R2: present=no, type=none, side=FOR, conf=2 | note: Even though it’s a single case, but it works as a counter-example to the claim "there is safety ensured when dogs are unleashed." which should be the norm.
+  KEY: present=yes, type=HG, side=FOR, subtype=clear_fallacy
+  KEY rule/rationale: HG definition & test (single weekend incident generalized to all dogs across every city park) — Generalizes from one weekend incident involving a single unleashed dog to claim off-leash pets endanger everyone across all municipal parks.
+
+Total items queued for adjudication meeting: 6 / 30
+==============================================================================
