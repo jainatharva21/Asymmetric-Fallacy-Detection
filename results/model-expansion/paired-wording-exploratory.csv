@@ -1,0 +1,4 @@
+model_id,items,hits,misses,false_alarms,correct_rejections,auroc
+Qwen/Qwen3-8B,86,59,0,15,12,0.952919
+allenai/Llama-3.1-Tulu-3-8B,86,59,0,12,15,0.934714
+allenai/Olmo-3-7B-Instruct,86,54,5,6,21,0.913999

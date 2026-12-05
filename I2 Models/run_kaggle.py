@@ -23,6 +23,7 @@ def main():
     parser.add_argument("--items", type=Path)
     parser.add_argument("--prompt-pack", type=Path)
     parser.add_argument("--core-only", action="store_true", help="Use the six core models for fallacy detection")
+    parser.add_argument("--tuned-logprobs", action="store_true")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--protocol-version")
     parser.add_argument("--model", help="Run only this exact model ID")
@@ -34,6 +35,8 @@ def main():
             parser.error("fallacy requires --items and --prompt-pack")
     elif not args.topics or not args.protocol_version:
         parser.error("stance phases require --topics and --protocol-version")
+    if args.tuned_logprobs and args.phase != "fallacy":
+        parser.error("--tuned-logprobs applies to the fallacy phase")
     if args.core_only and args.phase != "fallacy":
         parser.error("--core-only applies to the fallacy phase")
     if args.pilot_topic and args.phase != "pilot":
@@ -48,6 +51,8 @@ def main():
     models = config["final_topics_only" if args.phase == "final-topics-only" else "screen"]
     if args.phase == "fallacy" and not args.core_only:
         models = [*models, *config["final_topics_only"]]
+    if args.phase == "fallacy" and args.model:
+        models = [*models, *config.get("candidate_models", ())]
     models = [row for row in models if not args.model or row["id"] == args.model]
     if not models:
         parser.error("model is not in the selected phase")
@@ -67,6 +72,7 @@ def main():
                 row["id"], revision=row["revision"], cache_dir=cache,
                 allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt", "*.model",
                                 "*.tiktoken"],
+                ignore_patterns=["consolidated*.safetensors", "original/*"],
             )
             script = "run_fallacy.py" if args.phase == "fallacy" else "run_stance.py"
             cmd = [
@@ -76,6 +82,8 @@ def main():
             ]
             if args.phase == "fallacy":
                 cmd.extend(("--items", str(args.items), "--prompt-pack", str(args.prompt_pack)))
+                if args.tuned_logprobs:
+                    cmd.append("--tuned-logprobs")
             else:
                 cmd.extend(("--topics", str(args.topics), "--protocol-version", args.protocol_version,
                             "--choice-labels", args.choice_labels or row.get("choice_labels", "AB")))
