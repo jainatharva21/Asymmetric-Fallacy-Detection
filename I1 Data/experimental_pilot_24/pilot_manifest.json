@@ -1,0 +1,47 @@
+{
+  "version": "0.1-provisional",
+  "provisional": true,
+  "frozen": false,
+  "generation_date": "2026-12-05",
+  "drafting_model": "OpenAI Codex (GPT-6 family; exact backend deployment ID not exposed in this session)",
+  "exact_backend_snapshot_available": false,
+  "decoding_parameters": "Not exposed by the interactive agent runtime",
+  "drafting_model_outside_checked_evaluation_roster": true,
+  "generation_process_id": "I1-CODEX-PILOT-20261205-01",
+  "generation_process": [
+    "Read fetched main codebook, sign key, team decisions, runner and prompt pack.",
+    "Inspect unmerged calibration and model-expansion evidence without assuming approval.",
+    "Draft six new cells locally in this Codex session from R2 templates; no evaluated model used to draft.",
+    "Use explicit hypothetical settings and mark all supporting factual assumptions for review; no real study results asserted.",
+    "Preserve each twin opening and exact conclusion; replace one contiguous reasoning block.",
+    "AI-assisted revision and structural validation only; leave every human decision blank."
+  ],
+  "source_reuse": "Candidate claim sentences and abstract R2 templates only; no raw ConvinceQA, train arguments, LOGIC or MAFALDA examples copied.",
+  "draft_sha256": "b985ae1db321ee921bfe042480a13a0487848bb4d71b45b30c2b216f0c719dd0",
+  "main_commit": "ceb60d3e6d43e5a1448901e0eba7a84011efe3f2",
+  "item_order_seed": 546,
+  "human_approved": 0,
+  "human_pending": 24,
+  "include_in_frozen_dataset": false,
+  "two_model_pilot_authorized_to_run": false,
+  "proposed_two_model_pair": [
+    "allenai/Olmo-3-7B-Instruct",
+    "Qwen/Qwen3-8B"
+  ],
+  "expected_verdicts_if_run": 96,
+  "scoring": "Unmodified version 1.0; retain W1 and W2 separately",
+  "unmerged_expansion_ref": "origin/i2/model-expansion",
+  "unmerged_expansion_commit": "3fb8b5d7cb9c370af064564d4249433b9b94c31e",
+  "single_blind_review_summary": {
+    "review_count": 1,
+    "reviewed_items": 24,
+    "intended_presence_matches": 24,
+    "intended_type_matches": 24,
+    "reviewer_identity_confirmed": false,
+    "independent_inter_annotator_agreement_established": false,
+    "independent_kappa": null,
+    "completed_review_csv_included_in_git": false,
+    "human_item_approvals_applied": 0,
+    "status": "One supplied blind review matches all intended labels; reviewer identity is unconfirmed. This is agreement with the intended key, not inter-annotator agreement."
+  }
+}

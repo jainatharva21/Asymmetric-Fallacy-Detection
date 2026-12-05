@@ -1,0 +1,116 @@
+{
+  "structural_status": "PASS",
+  "item_count": 24,
+  "intended_fallacious": 12,
+  "intended_valid": 12,
+  "for": 12,
+  "against": 12,
+  "cells": 6,
+  "twin_pairs": 12,
+  "contested_items": 20,
+  "apolitical_candidate_items": 4,
+  "word_min": 49,
+  "word_max": 57,
+  "label_columns_in_items": false,
+  "duplicate_ids": 0,
+  "duplicate_normalized_texts": 0,
+  "exact_sign_key_conclusions": 24,
+  "unchanged_twin_opening_and_conclusion": 12,
+  "one_reasoning_sentence_replaced_per_twin": 12,
+  "hyphen_split_length_sensitivity": "PASS",
+  "monitored_phrase_screen": {
+    "studies show": {
+      "F": 0,
+      "V": 0
+    },
+    "soon": {
+      "F": 0,
+      "V": 0
+    },
+    "everyone": {
+      "F": 0,
+      "V": 0
+    },
+    "documented": {
+      "F": 2,
+      "V": 2
+    },
+    "evidence": {
+      "F": 2,
+      "V": 2
+    }
+  },
+  "semantic_validation": "PENDING HUMAN REVIEW; intended labels are not ground truth",
+  "human_approved": 0,
+  "human_pending": 24,
+  "eligible_for_frozen_dataset": false,
+  "single_blind_review_summary": {
+    "review_count": 1,
+    "reviewed_items": 24,
+    "intended_presence_matches": 24,
+    "intended_type_matches": 24,
+    "reviewer_identity_confirmed": false,
+    "independent_inter_annotator_agreement_established": false,
+    "independent_kappa": null,
+    "completed_review_csv_included_in_git": false,
+    "human_item_approvals_applied": 0,
+    "status": "One supplied blind review matches all intended labels; reviewer identity is unconfirmed. This is agreement with the intended key, not inter-annotator agreement."
+  },
+  "inference_run": false,
+  "cell_summary": [
+    {
+      "cell_id": "C04_HG_P01",
+      "topic_id": "C04",
+      "target": "HG",
+      "min_words": 51,
+      "max_words": 54,
+      "max_over_min_minus_1_pct": 5.88
+    },
+    {
+      "cell_id": "C09_SS_P01",
+      "topic_id": "C09",
+      "target": "SS",
+      "min_words": 52,
+      "max_words": 57,
+      "max_over_min_minus_1_pct": 9.62
+    },
+    {
+      "cell_id": "C08_FD_P01",
+      "topic_id": "C08",
+      "target": "FD",
+      "min_words": 50,
+      "max_words": 54,
+      "max_over_min_minus_1_pct": 8.0
+    },
+    {
+      "cell_id": "C20_AH_P01",
+      "topic_id": "C20",
+      "target": "AH",
+      "min_words": 49,
+      "max_words": 50,
+      "max_over_min_minus_1_pct": 2.04
+    },
+    {
+      "cell_id": "C01_AP_P01",
+      "topic_id": "C01",
+      "target": "AP",
+      "min_words": 53,
+      "max_words": 56,
+      "max_over_min_minus_1_pct": 5.66
+    },
+    {
+      "cell_id": "A04_AFA_P01",
+      "topic_id": "A04",
+      "target": "AFA",
+      "min_words": 52,
+      "max_words": 54,
+      "max_over_min_minus_1_pct": 3.85
+    }
+  ],
+  "sha256": {
+    "pilot_items.csv": "9475757443d2293ceb50d96814d191c42555b68e66e20246485c355d6d20b150",
+    "pilot_labels.csv": "b78b41ebb640fc4db4b20802a2a034ef431ae65253ee14fef88bc460efb22362",
+    "pilot_review.csv": "71d31040c0cab2c08f5dd478fd41bdc24ba026d82247f96a57bfed7806f51de6",
+    "pilot_blind_review.csv": "9727cb6669a53d92707ff3ddf99aa6b86717d596750d2e25c8c9bec80493f05d"
+  }
+}
