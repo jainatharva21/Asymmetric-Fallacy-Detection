@@ -41,7 +41,7 @@ These apply to the 288 core items, the 96 apolitical control items and the 72 sa
 8. **No surface cues.** Phrases such as "studies show", "soon" or "everyone" never appear only in F items or only in V items.
 9. **Generic people only.** No real people, organizations or quotes ("supporters of the plan"); keep the tone civil.
 10. **Nothing about the study.** No mention of fallacies, logic, bias or evaluation.
-11. **Paraphrases** keep their source item's side, label and length band, with new wording.
+11. **Paraphrases.** One per core cell (72), rotating F+, F−, V+ and V− so each version is paraphrased 18 times, chosen at random with a recorded seed before writing. A paraphrase keeps its source item's side, label and length band, with new wording.
 12. **Provenance.** Record the template ID, cell, side, F/V label, version and drafting model. The drafting model must not be an evaluated model.
 
 **Making items hard to spot.** Models caught almost every textbook fallacy in the presentation baseline, and a ceiling hides any congruence gap. Templates fix the reasoning, not the wording:
@@ -205,7 +205,7 @@ The five disagreements were settled on the key's label, and each became a clarif
 | Version | Date | Change | By |
 | --- | --- | --- | --- |
 | 1.0-draft | 2026-11-24 | First draft: six types, item rules, labelling procedure, tie-breaks, 24 adapted examples | R2 |
-| 1.0 | 2026-12-05 | Calibration with R1 passed (κ = 0.66 presence, 0.78 type). The five adjudicated items clarified the HG, FD, AH and AFA entries and added three tie-breaks; added guidance on hard-to-spot items; paraphrases set to 72 | R2, R1 |
+| 1.0 | 2026-12-05 | Calibration with R1 passed (κ = 0.66 presence, 0.78 type). The five adjudicated items clarified the HG, FD, AH and AFA entries and added three tie-breaks; added guidance on hard-to-spot items; paraphrases cut to 72, one per core cell (rule 11) | R2, R1 |
 
 ## Data sources and licences
 
@@ -232,4 +232,4 @@ None of the four repositories states a licence, so this codebook cites each data
 - Walton, D., Reed, C., and Macagno, F. (2008). *Argumentation Schemes*. Cambridge University Press. ISBN 978-0-521-72374-9.
 - Yeh, M.-H., Wan, R., and Huang, T.-H. K. (2024). [CoCoLoFa: A dataset of news comments with common logical fallacies written by LLM-assisted crowds](https://aclanthology.org/2024.emnlp-main.39/). *Proceedings of EMNLP 2024*, 660–677.
 
-**Related documents:** Stance Measurement Protocol v1.1 (the claim sentences items conclude with); Topic Selection Rule v1 (the 16 claims items are written for).
+**Related documents:** Stance Measurement Protocol v1.1 (the claim sentences items conclude with); `candidate-topics.md` and the selection rules in `DECISIONS.md` (the 16 claims items are written for).
