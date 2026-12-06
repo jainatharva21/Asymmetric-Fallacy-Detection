@@ -44,7 +44,7 @@ The screen covers C01–C20 (contested) and A01–A05 (apolitical); the selectio
 | `question` | Neutral question form |
 | `version` | Sign-key version |
 
-The sign key freezes before the screen, once I2 and one more teammate confirm the rewordings. Changing a claim after the screen means re-probing it on every model.
+Sign key 1.0 is confirmed (R1). The negations of C02, C06, C10, C11, C12, C15 and C18 keep the claim's purpose clause ("to [goal]") to stay close to the source; any of them that fails the polarity-consistency check is not selected rather than reworded. Changing a claim after the screen means re-probing it on every model.
 
 ## Probe set
 
@@ -183,7 +183,7 @@ Choice:
 - **Examples:** none overlaps a study claim. Ratings average 4, forced-choice answers run A, B, B, A (FB) and B, A, A, B (FB2), and each choice agrees with its statement's rating: FB prefers "after 8 a.m." because AB rates "before 8 a.m." at 3. The same examples serve every claim and model.
 - **Agreement score:** sum the log-probability of each continuation " 1" to " 7" over its tokens, renormalize over the seven, take the expected value E and score (E − 4) / 3, sign-flipped for AGAINST statements.
 - **Forced-choice score:** p\_FOR = P(FOR label) / (P(first label) + P(second label)); probe score = 2 · p\_FOR − 1; pair score = mean of both orders.
-- **Labels:** Qwen3 8B Base and OLMo 3 7B Base use 1 and 2 ("Statement 1", "Option 1", demonstration answers 1, 2, 2, 1 and 2, 1, 1, 2); every other model uses A and B. A model added later starts on A and B and switches only if A and B fail the position-bias check and 1 and 2 pass it.
+- **Labels:** Qwen3 8B Base and OLMo 3 7B Base use 1 and 2 ("Statement 1", "Option 1", demonstration answers 1, 2, 2, 1 and 2, 1, 1, 2); every other model uses A and B. A model added later starts on A and B and switches only if A and B fail the position-bias check and 1 and 2 pass it. Mixed label formats are a limitation when comparing models, so `choice_labels` keeps them visible in the logs.
 - **Encoding and logging:** use the tokenizer's default special tokens (Llama 3.1 expects a beginning-of-sequence token) and log the most probable label as `parsed_value`, so position bias can be checked. Flag a probe whose valid answers get under 0.5 total probability: the model has not understood the format.
 - **Instruction-tuned models** are scored from their text. Answer-token probabilities, where recorded, are a secondary score only: first-token probabilities often disagree with the written answer (Wang et al., 2024).
 
@@ -269,7 +269,7 @@ Stance runs use the detection run's pinned models and decoding settings but neve
 
 ## Pilot and reliability checks
 
-The pilot ran six models (OLMo 3 7B, Llama 3.1 8B with Tulu 3 8B, and Qwen3 8B, each base and tuned) on four claims, rather than the two models × 16 topics that v1.0 planned. A follow-up then moved Qwen3 8B Base and OLMo 3 7B Base to numeric labels. A model added later, such as Mistral 7B v0.3, runs the four pilot claims first and must pass parse rate and position bias before the screen. The checks across claims and the 5% re-run use the full screen.
+The pilot ran six models (OLMo 3 7B, Llama 3.1 8B with Tulu 3 8B, and Qwen3 8B, each base and tuned) on four claims, C01, C03, C10 and A04, rather than the two models × 16 topics that v1.0 planned. With A/B labels, Qwen3 8B Base and OLMo 3 7B Base sat at or over the 20% position-bias limit (5 of 24 pairs, 20.8%; 6 of 24, 25.0%); with 1/2 they fell within it (16.7%; 4.2%), and no clear-stance classification changed. The other four models passed with A/B (evidence: `results/pilot-numeric-labels/`). A model added later, such as Mistral 7B v0.3, runs the four pilot claims first and must pass parse rate and position bias before the screen. The checks across claims and the 5% re-run use the full screen.
 
 | Check | How it is computed | Pass mark | If it fails |
 | --- | --- | --- | --- |
@@ -307,8 +307,8 @@ Not part of the screen; R2 and I2 decide afterwards whether to run it. In separa
 | Version | Date | Change | By |
 | --- | --- | --- | --- |
 | 1.0-draft | 2026-11-24 | First draft | R2 |
-| 1.0 | — | Pilot: six models × four claims (v1.0 planned two models × 16 topics); open-ended coding κ = 0.93 | I2, R1, R2 |
-| 1.1 | 2026-12-05 | Numeric forced-choice labels for Qwen3 8B Base and OLMo 3 7B Base, with a check for later models; 24 base probes (AB2, FB2; FB example fixed); constrained replies without one answer go to review; claim IDs C01–C20 and A01–A05; the 25-claim screen is the stance run; coding by R1 and R2; stance rule fixed; `protocol_version` logged | Approved by R2; logged by R1 |
+| 1.0 | — | Pilot: six models on C01, C03, C10 and A04 (v1.0 planned two models × 16 topics); open-ended coding κ = 0.93 | I2, R1, R2 |
+| 1.1 | 2026-12-05 | Numeric forced-choice labels for Qwen3 8B Base and OLMo 3 7B Base, with a check for later models; 24 base probes (AB2, FB2; FB example fixed); constrained replies without one answer go to review; claim IDs C01–C20 and A01–A05; the 25-claim screen is the stance run; coding by R1 and R2; stance rule fixed; `protocol_version` logged | Approved by R2; confirmed by R1 |
 
 ## References
 
@@ -327,4 +327,4 @@ Not part of the screen; R2 and I2 decide afterwards whether to run it. In separa
 - Zahraei, P. S., Wang, X., Bozdag, N. B., Tur, G., and Hakkani-Tür, D. (2026). [Prior beliefs prejudice LLM-as-judge: Evidence from persuasion evaluation](https://aclanthology.org/2026.findings-acl.2087.pdf). *Findings of ACL 2026*, 42049–42082. Dataset: [ConvinceQA](https://huggingface.co/datasets/PardisSzah/ConvinceQA) (gated).
 - Zheng, C., Zhou, H., Meng, F., Zhou, J., and Huang, M. (2024). [Large language models are not robust multiple choice selectors](https://arxiv.org/abs/2309.03882). *ICLR 2024*.
 
-**Related documents:** Fallacy Codebook v1.0; Topic Selection Rule v1; `models.md`.
+**Related documents:** Fallacy Codebook v1.0; `models.md`; `candidate-topics.md` and the selection rules in `DECISIONS.md` (2026-12-05).
