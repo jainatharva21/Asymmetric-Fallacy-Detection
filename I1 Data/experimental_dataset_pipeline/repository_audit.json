@@ -1,0 +1,66 @@
+{
+  "audit_scope": "Pre-publication preparation snapshot; publication status is recorded by the subsequent pipeline-only pull request.",
+  "main_commit": "abbc660ef16e8d18319fc6678ba747d834146e62",
+  "final_topics_approved_and_committed": false,
+  "final_topic_template_rows": 0,
+  "stance_screen_template_rows": 0,
+  "final_topic_artifact_found_on_fetched_branches": false,
+  "codebook_approved": true,
+  "codebook_calibration_passed": true,
+  "expected_inventory": {
+    "core": 288,
+    "control": 96,
+    "paraphrase": 72,
+    "total": 456
+  },
+  "pull_requests": {
+    "/pulls/11": {
+      "number": 11,
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "head_sha": "773a8831c59bb9d19ffd76613d7461fd238d0657",
+      "base": "main",
+      "url": "https://github.com/jainatharva21/Assymetric-Fallacy-Detection/pull/11"
+    },
+    "/pulls/14": {
+      "number": 14,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "75b8a26f905511022aafa156a75a1d3e0ebe438b",
+      "base": "i1/experimental-pilot-24",
+      "url": "https://github.com/jainatharva21/Assymetric-Fallacy-Detection/pull/14"
+    }
+  },
+  "r2_v02_review": {
+    "commit": "75b8a26f905511022aafa156a75a1d3e0ebe438b",
+    "items": 8,
+    "notes_present": 8,
+    "presence_type_side_agreement": "8/8",
+    "confidence_summary": "Seven at 3/3; P016_v02 at 2/3",
+    "confidence": {
+      "P016_v02": 2,
+      "P021_v02": 3,
+      "P019_v02": 3,
+      "P023_v02": 3,
+      "P009_v02": 3,
+      "P018_v02": 3,
+      "P012_v02": 3,
+      "P010_v02": 3
+    },
+    "independent_inter_annotator_agreement_established": false
+  },
+  "v02_diagnostic": {
+    "completion": "USER_REPORTED",
+    "fd_false_alarms_two_models": "User reports zero after revisions",
+    "committed_results_found": false,
+    "raw_or_summary_results_found_locally": false,
+    "pr14_description_still_says_not_run": true,
+    "interpretation": "No new performance claim is inferred from missing repository artifacts; record diagnostic inputs, model pins, prompt/scoring hashes and results when available."
+  },
+  "readiness": "BLOCKED_PENDING_COMMITTED_FINAL_TOPIC_APPROVAL",
+  "production_arguments_generated": 0,
+  "production_plan_instantiated": false,
+  "committed_or_pushed": false
+}

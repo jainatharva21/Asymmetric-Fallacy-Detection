@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "PENDING",
+  "topic_csv_path": "I1 Data/data/final_topics.csv",
+  "topic_csv_sha256": null,
+  "selected_topic_ids": [],
+  "codebook_sha256": "da85c7d77b748917c11d730c0bfc211e438c42e172a8315412ba5d302ebfd39d",
+  "approved_by": [],
+  "approved_at": null,
+  "decision_record_path": null,
+  "decision_record_sha256": null,
+  "r2_claim_signoff_by": null,
+  "stance_screen_status": "PENDING",
+  "stance_screen_path": null,
+  "stance_screen_sha256": null
+}

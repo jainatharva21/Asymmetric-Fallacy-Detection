@@ -1,0 +1,10 @@
+{
+  "provider": null,
+  "model_id": null,
+  "revision": null,
+  "temperature": null,
+  "top_p": null,
+  "seed_supported": false,
+  "seed": null,
+  "note": "Choose a pinned drafting model outside the evaluated roster. No provider is selected or called by this pipeline."
+}
