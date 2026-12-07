@@ -1,0 +1,7 @@
+.work/
+__pycache__/
+runs/
+raw/
+*.parquet
+*.xlsx
+.env*

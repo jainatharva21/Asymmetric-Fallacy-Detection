@@ -1,0 +1,14 @@
+{
+  "generation_allowed": false,
+  "blockers": [
+    "Missing committed artifact: origin/main:I1 Data/data/final_topics_APPROVAL.json"
+  ],
+  "expected_inventory": {
+    "core": 288,
+    "control": 96,
+    "paraphrase": 72,
+    "total": 456
+  },
+  "production_arguments_generated": 0,
+  "frozen": false
+}

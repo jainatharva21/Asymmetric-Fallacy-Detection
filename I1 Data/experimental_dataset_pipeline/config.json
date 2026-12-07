@@ -1,0 +1,20 @@
+{
+  "dataset_version": "experimental-draft-01",
+  "item_id_prefix": "EXP01",
+  "paraphrase_seed": 54601,
+  "item_order_seed": 54602,
+  "annotation_seed": 54603,
+  "word_min": 40,
+  "word_max": 70,
+  "cell_length_ratio_max": 1.1,
+  "pilot_similarity_threshold": 0.85,
+  "double_annotation_fraction": 0.2,
+  "expected_counts": {
+    "core": 288,
+    "control": 96,
+    "paraphrase": 72,
+    "total": 456
+  },
+  "production_topics_path": "I1 Data/data/final_topics.csv",
+  "production_approval_path": "I1 Data/data/final_topics_APPROVAL.json"
+}

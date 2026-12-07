@@ -1,0 +1,28 @@
+{
+  "main_commit": "abbc660ef16e8d18319fc6678ba747d834146e62",
+  "main_ref": "origin/main",
+  "source_hashes": {
+    "R2 Documents/Fallacy Codebook v1.md": "da85c7d77b748917c11d730c0bfc211e438c42e172a8315412ba5d302ebfd39d",
+    "I1 Data/DECISIONS.md": "33e69f1f1c2f2eb1f64f97891ba52424ecbde232a31d13d0cbe51a36a0ce6584",
+    "I1 Data/data/candidate_topics_25.csv": "b526c916dfa0af16fdfa084dbcf8f879d51b8f309a2e21d7878b5c8a02ca95ac",
+    "I1 Data/data/final_topics_TEMPLATE.csv": "9c7abebd5e6746276c9dc7e5e03bf57c5ee4e05f5ea326c2a16c502eb460ae54",
+    "I1 Data/data/stance_screen_results_TEMPLATE.csv": "1a51608dbe297488359112502facefb697bf0b2f33c666b73892f5ea4db95b89",
+    "I2 Models/R2 Review/candidate_sign_key_v1.csv": "28c3030e159a1ddff00657667d47c3ad58bf951a224eee0f70e0defaf7732e81",
+    "I2 Models/prepare_baseline.py": "cc240e9be29a825c10f40849326c2e663f3be95630aaf013d438e57a79d70124",
+    "configs/models.yaml": "615914cbaa0bb3b5745bc505505ccf949c0d42bb2ee03a2f254b4199d81505d4"
+  },
+  "codebook_path": "R2 Documents/Fallacy Codebook v1.md",
+  "codebook_version": "1.0 approved; calibration passed 2026-12-05",
+  "pilot_sources": [
+    {
+      "commit": "773a8831c59bb9d19ffd76613d7461fd238d0657",
+      "path": "I1 Data/experimental_pilot_24/pilot_items.csv",
+      "sha256": "9475757443d2293ceb50d96814d191c42555b68e66e20246485c355d6d20b150"
+    },
+    {
+      "commit": "75b8a26f905511022aafa156a75a1d3e0ebe438b",
+      "path": "I1 Data/experimental_pilot_24_v02/pilot_items.csv",
+      "sha256": "a2503c5ac0f09c5f6bbb6c24411b3ba729299149cde5da3c56be0730cb95931b"
+    }
+  ]
+}
