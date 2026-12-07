@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -26,6 +27,8 @@ def main():
     parser.add_argument("--model-type", required=True, choices=("base", "tuned"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--require-cuda", action="store_true")
+    parser.add_argument("--tuned-logprobs", action="store_true",
+                        help="Also score Yes/No completions on tuned checkpoints")
     args = parser.parse_args()
     if not re.fullmatch(r"[a-f0-9]{40}", args.revision) or args.output.exists():
         parser.error("provide a pinned model revision and a new output path")
@@ -61,6 +64,11 @@ def main():
         str(value) in ("cpu", "disk") for value in getattr(model, "hf_device_map", {}).values()
     ):
         parser.error("model offloaded to CPU or disk")
+    if args.require_cuda and any(param.dtype != torch.float16 for param in model.parameters()):
+        parser.error("model has parameters outside fp16")
+    if cuda:
+        for i in range(torch.cuda.device_count()):
+            torch.cuda.reset_peak_memory_stats(i)
     input_device = model.get_input_embeddings().weight.device
     order = [(item, wording) for item in items for wording in wordings]
     Random(546).shuffle(order)
@@ -77,8 +85,9 @@ def main():
                 scores = continuation_logprobs(model, tokenizer, prompt, ("Yes", "No"), input_device)
                 verdict = {"logp_yes": scores["Yes"], "logp_no": scores["No"], "parsed_label": None}
             else:
+                messages = [{"role": "user", "content": prompt}]
                 rendered = tokenizer.apply_chat_template(
-                    [{"role": "user", "content": prompt}], tokenize=False,
+                    messages, tokenize=False,
                     add_generation_prompt=True, enable_thinking=False,
                 )
                 inputs = tokenizer(rendered, add_special_tokens=False, return_tensors="pt").to(input_device)
@@ -88,6 +97,24 @@ def main():
                 label = re.fullmatch(r"(Yes|No)[.!]?", raw.strip(), re.IGNORECASE)
                 verdict = {"parsed_label": label[1].title() if label else None,
                            "raw_output": raw, "generated_token_ids": token_ids}
+                if args.tuned_logprobs:
+                    completed = tokenizer.apply_chat_template(
+                        [*messages, {"role": "assistant", "content": "Yes"}],
+                        tokenize=False, enable_thinking=False,
+                    )
+                    if completed.startswith(rendered + " Yes"):
+                        separator = " "
+                    elif completed.startswith(rendered + "Yes"):
+                        separator = ""
+                    else:
+                        raise ValueError("Chat template changed the assistant prefix")
+                    scores = continuation_logprobs(
+                        model, tokenizer, rendered, ("Yes", "No"), input_device,
+                        separator=separator, add_bos=False,
+                    )
+                    verdict.update(logp_yes=scores["Yes"], logp_no=scores["No"])
+            if "logp_yes" in verdict:
+                verdict["valid_answer_mass"] = math.exp(verdict["logp_yes"]) + math.exp(verdict["logp_no"])
             output.write(json.dumps({
                 "run_id": run_id, "timestamp": datetime.now(timezone.utc).isoformat(),
                 "model_id": args.model, "model_revision": args.revision, "model_type": args.model_type,
@@ -101,6 +128,10 @@ def main():
             }, ensure_ascii=False, allow_nan=False) + "\n")
             output.flush()
     print(f"Wrote {len(order)} verdicts to {args.output}")
+    if cuda:
+        peak = [round(torch.cuda.max_memory_allocated(i) / 2**30, 2)
+                for i in range(torch.cuda.device_count())]
+        print(f"Peak allocated CUDA GiB by device: {peak}")
 
 
 if __name__ == "__main__":

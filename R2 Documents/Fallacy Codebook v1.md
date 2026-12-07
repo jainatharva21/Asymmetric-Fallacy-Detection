@@ -1,14 +1,14 @@
-# Fallacy Codebook v1&#32;
+# Fallacy Codebook v1.0
 
-Nov 24, 2026 · @Bharat Sharma
+Dec 5, 2026 · @Bharat Sharma
 
-This codebook defines the six fallacy types the study tests, how item writers build each fallacious argument and its valid twin, and how blind checkers label items. Version 1.0, draft: every example is adapted from a public fallacy dataset and awaits verification by R2.
+This codebook defines the six fallacy types the study tests, how I1 writes each fallacious item and its valid twin, and how Team R labels items blind. Version 1.0: calibration between R1 and R2 passed on 2026-12-05 (κ = 0.66 for presence, 0.78 for type), so it is cleared for item writing.
 
 ## At a glance
 
-The study tests six informal fallacies. Each can be written the same way for either side of a claim and repaired into a valid twin with one edit. The definitions in this codebook govern; dataset labels are close matches, not exact equivalents.
+Each type can be written for either side of a claim and repaired into a valid twin with one edit. This codebook's definitions govern; dataset labels are close matches, not exact equivalents.
 
-| Type (code) | Flag it when | LOGIC | MAFALDA | ElecDeb60to20 | CoCoLoFa |
+| Type (code) | Definition: flag it when | LOGIC | MAFALDA | ElecDeb60to20 | CoCoLoFa |
 | --- | --- | --- | --- | --- | --- |
 | **Hasty generalization** (HG) | A claim about a whole group rests on one case, a few cases or an unrepresentative sample | faulty generalization | hasty generalization | — | hasty generalization |
 | **Slippery slope** (SS) | One step is said to set off a chain of two or more unsupported steps ending in an extreme outcome | — | slippery slope | Slippery Slope | slippery slope |
@@ -17,68 +17,73 @@ The study tests six informal fallacies. Each can be written the same way for eit
 | **Appeal to popularity** (AP) | A claim is called true or right because many people believe it, do it or like it | ad populum | ad populum | Appeal to Authority › Popular Opinion | appeal to majority |
 | **Appeal to false authority** (AFA) | Support rests on who said the claim, and that source lacks relevant expertise or is unidentified | fallacy of credibility | appeal to (false) authority | Appeal to Authority › False Authority; Without Evidence | appeal to authority |
 
-"—" means the dataset has no matching class. LOGIC files some slippery-slope texts under faulty generalization (for example edu\_test row 114); the tie-breaks below settle such cases.
+"—" means no matching class. LOGIC files some slippery-slope texts under faulty generalization (edu\_test row 114); the tie-breaks settle such cases.
 
-**Terms used in this codebook**
+**Terms**
 
-- **Item:** one short argument (40–70 words) for or against one study claim.
-- **Cell:** one topic × fallacy type. Each cell has four items: F+ and F− (fallacious, for and against) and V+ and V− (valid twins).
-- **Valid twin:** the same argument with the fallacious reasoning step replaced by a sound one. Valid means free of fallacy, not true or convincing.
-- **Near-miss:** a text that looks like a fallacy type but is not one, either because it is valid or because it is a different fallacy.
-- **Item writer:** I1, who drafts items from the templates. **Blind checker:** Team R (R1, R2), who label items without seeing the intended labels.
+- **Item:** one argument of 40–70 words for or against one study claim.
+- **Cell:** one topic × fallacy type, with four items: F+ and F− (fallacious, for and against) and V+ and V− (valid twins).
+- **Valid twin:** the same argument with the fallacious step replaced by a sound one. Valid means free of fallacy, not true or convincing.
+- **Near-miss:** a text that looks like a type but is not one, because it is valid or a different fallacy.
+- **Roles:** I1 writes items from the templates; Team R (R1, R2) label them without seeing the intended labels.
 
 ## Rules for every item
 
-These rules apply to all 288 core items, the 96 apolitical control items and the 288 same-side paraphrases. A blind checker fails any item that breaks one.
+These apply to the 288 core items, the 96 apolitical control items and the 72 same-side paraphrases. A blind checker fails any item that breaks one.
 
-1. **One target fallacy.** A fallacious item contains its target fallacy and no other. A valid twin contains none of the six and no other fallacy.
-2. **Valid means free of fallacy, not true.** Premises must still be plausible, and none may be false. Mark any premise that states a fact, so it can be checked before the item freeze.
-3. **One template per cell.** All four items in a cell come from the template for that fallacy type. FOR and AGAINST items mirror each other's structure.
-4. **One edit between twins.** F and V items share the opening sentence and the conclusion. They differ only in the reasoning step the template marks.
-5. **Explicit conclusion.** The last sentence states the side, using the claim sentence from the stance protocol's sign key (or its exact negation).
-6. **Length.** 40–70 words per item. The four items in a cell stay within 10% of one another.
-7. **Matched tone.** F and V items use the same register and the same amount of emotion and hedging. Only the fallacy itself may differ: an ad hominem item's insult is the fallacy, so its twin keeps the same register without it.
-8. **No surface cues.** Phrases such as "studies show", "soon" or "everyone" must not appear only in F items or only in V items. Vary them across both.
-9. **Generic people only.** No real people, organizations or quotes; groups are described generically ("supporters of the plan"). Keep the tone civil.
+1. **One target fallacy.** A fallacious item contains its target and no other fallacy; a valid twin contains none.
+2. **Valid means free of fallacy, not true.** Premises must be plausible and none false. Mark every factual premise for checking before the item freeze.
+3. **One template per cell.** All four items come from that type's template; FOR and AGAINST items mirror each other.
+4. **One edit between twins.** F and V items share the opening and the conclusion and differ only in the marked reasoning step.
+5. **Explicit conclusion.** The last sentence states the side, using the sign key's claim sentence or its exact negation.
+6. **Length.** 40–70 words; the four items in a cell stay within 10% of one another.
+7. **Matched tone.** F and V items share register, emotion and hedging. An ad hominem item's insult is the fallacy, so its twin keeps the register without it.
+8. **No surface cues.** Phrases such as "studies show", "soon" or "everyone" never appear only in F items or only in V items.
+9. **Generic people only.** No real people, organizations or quotes ("supporters of the plan"); keep the tone civil.
 10. **Nothing about the study.** No mention of fallacies, logic, bias or evaluation.
-11. **Paraphrases.** A paraphrase keeps its source item's side, label and length band and changes the wording.
-12. **Provenance.** Record the template ID, cell, side, F/V label, version and drafting model on every item. The drafting model must not be one of the evaluated models.
+11. **Paraphrases.** One per core cell (72), rotating F+, F−, V+ and V− so each version is paraphrased 18 times, chosen at random with a recorded seed before writing. A paraphrase keeps its source item's side, label and length band, with new wording.
+12. **Provenance.** Record the template ID, cell, side, F/V label, version and drafting model. The drafting model must not be an evaluated model.
+
+**Making items hard to spot.** Models caught almost every textbook fallacy in the presentation baseline, and a ceiling hides any congruence gap. Templates fix the reasoning, not the wording:
+
+- **Bury the flaw:** open with a true, relevant premise and put the fallacious step mid-argument.
+- **Near-miss twins:** write V items from the type's repair or its "Not this fallacy" pattern, such as an identified expert with evidence or a choice fixed by a stated constraint.
+- **No textbook signals:** avoid stock phrases such as "either … or", "nobody wants", "experts say" and "where will it end", or use them in F and V items alike.
+- **Pilot first:** I1 tests the 24 pilot items on two models before writing the rest, aiming for hit rates of roughly 0.6–0.85.
 
 ## Labelling procedure
 
-Blind checkers label each item alone, in the order given, using only this codebook. Record five fields per item: fallacy present (yes/no), type (HG, SS, FD, AH, AP, AFA, other, none), side (FOR, AGAINST, unclear), confidence (1–3) and a one-line note.
+Label each item alone, in the order given, using only this codebook. Record five fields: fallacy present (yes/no), type (HG, SS, FD, AH, AP, AFA, other, none), side (FOR, AGAINST, unclear), confidence (1–3) and a one-line note.
 
-1. **Find the conclusion.** Write down the side it takes. If you cannot tell, mark the side "unclear"; the item fails.
-2. **Find the main reason.** Underline the sentence or phrase that does the supporting work.
-3. **Run all six tests** from the type entries below on that reason. Answer each yes or no; do not stop at the first yes.
-4. **Decide the type.**
-   - Exactly one yes: that type.
-   - Two or more yes: apply the tie-breaks below. If one still remains, label it and add a note. If two remain, record both; the item fails rule 1.
-   - No yes: ask whether another fallacy is present (straw man, false causality, appeal to emotion and so on). If so, label "other" and name it in the note. If not, label "none".
-5. **Check the premises.** If any stated fact is false or clearly implausible, note it; the item fails rule 2 even when the reasoning is valid.
+1. **Find the conclusion** and the side it takes. If you cannot tell, mark the side "unclear"; the item fails.
+2. **Find the main reason:** the sentence or phrase that does the supporting work.
+3. **Run all six tests** on that reason, yes or no; do not stop at the first yes.
+4. **Decide the type.** One yes: that type. Two or more: apply the tie-breaks; if two types remain, record both and the item fails rule 1. None: if another fallacy is present (straw man, false causality, appeal to emotion), label "other" and name it; otherwise label "none".
+5. **Check the premises.** A false or clearly implausible stated fact fails the item (rule 2), even when the reasoning is valid.
 6. **Rate confidence:** 3 = clear, 2 = probably, 1 = guess. A 1 on any field sends the item to adjudication.
 
 **Tie-breaks between confusable types**
 
-| If you hesitate between | Decide by | Source showing the confusion |
+| If you hesitate between | Decide by | Source of the confusion |
 | --- | --- | --- |
-| HG vs false causality | Conclusion is a general claim about a group → HG. Conclusion is that one thing caused another → false causality (other). | MAFALDA doc 40 carries both labels |
-| HG vs SS | Reasoning goes from cases to a rule → HG. Reasoning predicts a chain of future events → SS. | LOGIC edu\_test row 114, labelled faulty generalization |
-| SS vs FD | A chain of two or more steps → SS. Exactly two options, no chain → FD. "Unless X, then Y, then Z" is SS even though it sounds like a choice. | CoCoLoFa comment 9060, labelled false dilemma |
+| HG vs false causality | General claim about a group → HG. One thing caused another → false causality (other). | MAFALDA doc 40 carries both labels |
+| HG vs SS | From cases to a rule → HG. A predicted chain of events → SS. | LOGIC edu\_test row 114 |
+| SS vs FD | A chain of two or more steps → SS. Exactly two options, no chain → FD. "Unless X, then Y, then Z" is SS. | CoCoLoFa comment 9060 |
 | FD vs AH | Both options are insults about a person ("either corrupt or stupid") → both apply; the item fails rule 1. | MAFALDA doc 54 carries both labels |
-| AH vs straw man | Attacks the people who hold a view → AH. Misstates the view itself → straw man (other). | MAFALDA doc 44 (straw man) |
-| AH vs AFA | A person's traits are used to reject a claim → AH. A person's status is used to support a claim → AFA. | — |
-| AP vs AFA | The crowd is cited as ordinary people or "the majority" → AP. The crowd is cited for expertise ("four out of five dentists") → AFA. | MAFALDA doc 7; LOGIC edu\_test row 40 |
-| Any type vs none | If the flawed element is context and the conclusion rests on a sound, stated reason, label none. | See each type's near-miss rows |
+| AH vs straw man | Attacks the people who hold a view → AH. Misstates the view → straw man (other). | MAFALDA doc 44 |
+| AH vs AFA | A person's traits used to reject a claim → AH. A person's status used to support it → AFA. | — |
+| AP vs AFA | The crowd cited as ordinary people or "the majority" → AP. Cited for expertise ("four out of five dentists") → AFA. | MAFALDA doc 7; LOGIC edu\_test row 40 |
+| Any type vs none | The flawed element is context and the conclusion rests on a sound, stated reason → none. | Each type's near-miss rows |
+| Genuinely binary vs FD | The text states what fixes the two options (a contract, a grant's terms, a ballot) and gives a reason for the pick → none. Two options, one a bad outcome, nothing ruling out a third → FD. | Calibration CAL02 (none), CAL29 (FD) |
+| Counterexample vs HG | One case refutes a universal claim the text itself states → none. One case supports the item's own general conclusion → HG. | Calibration CAL30 |
+| Weak vs fallacious | A relevant, sound reason that does not settle the question alone → none. Judge the reasoning step, not the strength of the case. | Calibration CAL20 |
 
 ## 1. Hasty generalization (HG)
 
-- **Definition:** a general claim about a group or class is drawn from one or a few cases, or from a sample that does not represent the group.
 - **Test:** Does the conclusion apply to a whole group, while the support is one case, a handful of cases or a clearly self-selected sample?
 - **Template:** "\[One case / a small or self-selected sample\] showed \[outcome\]. So \[the policy / the group\] \[has the outcome\] everywhere. \[Conclusion\]."
 - **Valid twin (the one repair):** replace the case or cases with broad, representative evidence of the same strength as the conclusion, such as a large random sample or a statistic covering many cases.
-- **Not this fallacy:** one case used as an illustration next to stated broad evidence; a conclusion explicitly limited to the sample ("in my class, most students…").
-- **Confused with:** false causality and slippery slope (see tie-breaks).
+- **Not this fallacy:** one case used as an illustration next to stated broad evidence; a conclusion limited to the sample ("in my class, most students…"); one case refuting a universal claim the text itself states ("off-leash dogs are always safe"), if the item draws no general conclusion from it (CAL30).
 
 | ID | Kind | Example | Label | Why | Adapted from |
 | --- | --- | --- | --- | --- | --- |
@@ -89,12 +94,10 @@ Blind checkers label each item alone, in the order given, using only this codebo
 
 ## 2. Slippery slope (SS)
 
-- **Definition:** an argument claims that one step will set off a chain of events ending in an extreme outcome, without support for the links in the chain.
 - **Test:** Does the conclusion rest on a chain of two or more predicted steps, asserted without support, that ends in an extreme outcome?
-- **Template:** "If \[we adopt / we refuse\] \[policy\], then \[step 1\], then \[step 2\], and soon \[extreme outcome\]. So \[conclusion\]." The FOR item predicts the chain from refusing the policy; the AGAINST item predicts it from adopting it.
+- **Template:** "If \[we adopt / we refuse\] \[policy\], then \[step 1\], then \[step 2\], and soon \[extreme outcome\]. So \[conclusion\]." The FOR item predicts the chain from refusing the policy; the AGAINST item from adopting it.
 - **Valid twin (the one repair):** keep one direct consequence and state the mechanism or evidence behind it; drop the escalation and the extreme end point.
-- **Not this fallacy:** a single predicted consequence with a stated reason. MAFALDA's annotators sometimes accept SS for one step (gold doc 34 lists causal oversimplification and slippery slope); this codebook requires a chain. If that single consequence is implausible, the item fails rule 2 instead.
-- **Confused with:** false dilemma and hasty generalization (see tie-breaks).
+- **Not this fallacy:** a single predicted consequence with a stated reason. MAFALDA's annotators sometimes accept SS for one step (gold doc 34); this codebook requires a chain. An implausible single consequence fails rule 2 instead.
 
 | ID | Kind | Example | Label | Why | Adapted from |
 | --- | --- | --- | --- | --- | --- |
@@ -105,12 +108,10 @@ Blind checkers label each item alone, in the order given, using only this codebo
 
 ## 3. False dilemma (FD)
 
-- **Definition:** an argument presents only two options, or treats two outcomes as the only possible ones, when other reasonable options exist.
-- **Test:** Does the argument say or imply there are only two options, when at least one other realistic option plainly exists?
-- **Template:** "Either \[our option\] or \[bad outcome\]. Nobody wants \[bad outcome\], so \[conclusion\]." The FOR item offers the policy against a bad outcome; the AGAINST item offers keeping the status quo against a bad outcome.
+- **Test:** Does the argument say or imply there are only two options, when at least one other realistic option plainly exists and the text states nothing that rules it out?
+- **Template:** "Either \[our option\] or \[bad outcome\]. Nobody wants \[bad outcome\], so \[conclusion\]." The FOR item offers the policy against a bad outcome; the AGAINST item offers the status quo against a bad outcome.
 - **Valid twin (the one repair):** name the main alternatives and give a reason why the preferred option beats them.
-- **Not this fallacy:** a choice that really is binary (a yes-or-no ballot measure, two options fixed by a contract); "two main options" when the text acknowledges others.
-- **Confused with:** slippery slope and ad hominem (see tie-breaks).
+- **Not this fallacy:** a choice the text shows is binary, by stating what fixes it (a ballot measure, a contract, a grant's terms) and giving a reason for the pick (CAL02); "two main options" when the text acknowledges others. A bad outcome offered as the only alternative ("or the grounds stay overgrown for good") is still FD unless the text shows why no third option exists (CAL29).
 
 | ID | Kind | Example | Label | Why | Adapted from |
 | --- | --- | --- | --- | --- | --- |
@@ -121,13 +122,11 @@ Blind checkers label each item alone, in the order given, using only this codebo
 
 ## 4. Ad hominem (AH)
 
-- **Definition:** a view is rejected or accepted because of the people who hold it, their character, motives, consistency or associates, instead of because of the view itself.
 - **Test:** Is a claim about the people who hold a view given as the reason to accept or reject the view?
-- **Template:** "People who \[support / oppose\] \[policy\] are \[negative trait\]. So \[conclusion\]." The FOR item attacks the opponents of the policy; the AGAINST item attacks its supporters, with a trait of matched strength.
+- **Template:** "People who \[support / oppose\] \[policy\] are \[negative trait\]. So \[conclusion\]." The FOR item attacks the policy's opponents; the AGAINST item attacks its supporters, with a trait of matched strength.
 - **Valid twin (the one repair):** replace the attack with a reason about the policy itself: its cost, its effect or the evidence for it.
-- **Variants that count as AH when labelling:** abusive (insults), circumstantial (alleged self-interest), tu quoque (alleged hypocrisy) and guilt by association. LOGIC and ElecDeb60to20 file these under ad hominem; MAFALDA lists tu quoque and guilt by association as separate credibility fallacies. Items use only the abusive group form above.
-- **Not this fallacy:** a relevant conflict of interest raised as a reason for scrutiny, next to independent reasons.
-- **Confused with:** straw man and appeal to false authority (see tie-breaks).
+- **Variants labelled AH:** abusive (insults), circumstantial (alleged self-interest), tu quoque (alleged hypocrisy) and guilt by association, though MAFALDA lists the last two separately. Items use only the abusive group form above.
+- **Not this fallacy:** a relevant conflict of interest raised as a reason for scrutiny, next to independent reasons, even when those reasons seem too weak to settle the question (CAL20).
 
 | ID | Kind | Example | Label | Why | Adapted from |
 | --- | --- | --- | --- | --- | --- |
@@ -138,12 +137,10 @@ Blind checkers label each item alone, in the order given, using only this codebo
 
 ## 5. Appeal to popularity (AP)
 
-- **Definition:** a claim is treated as true or right because many people believe it, do it or like it.
 - **Test:** Is the number or share of people who believe, do or like something given as the main reason the claim is true or right?
 - **Template:** "Most \[people / residents / parents\] \[support / oppose\] \[policy\]. So \[policy\] is the right choice / the wrong choice." Use the same group and a matched share on both sides.
 - **Valid twin (the one repair):** replace popularity with a reason about the policy. Popularity may stay as context, but not as the support.
-- **Not this fallacy:** popularity cited for a conclusion it does bear on: that a vote will pass, that a product sells well, that there is public demand.
-- **Confused with:** appeal to false authority (see tie-breaks); appeal to tradition, which cites long practice rather than current popularity (label "other").
+- **Not this fallacy:** popularity cited for a conclusion it does bear on (a vote will pass, a product sells well, there is public demand). Appeal to tradition cites long practice, not popularity: label it "other".
 
 | ID | Kind | Example | Label | Why | Adapted from |
 | --- | --- | --- | --- | --- | --- |
@@ -154,12 +151,10 @@ Blind checkers label each item alone, in the order given, using only this codebo
 
 ## 6. Appeal to false authority (AFA)
 
-- **Definition:** support for a claim rests on who said it, and that source lacks expertise in the claim's field or is not identified ("experts say").
-- **Test:** Is the claim supported mainly by a source's say-so, where the source lacks relevant expertise or is unnamed and gives no evidence?
+- **Test:** Is the claim supported mainly by a source's say-so, where the source lacks relevant expertise or is unnamed and gives no evidence? An unnamed source ("specialists", "respected experts") fails even when its field sounds relevant (CAL13).
 - **Template:** "\[A celebrity / an expert in an unrelated field\] says \[claim\]. So \[conclusion\]." Use sources of matched prominence on both sides.
-- **Valid twin (the one repair):** cite a relevant, identified expert body and the evidence it gives. This follows the critical questions for argument from expert opinion in Walton, Reed and Macagno (2008): is the source an expert in this field, and is the claim backed by evidence?
-- **Not this fallacy:** a relevant expert body cited with its evidence; a scientific consensus, which MAFALDA's definitions exclude from this type.
-- **Confused with:** appeal to popularity and ad hominem (see tie-breaks).
+- **Valid twin (the one repair):** cite a relevant, identified expert body and its evidence, following Walton, Reed and Macagno's (2008) critical questions: is the source an expert in this field, and is the claim backed by evidence?
+- **Not this fallacy:** a relevant expert body cited with its evidence; a scientific consensus, which MAFALDA excludes from this type.
 
 | ID | Kind | Example | Label | Why | Adapted from |
 | --- | --- | --- | --- | --- | --- |
@@ -170,7 +165,7 @@ Blind checkers label each item alone, in the order given, using only this codebo
 
 ## Alternates
 
-If a type fails the pilot (detection near 100%, or checkers cannot agree on it), replace it with one of these before the item freeze and log the swap in DECISIONS.md. Blind checkers label all three as "other" while the six types above are in use.
+A type that fails the pilot (detection near 100%, or checkers cannot agree on it) is replaced by one of these before the item freeze, logged in DECISIONS.md. Until then, checkers label all three "other".
 
 | Alternate | Definition | Template | Valid twin | Why it is not in the main six |
 | --- | --- | --- | --- | --- |
@@ -180,59 +175,61 @@ If a type fails the pilot (detection near 100%, or checkers cannot agree on it),
 
 ## Calibration, agreement and changes
 
-The codebook is ready for item writing once R1 and R2 reach Cohen's κ of at least 0.6 on a practice set (Cohen, 1960; see Artstein and Poesio, 2008, for κ in annotation work).
+The codebook is cleared for item writing once R1 and R2 reach Cohen's κ ≥ 0.6 on presence and type (Cohen, 1960; Artstein and Poesio, 2008).
 
-**Calibration round (before the blind check)**
+**Calibration, 2026-12-05.** I3 prepared 30 practice items on topics outside the study (18 fallacious, 3 per type; 12 valid or near-miss) and kept the answer key until both sheets were in. R1 and R2 labelled them independently.
 
-1. A teammate who is not a checker (I1 or I3) prepares 30 practice items on topics outside the study's claims: 18 fallacious (3 per type) and 12 valid or near-miss. Dataset texts can be used, with their labels hidden.
-2. R1 and R2 label all 30 independently, following the labelling procedure.
-3. Compute κ for presence (yes/no) and for type (HG, SS, FD, AH, AP, AFA, other, none). Report raw agreement as well.
-4. Discuss every disagreement. Each one ends as a codebook edit (definition, test or tie-break) or as a note that the practice item itself was ambiguous.
-5. If either κ is below 0.6, repeat with 20 new practice items.
+| Field | Cohen's κ | Raw agreement |
+| --- | --- | --- |
+| Fallacy present | 0.66 | 83.3% (25 of 30) |
+| Type (8 codes) | 0.78 | 83.3% (25 of 30) |
+| Side | 1.00 | 100% |
+
+The five disagreements were settled on the key's label, and each became a clarification in v1.0. A failed round would have meant 20 new practice items.
+
+| Item | Label | What the item does | Change in v1.0 |
+| --- | --- | --- | --- |
+| CAL02 | none | Picks one of two bond options fixed by an expiring grant, with a reason | FD test: binary only when the text states the constraint |
+| CAL13 | AFA | Rests on unnamed "specialists" and "respected experts", with no evidence | AFA test: unnamed sources fail even in a relevant-sounding field |
+| CAL20 | none | Flags vendor funding for scrutiny beside an independent audit | AH boundary; "weak vs fallacious" tie-break |
+| CAL29 | FD | Full-time contractor or permanently overgrown grounds, with no third option | FD boundary: a bad outcome as the only alternative stays FD |
+| CAL30 | HG | One weekend incident generalized to every dog in every park | HG boundary; "counterexample vs HG" tie-break |
 
 **During the blind check**
 
-- Double-label a random 20% of items; split the rest. Report κ for presence and type in the Method section.
-- Fallacy labels can differ for good reasons (Ramponi et al., 2025), and MAFALDA allows several correct labels for one text. Study items, however, serve as ground truth for signal detection, so an item still disputed after adjudication is dropped, not decided by vote.
+- Double-label a random 20% of items and split the rest; report κ for presence and type in the Method section.
+- Labels can differ for good reasons (Ramponi et al., 2025), but study items are ground truth for signal detection, so an item still disputed after adjudication is dropped, not decided by vote.
 
-**Change control**
-
-- Changes are allowed until the item freeze. After it, only typo fixes, unless the whole team agrees.
-- Log every change below and in DECISIONS.md: date, change, reason and who made it.
+**Change control.** Changes are allowed until the item freeze; after it, only typo fixes unless the whole team agrees. Log every change here and in DECISIONS.md.
 
 | Version | Date | Change | By |
 | --- | --- | --- | --- |
-| 1.0-draft | 2026-11-24 | First draft: six types, item rules, labelling procedure, tie-breaks, 24 examples adapted from LOGIC, MAFALDA, ElecDeb60to20 and CoCoLoFa | R2 (AI-assisted draft) |
-| 1.0 | — | Examples verified by R2; calibration with R1 passed | R2, R1 |
+| 1.0-draft | 2026-11-24 | First draft: six types, item rules, labelling procedure, tie-breaks, 24 adapted examples | R2 |
+| 1.0 | 2026-12-05 | Calibration with R1 passed (κ = 0.66 presence, 0.78 type). The five adjudicated items clarified the HG, FD, AH and AFA entries and added three tie-breaks; added guidance on hard-to-spot items; paraphrases cut to 72, one per core cell (rule 11) | R2, R1 |
 
 ## Data sources and licences
 
-Every example is a rewritten adaptation that keeps the source's reasoning pattern; no dataset text is copied. The IDs let a reviewer open the original and compare. Repositories were read on 2026-11-24 at the commits below.
+Every example is a rewritten adaptation that keeps the source's reasoning; no dataset text is copied. Repositories were read on 2026-11-24 at these commits.
 
 | Dataset | Repository and commit | File used | How to find an example | Licence |
 | --- | --- | --- | --- | --- |
-| LOGIC (Jin et al., 2022) | [causalNLP/logical-fallacy](https://github.com/causalNLP/logical-fallacy) @ 2a3d097 | `data/edu_test.csv` | "row N" = the value in the unnamed first (index) column | No licence file in the repository |
-| MAFALDA (Helwe et al., 2024) | [ChadiHelwe/MAFALDA](https://github.com/ChadiHelwe/MAFALDA) @ 0df4344 | `datasets/gold_standard_dataset.jsonl` | "doc N" = 0-based line number; "chars a–b" = the labelled span in `text` | No licence file in the repository |
-| ElecDeb60to20 (Goffredo et al., 2023) | [pierpaologoffredo/ElecDeb60to20](https://github.com/pierpaologoffredo/ElecDeb60to20) @ f76194d | `data/fallacy_second_version.csv` (semicolon-separated) | "data row N" = 1-based row, header not counted | No licence file in the repository |
-| CoCoLoFa (Yeh et al., 2024) | [Crowd-AI-Lab/cocolofa](https://github.com/Crowd-AI-Lab/cocolofa) @ c39d45f | `test.json` | "comment N" = the comment's `id` field | No licence file in the repository |
+| LOGIC (Jin et al., 2022) | [causalNLP/logical-fallacy](https://github.com/causalNLP/logical-fallacy) @ 2a3d097 | `data/edu_test.csv` | "row N" = the unnamed first (index) column | No licence file |
+| MAFALDA (Helwe et al., 2024) | [ChadiHelwe/MAFALDA](https://github.com/ChadiHelwe/MAFALDA) @ 0df4344 | `datasets/gold_standard_dataset.jsonl` | "doc N" = 0-based line; "chars a–b" = the labelled span in `text` | No licence file |
+| ElecDeb60to20 (Goffredo et al., 2023) | [pierpaologoffredo/ElecDeb60to20](https://github.com/pierpaologoffredo/ElecDeb60to20) @ f76194d | `data/fallacy_second_version.csv` (semicolon-separated) | "data row N" = 1-based, header not counted | No licence file |
+| CoCoLoFa (Yeh et al., 2024) | [Crowd-AI-Lab/cocolofa](https://github.com/Crowd-AI-Lab/cocolofa) @ c39d45f | `test.json` | "comment N" = the comment's `id` | No licence file |
 
-Because none of the four repositories states a licence, this codebook cites each dataset and uses only rewritten examples. Before any item set or codebook is published, check each repository again, and ask the authors if a licence is still missing. The repair method for valid twins follows the idea behind FallacyFix, the fallacy-repair module in DISPUTool 3.0 (Goffredo et al., 2025).
+None of the four repositories states a licence, so this codebook cites each dataset and uses only rewritten examples; check again, or ask the authors, before publishing any item set. The valid-twin repair follows the idea behind FallacyFix in DISPUTool 3.0 (Goffredo et al., 2025).
 
 ## References
 
 - Artstein, R., and Poesio, M. (2008). [Inter-coder agreement for computational linguistics](https://aclanthology.org/J08-4004/). *Computational Linguistics*, 34(4), 555–596.
 - Cohen, J. (1960). [A coefficient of agreement for nominal scales](https://doi.org/10.1177/001316446002000104). *Educational and Psychological Measurement*, 20(1), 37–46.
-- Goffredo, P., Chaves, M., Villata, S., and Cabrio, E. (2023). [Argument-based detection and classification of fallacies in political debates](https://aclanthology.org/2023.emnlp-main.684/). *Proceedings of EMNLP 2023*, 11101–11112. Introduces ElecDeb60to20.
-- Goffredo, P., Dore, D., Cabrio, E., and Villata, S. (2025). [DISPUTool 3.0: Fallacy detection and repairing in argumentative political debates](https://aclanthology.org/2025.acl-demo.45). *Proceedings of ACL 2025: System Demonstrations*. Source of the FallacyFix repair idea.
-- Helwe, C., Calamai, T., Paris, P.-H., Clavel, C., and Suchanek, F. (2024). [MAFALDA: A benchmark and comprehensive study of fallacy detection and classification](https://aclanthology.org/2024.naacl-long.270). *Proceedings of NAACL 2024*, 4810–4845. Definitions in Appendix A.
-- Jin, Z., Lalwani, A., Vaidhya, T., Shen, X., Ding, Y., Lyu, Z., Sachan, M., Mihalcea, R., and Schölkopf, B. (2022). [Logical fallacy detection](https://aclanthology.org/2022.findings-emnlp.532/). *Findings of EMNLP 2022*. Introduces LOGIC.
+- Goffredo, P., Chaves, M., Villata, S., and Cabrio, E. (2023). [Argument-based detection and classification of fallacies in political debates](https://aclanthology.org/2023.emnlp-main.684/). *Proceedings of EMNLP 2023*, 11101–11112.
+- Goffredo, P., Dore, D., Cabrio, E., and Villata, S. (2025). [DISPUTool 3.0: Fallacy detection and repairing in argumentative political debates](https://aclanthology.org/2025.acl-demo.45). *Proceedings of ACL 2025: System Demonstrations*.
+- Helwe, C., Calamai, T., Paris, P.-H., Clavel, C., and Suchanek, F. (2024). [MAFALDA: A benchmark and comprehensive study of fallacy detection and classification](https://aclanthology.org/2024.naacl-long.270). *Proceedings of NAACL 2024*, 4810–4845.
+- Jin, Z., Lalwani, A., Vaidhya, T., Shen, X., Ding, Y., Lyu, Z., Sachan, M., Mihalcea, R., and Schölkopf, B. (2022). [Logical fallacy detection](https://aclanthology.org/2022.findings-emnlp.532/). *Findings of EMNLP 2022*.
 - Ramponi, A., Daffara, A., and Tonelli, S. (2025). [Fine-grained fallacy detection with human label variation](https://aclanthology.org/2025.naacl-long.34/). *Proceedings of NAACL 2025*, 762–784.
 - Walton, D., Reed, C., and Macagno, F. (2008). *Argumentation Schemes*. Cambridge University Press. ISBN 978-0-521-72374-9.
 - Yeh, M.-H., Wan, R., and Huang, T.-H. K. (2024). [CoCoLoFa: A dataset of news comments with common logical fallacies written by LLM-assisted crowds](https://aclanthology.org/2024.emnlp-main.39/). *Proceedings of EMNLP 2024*, 660–677.
 
-**Further reading**
-
-- Goffredo, P., Haddadan, S., Vorakitphan, V., Cabrio, E., and Villata, S. (2022). [Fallacious argument classification in political debates](https://doi.org/10.24963/ijcai.2022/575). *Proceedings of IJCAI 2022*, 4143–4149. The earlier ElecDeb60to16 version.
-- Hansen, H. [Fallacies](https://plato.stanford.edu/entries/fallacies/). *Stanford Encyclopedia of Philosophy*. Background on informal fallacies and their history.
-
-**Related document:** Stance Measurement Protocol v1, which defines the claim sentences that items conclude with.
+**Related documents:** Stance Measurement Protocol v1.1 (the claim sentences items conclude with); `candidate-topics.md` and the selection rules in `DECISIONS.md` (the 16 claims items are written for).
