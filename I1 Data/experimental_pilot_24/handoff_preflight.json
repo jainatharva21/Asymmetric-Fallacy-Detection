@@ -1,0 +1,17 @@
+{
+  "I2_exact_csv_loader": "PASS",
+  "matching_items": 24,
+  "intended_class_counts": {
+    "fallacious": 12,
+    "valid": 12
+  },
+  "prompt_pack_version": "1.0",
+  "prompt_pack_sha256": "f053376eedd301431ed56bf5411fa84bd9713c28b3d8596928c2bdc8d188b662",
+  "prompt_checker": "PASS: problems none",
+  "main_blind_calibration_rows_blank": 30,
+  "pilot_guard_tests_passed": 12,
+  "inference_imports_executed": false,
+  "model_downloads": 0,
+  "inference_run": false,
+  "approved_for_I2_run": false
+}

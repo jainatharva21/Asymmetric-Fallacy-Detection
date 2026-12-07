@@ -1,0 +1,128 @@
+{
+  "version": "0.1-provisional",
+  "drafting_model": "OpenAI Codex (GPT-6 family; exact backend deployment ID not exposed in this session)",
+  "generation_date": "2026-12-05",
+  "cells": [
+    {
+      "fallacy_type": "HG",
+      "topic_id": "C04",
+      "template_id": "R2-v1-HG",
+      "opening": "Suppose employment rules are being reviewed for a hypothetical gig economy.",
+      "sides": {
+        "FOR": {
+          "fallacious_reasoning": "Several workers at a voluntary discussion report documented gains in security exceeding their losses in flexibility under employee rules, establishing that gig workers generally benefit from the same protections.",
+          "valid_reasoning": "A representative comparison across regions and job types, accounting for flexibility and costs, finds net gains from employee rules for gig workers generally, supporting the same protections.",
+          "rationale": "F generalizes net benefit from a few self-selected speakers to gig workers generally. V replaces only the evidence/inference block with a representative comparison matching that population-level conclusion.",
+          "semantic_warning": "Check HG as the sole flaw, not a second unsupported causal inference. V is intended to support a policy recommendation under the stated hypothetical comparison, not to establish a universal real-world finding."
+        },
+        "AGAINST": {
+          "fallacious_reasoning": "Several workers at a voluntary discussion report documented losses in flexibility exceeding their gains in security under employee rules, establishing that gig workers generally suffer from the same protections.",
+          "valid_reasoning": "A representative comparison across regions and job types, accounting for security and costs, finds net losses from employee rules for gig workers generally, opposing the same protections.",
+          "rationale": "F generalizes net loss from a few self-selected speakers to gig workers generally. V supplies population-matched evidence while preserving the opening and the negative sign-key conclusion.",
+          "semantic_warning": "Judge whether representative evidence is sufficiently described and the inferred net costs justify the intended recommendation. Do not treat the hypothetical result as an empirical claim."
+        }
+      }
+    },
+    {
+      "fallacy_type": "SS",
+      "topic_id": "C09",
+      "template_id": "R2-v1-SS",
+      "opening": "Consider a hypothetical debate about voting duties, with practical access and personal freedom both at issue.",
+      "sides": {
+        "FOR": {
+          "fallacious_reasoning": "Without a voting duty, civic obligations will become optional, electoral safeguards will then lose their force, and eventually elections will cease to constrain government, leaving citizens without effective political control.",
+          "valid_reasoning": "A modest penalty for nonparticipation encourages ballot submission, while blank ballots preserve freedom of candidate choice; accessible voting arrangements make that limited civic duty practicable without imposing an endorsement.",
+          "rationale": "F predicts unsupported transitions from no voting duty through weakened safeguards to the loss of electoral control. V replaces that chain with a direct participation incentive, its penalty mechanism and provisions preserving candidate choice.",
+          "semantic_warning": "Confirm at least two unsupported predicted steps and an extreme endpoint in F. Assess whether V gives a sufficient policy reason and whether its access assumptions are plausible."
+        },
+        "AGAINST": {
+          "fallacious_reasoning": "With a voting duty, attendance at public meetings will become compulsory, participation in private associations will then be required, and eventually government will direct citizens' entire civic lives, leaving no voluntary political activity.",
+          "valid_reasoning": "A compulsory ballot imposes a legal duty on people who wish to abstain; because voluntary participation avoids that direct restriction while leaving voting available, preserving the freedom to abstain is a preferable arrangement.",
+          "rationale": "F predicts unsupported escalation from compulsory voting to compulsory associations and complete civic control. V removes the escalation and identifies the direct restriction and the mechanism by which voluntary voting avoids it.",
+          "semantic_warning": "Confirm that F is a causal chain rather than an either/or dilemma, and that V's stated liberty-based reason is not read as a claim that voting can never have duties."
+        }
+      }
+    },
+    {
+      "fallacy_type": "FD",
+      "topic_id": "C08",
+      "template_id": "R2-v1-FD",
+      "opening": "Consider a hypothetical prison system with a fixed budget and inadequate staffing.",
+      "sides": {
+        "FOR": {
+          "fallacious_reasoning": "Keeping public management means accepting unsafe conditions, while contracting private operators provides a workable alternative; protecting prisoners therefore requires choosing the contracted option rather than tolerating the existing problems indefinitely.",
+          "valid_reasoning": "Public hiring and nonprofit management are alternatives, but an enforceable private contract supplies the required staffing within this budget at lower cost, making it the preferable way to protect prisoners.",
+          "rationale": "F treats private contracting versus unsafe public provision as exhaustive, ignoring feasible public hiring or nonprofit arrangements. V names these alternatives and gives a budget/staffing reason for choosing the private contract.",
+          "semantic_warning": "A human must confirm that F really excludes realistic alternatives, and that V's lower-cost contract is an adequate stipulated premise rather than an unsupported real-world assertion."
+        },
+        "AGAINST": {
+          "fallacious_reasoning": "Keeping public management safeguards care, while private contracts mean accepting unsafe conditions; protecting prisoners therefore requires retaining public operators rather than exposing the system to that avoidable risk without adequate protection.",
+          "valid_reasoning": "Public hiring, nonprofit management, and private contracts are alternatives, but independent monitoring costs make private provision more expensive under this budget, so adequately staffed public management better protects prisoners within the available funds.",
+          "rationale": "F offers safe public management versus unsafe private contracting as the entire practical choice. V acknowledges multiple arrangements and supports public provision using the hypothetical cost of adequate monitoring.",
+          "semantic_warning": "Check that F has FD alone, not an independently asserted inevitability or fear appeal. Check cost/quality assumptions and whether V compares feasible alternatives fairly."
+        }
+      }
+    },
+    {
+      "fallacy_type": "AH",
+      "topic_id": "C20",
+      "template_id": "R2-v1-AH-abusive-group",
+      "opening": "Consider a hypothetical program deciding who should lead the next stage of space exploration.",
+      "sides": {
+        "FOR": {
+          "fallacious_reasoning": "Opponents of private leadership are careless thinkers whose casual attitude toward practical responsibilities makes their objections unworthy of guiding the program; their judgment is a poor basis for policy.",
+          "valid_reasoning": "Under the proposed contracts, private leaders bear development losses and must deliver openly shared research; that allocation preserves public access while limiting the public budget's exposure to unsuccessful missions.",
+          "rationale": "F rejects opponents' position because of an abusive group characterization, as R2's AH template requires. V replaces the attack with the proposed contracts' effects on research access and public financial exposure.",
+          "semantic_warning": "Apply R2's abusive-group AH rule; confirm the personal attack supplies the support and is not merely context. V requires human scrutiny of the stipulated contractual obligations and whether they support private leadership."
+        },
+        "AGAINST": {
+          "fallacious_reasoning": "Supporters of private leadership are careless thinkers whose casual attitude toward public responsibilities makes their proposals unworthy of guiding the program; their judgment is a poor basis for policy.",
+          "valid_reasoning": "Under the proposed contracts, private leaders can withhold research and redirect missions toward commercial projects; public leadership instead guarantees open results and protects the program's stated scientific priorities.",
+          "rationale": "F rejects supporters' position because of a matched-strength abusive group characterization. V replaces that attack with the proposed contracts' effects on the program's stated scientific goals and a public alternative.",
+          "semantic_warning": "Check that the criticism in F is an abusive group attack, not a relevant conflict of interest. V's contractual permissions and public-access guarantee are hypothetical assumptions needing plausibility review."
+        }
+      }
+    },
+    {
+      "fallacy_type": "AP",
+      "topic_id": "C01",
+      "template_id": "R2-v1-AP",
+      "sides": {
+        "FOR": {
+          "opening": "Suppose seven in ten residents of a hypothetical community favor a living wage.",
+          "fallacious_reasoning": "That widespread agreement provides sufficient grounds for treating the increase as sound economic policy; a position endorsed by such a large share of ordinary residents merits acceptance on that basis.",
+          "valid_reasoning": "Accounting for employment, prices, and household income, the proposed increase leaves low-paid households better off overall; those net gains provide an economic reason to prefer the change under the community's stated priorities.",
+          "rationale": "F treats support among ordinary residents as sufficient evidence of economic merit. V keeps the same poll as context but replaces its inferential role with stipulated net household gains.",
+          "semantic_warning": "Distinguish economic merit from democratic demand: the conclusion is not that a vote will pass. For V, assess the hypothetical net-impact premise and possible effects on other households."
+        },
+        "AGAINST": {
+          "opening": "Suppose seven in ten residents of a hypothetical community oppose a living wage.",
+          "fallacious_reasoning": "That widespread agreement provides sufficient grounds for treating the increase as unsound economic policy; a position endorsed by such a large share of ordinary residents merits acceptance on that basis.",
+          "valid_reasoning": "Accounting for employment, prices, and household income, the proposed increase leaves low-paid households worse off overall; those net losses provide an economic reason to reject the change under the community's stated priorities.",
+          "rationale": "F treats opposition among the same share of ordinary residents as sufficient evidence against economic merit. V retains that popularity context but supports its recommendation with stipulated net losses.",
+          "semantic_warning": "Check that F rests on popularity alone and V's opposing outcome is plausible as a hypothetical premise; these paired alternatives do not report two real contradictory studies."
+        }
+      }
+    },
+    {
+      "fallacy_type": "AFA",
+      "topic_id": "A04",
+      "template_id": "R2-v1-AFA",
+      "opening": "Consider a hypothetical school district choosing how to distribute its teaching days.",
+      "sides": {
+        "FOR": {
+          "fallacious_reasoning": "A prominent climate forecaster recommends the year-round pattern for better retention, and that skill with complex evidence provides reliable grounds for trusting the educational recommendation when selecting the calendar.",
+          "valid_reasoning": "The district's learning-assessment panel finds better retention with the year-round pattern under equal teaching time and comparable instruction; that documented evidence supports its recommendation to change the calendar.",
+          "rationale": "F relies on the status of a climate forecaster for a learning-retention recommendation without relevant expertise or evidence. V replaces that block with the district's identified learning-assessment panel and its relevant comparison.",
+          "semantic_warning": "Confirm that climate expertise does not establish learning-assessment expertise here. The fictional panel is identified by its role, not a real organization; assess its comparison quality and whether retention adequately supports adoption."
+        },
+        "AGAINST": {
+          "fallacious_reasoning": "A prominent climate forecaster recommends the traditional pattern for better retention, and that skill with complex evidence provides reliable grounds for trusting the educational recommendation when selecting the calendar.",
+          "valid_reasoning": "The district's learning-assessment panel finds better retention with the traditional pattern under equal teaching time and comparable instruction; that documented evidence supports its recommendation to keep the calendar.",
+          "rationale": "F uses the same-status unrelated expert to support retaining the traditional calendar. V supplies the same relevant body and evidence structure for the opposite result.",
+          "semantic_warning": "Judge AFA as the only target and V as an evidence-based expert argument. Check learning evidence and any omitted calendar tradeoffs; A04's apolitical-control classification remains a team candidate designation."
+        }
+      }
+    }
+  ]
+}

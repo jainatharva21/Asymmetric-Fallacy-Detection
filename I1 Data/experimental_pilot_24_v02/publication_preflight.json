@@ -1,0 +1,55 @@
+{
+  "repository": "jainatharva21/Assymetric-Fallacy-Detection",
+  "repository_private_verified_before_staging": true,
+  "default_branch": "main",
+  "branch": "i1/experimental-pilot-v02",
+  "latest_main_commit": "abbc660ef16e8d18319fc6678ba747d834146e62",
+  "base_branch": "i1/experimental-pilot-24",
+  "base_commit": "773a8831c59bb9d19ffd76613d7461fd238d0657",
+  "parent_pr": 11,
+  "parent_pr_merged": false,
+  "pr_base_if_parent_unmerged": "i1/experimental-pilot-24",
+  "merge_order": [
+    "PR #14 remains Draft; do not merge in this task",
+    "After PR #11 merges, the team will retarget/rebase v0.2 onto main",
+    "Follow the remaining team review/release requirements before any later merge or freeze"
+  ],
+  "original_checkout_and_pilot_preserved": true,
+  "reviewer_identity_confirmed": true,
+  "r2_labels_match": 8,
+  "independent_inter_annotator_agreement_established": false,
+  "v02_two_model_diagnostic_completed": false,
+  "frozen": false,
+  "publication_blocker": null,
+  "excluded": [
+    "R2_blind_screen_review.csv (607 unrelated stance-review rows)",
+    "raw ConvinceQA files",
+    "credentials",
+    "temporary files and caches",
+    "unrelated workbooks",
+    "unconfirmed v0.1 completed review"
+  ],
+  "current_main_i2_loader_matches_tested_source": true,
+  "tests_passed": 20,
+  "completed_review_notes_missing": 0,
+  "publication_ready": true,
+  "draft_publication_authorized": true,
+  "draft": true,
+  "publication_scope": "UPDATE_EXISTING_DRAFT_PR_NO_MERGE",
+  "merge_ready": false,
+  "merge_blockers": [
+    "No merge is authorized by this update; PR #14 remains Draft",
+    "PR #11 is still unmerged; retarget/rebase is a later team action",
+    "Independent annotation/adjudication and final release remain separate from the completed R2 annotation"
+  ],
+  "human_review_complete": false,
+  "notes_required_before_merge": true,
+  "r2_annotation_requirements_satisfied": true,
+  "r2_notes_present": 8,
+  "r2_confidence_counts": {
+    "3": 7,
+    "2": 1
+  },
+  "confidence_2_item": "P016_v02",
+  "r2_note_requirement_status": "SATISFIED: all eight original one-line notes supplied by Bharat are present"
+}

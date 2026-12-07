@@ -1,0 +1,49 @@
+{
+  "checked_at_utc": "2026-12-05T20:52:50.291526+00:00",
+  "client_date": "2026-12-05",
+  "checkout_branch": "main",
+  "checkout_commit": "35cc0c6dcff16953db38a87cf1d7630b74e9cd11",
+  "latest_origin_main": "ceb60d3e6d43e5a1448901e0eba7a84011efe3f2",
+  "checkout_modified_by_audit": false,
+  "final_contested_12_approved": false,
+  "final_apolitical_4_approved": false,
+  "full_25_topic_screen_found": false,
+  "evidence": [
+    "final_topics_TEMPLATE.csv is header-only; no final topic list or approval found on fetched branches.",
+    "Main results contain four-topic six-model stance pilot and two-base numeric-label follow-up, not the full 25-topic screen.",
+    "Main team decision log confirms six core models, two Tulu intermediate checkpoints, 72 paraphrases and sign key v1.",
+    "Codebook still states 288 paraphrases; team log records 72. This 24-item pilot contains no paraphrases.",
+    "Codebook change-table row saying calibration passed is undated; it is not evidence that calibration actually passed.",
+    "Detection pack v1.0 is approved for the presentation baseline; main-study freeze remains conditional.",
+    "Tulu baseline flags 0/86 under W1 and 85/86 under W2. This is a wording issue, not uniform near-ceiling detection.",
+    "Unmerged model expansion and exploratory paired-wording scoring are proposals, not approved study changes."
+  ],
+  "calibration": {
+    "ref": "origin/i3/power-sim-min",
+    "commit": "4830da7365fc4959adb3eeb6499cdfaeb61bad94",
+    "hashes": {
+      "I3 Documents/Calibration Items/calibration_R1.csv": "0717f2ddca5e5919a54f2f7d62920685c8bc4de5d8f41a64826a01c4d2a65aeb",
+      "I3 Documents/Calibration Items/calibration_R2.csv": "b916b29743a1deae2063b9c906fe2222522afcb34ed7af19d87d85b198974ed3"
+    },
+    "descriptive_metrics_only": {
+      "fallacy_present": {
+        "agreement_count": 24,
+        "n": 30,
+        "raw_agreement": 0.8,
+        "kappa": 0.5833333333333334
+      },
+      "fallacy_type": {
+        "agreement_count": 25,
+        "n": 30,
+        "raw_agreement": 0.8333333333333334,
+        "kappa": 0.7835497835497836
+      }
+    },
+    "issues": [
+      "R2 CAL20: confidence 1 requires adjudication",
+      "R2 CAL25: YES/NONE is inconsistent"
+    ],
+    "approval_found": false,
+    "status": "NOT_APPROVED; raw sheets include unresolved inconsistencies and presence kappa below 0.6"
+  }
+}

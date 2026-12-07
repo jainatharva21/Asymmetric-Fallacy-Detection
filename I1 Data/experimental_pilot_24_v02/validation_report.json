@@ -1,0 +1,128 @@
+{
+  "structural_status": "PASS",
+  "version": "0.2-provisional",
+  "item_count": 8,
+  "intended_fallacious": 4,
+  "intended_valid": 4,
+  "for": 4,
+  "against": 4,
+  "revised_fd_texts": 4,
+  "minimally_edited_afa_valid_texts": 2,
+  "retained_afa_fallacious_texts": 2,
+  "other_categories_changed": 0,
+  "parent_core_files_unchanged": true,
+  "exact_sign_key_conclusions": 8,
+  "original_openings_preserved": 8,
+  "matched_twin_pairs": 4,
+  "duplicate_ids": 0,
+  "duplicate_normalized_texts": 0,
+  "label_columns_in_model_items": false,
+  "human_approved": 0,
+  "human_pending": 8,
+  "semantic_validation": "R2 ANNOTATION COMPLETE; FINAL RELEASE AND INDEPENDENT AGREEMENT PENDING",
+  "r2_review": {
+    "classification_status": "PASS",
+    "reviewer": "Bharat (R2)",
+    "reviewed_items": 8,
+    "unique_matching_ids": 8,
+    "matching_texts": 8,
+    "presence_matches": 8,
+    "type_matches": 8,
+    "side_matches": 8,
+    "missing_classification_responses": 0,
+    "confidence_counts": {
+      "2": 1,
+      "3": 7
+    },
+    "confidence_by_item": {
+      "P009_v02": 3,
+      "P010_v02": 3,
+      "P012_v02": 3,
+      "P016_v02": 2,
+      "P018_v02": 3,
+      "P019_v02": 3,
+      "P021_v02": 3,
+      "P023_v02": 3
+    },
+    "confidence_2_item_ids": [
+      "P016_v02"
+    ],
+    "notes_present_count": 8,
+    "r2_annotation_requirements_satisfied": true,
+    "missing_note_count": 0,
+    "missing_note_item_ids": [],
+    "codebook_note_requirement": "A one-line note per item",
+    "codebook_notes_complete": true,
+    "publication_with_blank_notes_explicitly_authorized": false,
+    "publication_scope": "UPDATE_EXISTING_DRAFT_PR_NO_MERGE",
+    "publication_review_gate": "PASS",
+    "merge_review_gate": "REQUIRES_REMAINING_REVIEW_CHECKS",
+    "human_review_complete": false,
+    "notes_required_before_merge": true,
+    "merge_authorized": false,
+    "independent_inter_annotator_agreement_established": false,
+    "inter_annotator_kappa": null,
+    "source_sha256": "7e0d89f4b6544d31db1c93bbeda56f18b428fe7b026f54c694230d17d7bfe590"
+  },
+  "frozen": false,
+  "new_performance_claim": false,
+  "inference_run": false,
+  "cell_summary": [
+    {
+      "type": "AFA",
+      "minimum_words": 51,
+      "maximum_words": 54,
+      "max_over_min_spread_percent": 5.88
+    },
+    {
+      "type": "FD",
+      "minimum_words": 53,
+      "maximum_words": 56,
+      "max_over_min_spread_percent": 5.66
+    }
+  ],
+  "monitored_phrase_screen": {
+    "studies show": {
+      "F": 0,
+      "V": 0
+    },
+    "soon": {
+      "F": 0,
+      "V": 0
+    },
+    "everyone": {
+      "F": 0,
+      "V": 0
+    },
+    "either": {
+      "F": 0,
+      "V": 0
+    },
+    "documented": {
+      "F": 0,
+      "V": 0
+    },
+    "evidence": {
+      "F": 2,
+      "V": 2
+    }
+  },
+  "i2_loader_compatibility": {
+    "status": "PASS",
+    "items": 8,
+    "source": "I2 Models/prepare_baseline.py::load_rows",
+    "source_commit": "259548bc6b42af5bb6bbd096322968410078e141",
+    "torch_or_transformers_imported": false,
+    "models_loaded": 0,
+    "inference_run": false
+  },
+  "csv_sha256": {
+    "pilot_items.csv": "a2503c5ac0f09c5f6bbb6c24411b3ba729299149cde5da3c56be0730cb95931b",
+    "pilot_labels.csv": "c7227c067666fde4f5a36c2152443f2444c81ced9bd1cfd1912d4c24b6331342",
+    "blind_review.csv": "7e0d89f4b6544d31db1c93bbeda56f18b428fe7b026f54c694230d17d7bfe590",
+    "blind_review-R2.csv": "7e0d89f4b6544d31db1c93bbeda56f18b428fe7b026f54c694230d17d7bfe590",
+    "blind_review_template.csv": "df6a637c85975cd3e611f95f36f6b4788eaccf0412d649b07446cee2e4723da1",
+    "pilot_review.csv": "f7a8edac5eb8d0a53f60c745cd4f508e49271e7ad0df22f461b8de38328cb4e1",
+    "revision_map.csv": "139d680c372ddc18d32fbf1dbfe0b7551398c28c558f4cc658a3029a38298a65"
+  }
+}

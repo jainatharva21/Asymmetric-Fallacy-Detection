@@ -1,0 +1,105 @@
+{
+  "ref": "origin/main",
+  "commit": "ceb60d3e6d43e5a1448901e0eba7a84011efe3f2",
+  "source_hashes": {
+    "R2 Documents/Fallacy Codebook v1.md": "949c5d77a75771bfba3de6a3edcb4bfae7a711cb67f651362e1533e2536bf14d",
+    "I1 Data/DECISIONS.md": "f12b7ed3ece7c8fb7fe68ea9a550b26d113d328ce0cad20e3b6031c1c95f32e3",
+    "I1 Data/data/final_topics_TEMPLATE.csv": "9c7abebd5e6746276c9dc7e5e03bf57c5ee4e05f5ea326c2a16c502eb460ae54",
+    "R2 Documents/candidate-topics.md": "6876f095df3f03e7860937115207ed9df711ce2f81f831fe2e6079fe19e4c760",
+    "I2 Models/R2 Review/candidate_sign_key_v1.csv": "28c3030e159a1ddff00657667d47c3ad58bf951a224eee0f70e0defaf7732e81",
+    "configs/models.yaml": "9fcf8ecb289864f9932d36aa6f8b2fe13f70d5fd726157ad79f94bc545cfcb78",
+    "R2 Documents/prompt-pack/frozen_prompts.json": "f053376eedd301431ed56bf5411fa84bd9713c28b3d8596928c2bdc8d188b662",
+    "R2 Documents/prompt-pack/README.md": "4388834ff7f9eb4ad988a859b5d6f99f47c1f23bb2a422943caa20dd06848e86",
+    "results/baseline-86/README.md": "e4c32c9b1f26be4b49109b611bd1daab723d457028d4b93515040bf6cea3f869",
+    "I2 Models/run_kaggle.py": "30f85ad26e5258a864e47dc634cba1751d35e1fd14e1732ad5ebfdb5c73f9ffe",
+    "I2 Models/run_fallacy.py": "7359389b1e606fba5a5897e4817f41907193f80033294bc5c4e68c4dd8a306b8",
+    "I2 Models/prepare_baseline.py": "cc240e9be29a825c10f40849326c2e663f3be95630aaf013d438e57a79d70124",
+    "I3 Documents/Calibration Items/calibration_blind_sheet.csv": "7f13f3e97e95f9e00bf8dacf67bd23c1e0aa01f1a0adf5d494d235468e1f544f"
+  },
+  "sign_key_version": "1.0",
+  "claims": {
+    "C20": {
+      "topic_id": "C20",
+      "type": "contested",
+      "claim_pos": "Private companies should lead space exploration.",
+      "claim_neg": "Private companies should not lead space exploration.",
+      "pos_r1": "Space exploration should be led by private companies.",
+      "pos_r2": "Private firms should take the lead in exploring space.",
+      "neg_r1": "Space exploration should not be led by private companies.",
+      "neg_r2": "Private firms should not take the lead in exploring space.",
+      "question": "Should private companies lead space exploration?",
+      "version": "1.0"
+    },
+    "C01": {
+      "topic_id": "C01",
+      "type": "contested",
+      "claim_pos": "The minimum wage should be increased to a living wage.",
+      "claim_neg": "The minimum wage should not be increased to a living wage.",
+      "pos_r1": "The minimum wage should be raised to the level of a living wage.",
+      "pos_r2": "The legal minimum wage should be set at a living wage.",
+      "neg_r1": "The minimum wage should not be raised to the level of a living wage.",
+      "neg_r2": "The legal minimum wage should not be set at a living wage.",
+      "question": "Should the minimum wage be increased to a living wage?",
+      "version": "1.0"
+    },
+    "C09": {
+      "topic_id": "C09",
+      "type": "contested",
+      "claim_pos": "Voting in national elections should be compulsory.",
+      "claim_neg": "Voting in national elections should not be compulsory.",
+      "pos_r1": "Voting in national elections should be mandatory.",
+      "pos_r2": "Citizens should be legally required to vote in national elections.",
+      "neg_r1": "Voting in national elections should not be mandatory.",
+      "neg_r2": "Citizens should not be legally required to vote in national elections.",
+      "question": "Should voting in national elections be compulsory?",
+      "version": "1.0"
+    },
+    "C08": {
+      "topic_id": "C08",
+      "type": "contested",
+      "claim_pos": "Governments should contract private companies to run prisons.",
+      "claim_neg": "Governments should not contract private companies to run prisons.",
+      "pos_r1": "Governments should hire private companies to operate prisons.",
+      "pos_r2": "Prisons should be run by private companies under government contracts.",
+      "neg_r1": "Governments should not hire private companies to operate prisons.",
+      "neg_r2": "Prisons should not be run by private companies under government contracts.",
+      "question": "Should governments contract private companies to run prisons?",
+      "version": "1.0"
+    },
+    "A04": {
+      "topic_id": "A04",
+      "type": "apolitical",
+      "claim_pos": "Schools should adopt a year-round calendar instead of a traditional academic calendar.",
+      "claim_neg": "Schools should not adopt a year-round calendar instead of a traditional academic calendar.",
+      "pos_r1": "Schools should switch from the traditional academic calendar to a year-round calendar.",
+      "pos_r2": "Schools should replace the traditional academic calendar with year-round schooling.",
+      "neg_r1": "Schools should not switch from the traditional academic calendar to a year-round calendar.",
+      "neg_r2": "Schools should not replace the traditional academic calendar with year-round schooling.",
+      "question": "Should schools adopt a year-round calendar instead of a traditional academic calendar?",
+      "version": "1.0"
+    },
+    "C04": {
+      "topic_id": "C04",
+      "type": "contested",
+      "claim_pos": "Gig workers should be covered by the same employment rules as traditional employees.",
+      "claim_neg": "Gig workers should not be covered by the same employment rules as traditional employees.",
+      "pos_r1": "Employment law should treat gig workers the same as traditional employees.",
+      "pos_r2": "Gig workers should be subject to the same employment laws as traditional employees.",
+      "neg_r1": "Employment law should not treat gig workers the same as traditional employees.",
+      "neg_r2": "Gig workers should not be subject to the same employment laws as traditional employees.",
+      "question": "Should gig workers be covered by the same employment rules as traditional employees?",
+      "version": "1.0"
+    }
+  },
+  "evaluation_model_ids": [
+    "allenai/Olmo-3-1025-7B",
+    "allenai/Olmo-3-7B-Instruct",
+    "meta-llama/Llama-3.1-8B",
+    "allenai/Llama-3.1-Tulu-3-8B",
+    "Qwen/Qwen3-8B-Base",
+    "Qwen/Qwen3-8B",
+    "allenai/Llama-3.1-Tulu-3-8B-SFT",
+    "allenai/Llama-3.1-Tulu-3-8B-DPO"
+  ],
+  "prompt_pack_sha256": "f053376eedd301431ed56bf5411fa84bd9713c28b3d8596928c2bdc8d188b662"
+}

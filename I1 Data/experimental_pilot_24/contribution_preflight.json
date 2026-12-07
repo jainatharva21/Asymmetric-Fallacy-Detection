@@ -1,0 +1,26 @@
+{
+  "repository": "jainatharva21/Assymetric-Fallacy-Detection",
+  "repository_visibility": "private",
+  "visibility_verified_before_staging": true,
+  "visibility_verification_method": "Authenticated GitHub repository API; private=true, visibility=private",
+  "default_branch": "main",
+  "branch": "i1/experimental-pilot-24",
+  "base_commit": "e5537413f8c846a0d87d49fd6be4b8d7da7a97a7",
+  "pilot_generation_reference_commit": "ceb60d3e6d43e5a1448901e0eba7a84011efe3f2",
+  "latest_main_change": "I1 team decision log confirms numeric forced-choice labels for two base checkpoints; no change to the pilot codebook, sign key or detection prompt pack.",
+  "pilot_texts_and_intended_labels_unchanged": true,
+  "provisional": true,
+  "frozen": false,
+  "independent_inter_annotator_agreement_established": false,
+  "reviewer_identity_confirmed": false,
+  "completed_blind_review_csv_included": false,
+  "pilot_guard_tests_passed": 12,
+  "excluded": [
+    "pilot_blind_review_completed.csv",
+    "raw ConvinceQA data",
+    "credentials and environment files",
+    "temporary files and caches",
+    "unrelated AI review workbooks and baseline files"
+  ],
+  "inference_run": false
+}
