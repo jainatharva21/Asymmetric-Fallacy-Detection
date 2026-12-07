@@ -105,27 +105,45 @@
     "P022": "b6977c7b9c53024f8557a8b2bbdbba22244ecb567bf29115289012c09ba7c4fc",
     "P024": "9b0ef54a782bd4704bd8d99f4a870e71636c2ced8273b9cf276c5270b889bad2"
   },
-  "human_pending_scope": "Final release and independent annotation/adjudication; R2 classification responses are complete",
+  "human_pending_scope": "Independent annotation/adjudication and final release; R2 annotation fields and notes are complete",
   "r2_review_summary": {
     "reviewer_id": "R2",
     "reviewer_name": "Bharat",
     "reviewer_identity_confirmed": true,
     "identity_confirmation_source": "User explicitly identifies Bharat as R2 and confirms completion of the supplied blind review",
-    "source_file": "blind_review-R2.csv",
-    "source_sha256": "a4ad4a99bdf7618fccc053cc81413518f7096b571d8edcf5904e73c4ac104727",
+    "source_file": "blind_review.csv",
+    "source_sha256": "7e0d89f4b6544d31db1c93bbeda56f18b428fe7b026f54c694230d17d7bfe590",
     "reviewed_items": 8,
     "presence_matches": 8,
     "type_matches": 8,
     "side_matches": 8,
     "missing_classification_responses": 0,
-    "missing_note_count": 8,
-    "publication_with_blank_notes_explicitly_authorized": true,
-    "authorization_source": "I1 explicitly instructed publishing the provisional dependent Draft PR with all notes blank; do not merge until Bharat supplies the notes and review requirements are satisfied.",
+    "missing_note_count": 0,
+    "publication_with_blank_notes_explicitly_authorized": false,
+    "authorization_source": "I1 instructed committing and pushing Bharat’s completed eight-item review and updating Draft PR #14 without merging.",
     "independent_inter_annotator_agreement_established": false,
     "inter_annotator_kappa": null,
     "new_two_model_diagnostic_completed": false,
-    "authorization_scope": "PROVISIONAL_DEPENDENT_DRAFT_PR_ONLY",
+    "authorization_scope": "UPDATE_EXISTING_DRAFT_PR_NO_MERGE",
     "human_review_complete": false,
-    "notes_required_before_merge": true
+    "notes_required_before_merge": true,
+    "compatibility_copy": "blind_review-R2.csv",
+    "supersedes_source_sha256": "a4ad4a99bdf7618fccc053cc81413518f7096b571d8edcf5904e73c4ac104727",
+    "notes_present_count": 8,
+    "confidence_by_item": {
+      "P016_v02": 2,
+      "P021_v02": 3,
+      "P019_v02": 3,
+      "P023_v02": 3,
+      "P009_v02": 3,
+      "P018_v02": 3,
+      "P012_v02": 3,
+      "P010_v02": 3
+    },
+    "confidence_counts": {
+      "3": 7,
+      "2": 1
+    },
+    "r2_annotation_requirements_satisfied": true
   }
 }

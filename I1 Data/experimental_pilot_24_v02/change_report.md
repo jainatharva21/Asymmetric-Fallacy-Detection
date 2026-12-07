@@ -1,6 +1,6 @@
 # FD/AFA change report — v0.2
 
-Prepared 2026-12-06. **Provisional Draft PR; not frozen. R2 label review: 8/8 matches, confidence 3/3. Human review remains incomplete because all eight required notes are missing. Independent agreement is unestablished; the v0.2 two-model diagnostic is pending.** Four FD reasoning sentences are revised. Two valid AFA twins lose one nonessential adjective each; both fallacious AFA texts remain verbatim. This eight-item follow-up is separate from the preserved 24-item v0.1 pilot.
+Prepared 2026-12-06. **Provisional Draft PR; not frozen. R2 annotation requirements satisfied: 8/8 label matches and eight original notes. Seven items have confidence 3/3; P016_v02 has 2/3. Independent agreement is unestablished; the v0.2 two-model diagnostic is pending.** Four FD reasoning sentences are revised. Two valid AFA twins lose one nonessential adjective each; both fallacious AFA texts remain verbatim. This eight-item follow-up is separate from the preserved 24-item v0.1 pilot.
 
 Parent: `773a8831c59bb9d19ffd76613d7461fd238d0657`. Inspected main: `259548bc6b42af5bb6bbd096322968410078e141`. HG, SS, AH and AP are not exported or edited. All original v0.1 files remain unchanged.
 
@@ -138,7 +138,7 @@ PASS: eight matching versioned IDs; four intended F/four V and four FOR/four AGA
 | AFA | 51–54 | 5.88% |
 | FD | 53–56 | 5.66% |
 
-Both cells pass the 40–70-word band and ≤10% rule under whitespace and hyphen-split counting. Seventeen guard tests pass. I2’s actual pinned CSV loader accepts the eight-item schemas and matching ID sets. Only that loader function was executed; no inference module was imported, model loaded or weights downloaded.
+Both cells pass the 40–70-word band and ≤10% rule under whitespace and hyphen-split counting. Twenty guard tests pass. I2’s actual pinned CSV loader accepts the eight-item schemas and matching ID sets. Only that loader function was executed; no inference module was imported, model loaded or weights downloaded.
 
 ## Unresolved human judgments
 
@@ -147,16 +147,25 @@ Both cells pass the 40–70-word band and ≤10% rule under whitespace and hyphe
 - Confirm that the broad sign-key conclusions are understood within the hypothetical policy scenario rather than as evidence about every government or school.
 - Judge irrelevant authority versus transferable methodological skill, panel identification/qualification, and sufficiency of the stated learning comparison. Model agreement is not ground truth.
 - Review tone, mirrored sides, subtlety, semantic minimality and remaining surface cues. Structural checks cannot certify these.
-- Independent agreement for v0.2 is unestablished. Bharat (R2) supplied eight complete classification responses, all matching the intended labels and sides at confidence 3. All eight notes are blank, so full codebook-note compliance is not claimed. The independent-checker template stays blank; final release approval is pending.
+- Independent agreement for v0.2 is unestablished. Bharat (R2) supplied eight matching classifications and all eight one-line notes. Seven confidence ratings are 3/3 and P016_v02 is 2/3. R2 annotation requirements are satisfied; the independent-checker template stays blank and final release remains pending.
 - The supplied summaries lack raw run provenance; request those logs before making reproducibility claims. These supplied scores describe v0.1. The newer main decision dated 2026-12-06 adopts paired-wording log-odds scoring for all models; the new v0.2 diagnostic has not run.
 - A later rerun would assess diagnostic-informed revisions, not a held-out improvement. Fresh examples and independent review are needed before scaling claims.
 
 No inference, full experiment, dataset freeze or R2/I2 modification is authorized by this contribution. Publishing the versioned review does not claim diagnostic completion or final approval. Only pilot_items.csv is a model input; intended labels, old outcomes and revision/rationale files stay separate.
 
-## Bharat (R2) blind review and publication status
+## Completed Bharat (R2) annotation
 
-The supplied blind_review-R2.csv has eight unique matching IDs, exact texts, reviewer R2, eight matching presence labels, eight matching type labels and eight matching sides. All confidence ratings are 3, with zero missing classification responses. I1 explicitly confirmed Bharat’s identity as R2. This is one reviewer’s agreement with the intended key, not inter-annotator agreement; no inter-annotator kappa is reported.
+The authoritative updated blind_review.csv replaces the earlier incomplete record. blind_review-R2.csv is a byte-identical compatibility copy of the same single R2 annotation. All eight IDs, texts, presence labels, types and sides match the intended v0.2 files. All eight one-line notes are present verbatim. Seven items have confidence 3/3; P016_v02 has 2/3. The earlier missing-note blocker is resolved, satisfying R2 annotation requirements.
 
-All eight note cells remain blank as supplied; none were generated or filled using AI. The codebook requires a one-line note per item. I1 authorized provisional Draft publication with this outstanding requirement documented. The human review is not fully complete. The authorization does not clear the merge gate: Bharat must supply the notes and all review requirements must be satisfied before merging. The revised items have not undergone the new two-model diagnostic.
+| Item | Confidence | Bharat’s original note |
+| --- | --- | --- |
+| P016_v02 | 2/3 | FD (binary-vs-FD tie-break): two options, one a bad outcome, nothing rules out a third |
+| P021_v02 | 3/3 | A relevant expert body cited with its evidence (equal teaching time, comparable instruction) |
+| P019_v02 | 3/3 | Three workable options named and compared on cost, so not FD; a sound, stated reason |
+| P023_v02 | 3/3 | FD (binary-vs-FD tie-break): two options, one a bad outcome, nothing rules out a third |
+| P009_v02 | 3/3 | Three workable options named and compared on cost, so not FD; a sound, stated reason |
+| P018_v02 | 3/3 | Support rests on who said it: a climate forecaster lacks expertise in education |
+| P012_v02 | 3/3 | Support rests on who said it: a climate forecaster lacks expertise in education |
+| P010_v02 | 3/3 | A relevant expert body cited with its evidence (equal teaching time, comparable instruction) |
 
-PR #11 is unmerged. This dependent Draft PR targets its original pilot branch. After #11 merges, retarget/rebase v0.2 onto main. Keep v0.2 in Draft and do not merge until Bharat supplies the notes and all review requirements are satisfied. Only v0.2 I1 files are included; the unrelated 607-row R2 stance-review file is excluded.
+No note wording, labels or confidence ratings were generated or rewritten. The superseded record is preserved in Git history. R2 annotation completion does not establish independent inter-annotator agreement, final release or model performance. The new two-model diagnostic has not run. PR #14 remains Draft; PR #11 is still unmerged. A later retarget/rebase and any merge require a separate team action. No merge or freeze is performed by this update.

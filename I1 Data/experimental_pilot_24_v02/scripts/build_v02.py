@@ -61,7 +61,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ref', default='origin/main')
     args = parser.parse_args()
-    outputs = ['pilot_items.csv', 'pilot_labels.csv', 'blind_review.csv', 'pilot_review.csv',
+    outputs = ['pilot_items.csv', 'pilot_labels.csv', 'blind_review.csv', 'blind_review-R2.csv', 'blind_review_template.csv', 'pilot_review.csv',
                'revision_map.csv', 'manifest.json', 'diagnostic_audit.json']
     if any((ROOT / name).exists() for name in outputs):
         raise SystemExit('Preserve existing outputs/reviewer edits; create a new version instead')
@@ -153,7 +153,7 @@ def main():
     write_csv(ROOT / 'revision_map.csv', MAP_FIELDS, mapping)
     blind = [{'item_id': r['item_id'], 'text': r['text'], **dict.fromkeys(BLIND_FIELDS[2:], '')} for r in records]
     Random(607).shuffle(blind)
-    write_csv(ROOT / 'blind_review.csv', BLIND_FIELDS, blind)
+    write_csv(ROOT / 'blind_review_template.csv', BLIND_FIELDS, blind)
     (ROOT / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     (ROOT / 'diagnostic_audit.json').write_text(json.dumps(diagnostic, ensure_ascii=False, indent=2) + '\n')
     print('Prepared v0.2: four FD reasoning revisions, two one-word AFA valid edits, two AFA positives retained; all eight await human review.')

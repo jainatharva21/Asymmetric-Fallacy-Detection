@@ -45,7 +45,9 @@ def i2_compatibility(root, manifest):
 
 def validate_r2_review(root, manifest):
     """Check the supplied review; never invent notes or inter-annotator agreement."""
-    path = root / 'blind_review-R2.csv'
+    path = root / 'blind_review.csv'
+    require((root / 'blind_review-R2.csv').read_bytes() == path.read_bytes(),
+            'R2 compatibility review copy is stale or differs from the canonical completed review')
     rows = load(path, BLIND_FIELDS)
     expected = {i + '_v02' for i in EXPECTED_IDS}
     require(len(rows) == 8 and {r['item_id'] for r in rows} == expected,
@@ -55,6 +57,8 @@ def validate_r2_review(root, manifest):
     intended = {r['item_id']: r for r in load(root / 'pilot_review.csv', REVIEW_FIELDS)}
     missing_notes = []
     confidences = Counter()
+    confidence_by_item = {}
+    present_notes = 0
     for r in rows:
         iid = r['item_id']
         require(r['text'] == items[iid]['text'], iid + ': R2 reviewed text differs')
@@ -68,36 +72,48 @@ def validate_r2_review(root, manifest):
         require(r['side'].strip().upper() == intended[iid]['side'], iid + ': R2 side mismatch')
         require(r['confidence'].strip() in ('1', '2', '3'), iid + ': invalid R2 confidence')
         confidences[r['confidence'].strip()] += 1
+        confidence_by_item[iid] = int(r['confidence'].strip())
         if not r['note'].strip():
             missing_notes.append(iid)
+        else:
+            require('\n' not in r['note'] and '\r' not in r['note'], iid + ': review note is not one line')
+            present_notes += 1
     summary = manifest.get('r2_review_summary', {})
     require(summary.get('reviewer_id') == 'R2' and summary.get('reviewer_identity_confirmed') is True,
             'R2 identity confirmation missing from review provenance')
     require(summary.get('independent_inter_annotator_agreement_established') is False
             and summary.get('inter_annotator_kappa') is None, 'One R2 review cannot establish inter-annotator agreement')
     require(summary.get('source_sha256') == sha(path.read_bytes()), 'Completed R2 review hash changed')
+    require(summary.get('source_file') == 'blind_review.csv', 'Canonical R2 review source must be blind_review.csv')
     require(summary.get('reviewed_items') == 8 and summary.get('presence_matches') == 8
             and summary.get('type_matches') == 8 and summary.get('side_matches') == 8,
             'R2 review summary counts differ from actual matching labels')
     require(summary.get('missing_note_count') == len(missing_notes), 'Missing-note count differs from actual R2 sheet')
+    require(summary.get('notes_present_count') == present_notes, 'Present-note count differs from actual R2 sheet')
+    require(summary.get('confidence_by_item') == confidence_by_item, 'Confidence summary differs from actual R2 sheet')
+    require(summary.get('r2_annotation_requirements_satisfied') == (not missing_notes),
+            'R2 annotation completion claim differs from actual required fields and notes')
     draft_authorized = summary.get('publication_with_blank_notes_explicitly_authorized') is True
     if draft_authorized:
         require(bool(summary.get('authorization_source', '').strip()), 'Publication exception needs an explicit user authorization source')
         require(summary.get('authorization_scope') == 'PROVISIONAL_DEPENDENT_DRAFT_PR_ONLY',
                 'Missing notes may be bypassed only for the explicitly authorized provisional Draft PR')
     require(summary.get('human_review_complete') is False and summary.get('notes_required_before_merge') is True,
-            'R2 label agreement must not mark review complete or waive required notes before merge')
+            'One R2 annotation must not mark review complete or waive required notes before merge')
     return {'classification_status': 'PASS', 'reviewer': 'Bharat (R2)', 'reviewed_items': 8,
             'unique_matching_ids': 8, 'matching_texts': 8, 'presence_matches': 8, 'type_matches': 8,
             'side_matches': 8, 'missing_classification_responses': 0, 'confidence_counts': dict(confidences),
+            'confidence_by_item': dict(sorted(confidence_by_item.items())),
+            'confidence_2_item_ids': sorted(i for i, c in confidence_by_item.items() if c == 2),
+            'notes_present_count': present_notes, 'r2_annotation_requirements_satisfied': not missing_notes,
             'missing_note_count': len(missing_notes), 'missing_note_item_ids': sorted(missing_notes),
             'codebook_note_requirement': 'A one-line note per item',
             'codebook_notes_complete': not missing_notes,
             'publication_with_blank_notes_explicitly_authorized': draft_authorized,
-            'publication_scope': 'PROVISIONAL_DEPENDENT_DRAFT_PR_ONLY' if draft_authorized else None,
+            'publication_scope': summary.get('authorization_scope'),
             'publication_review_gate': 'PASS' if not missing_notes or draft_authorized else 'BLOCKED_MISSING_CODEBOOK_NOTES',
             'merge_review_gate': 'BLOCKED_MISSING_CODEBOOK_NOTES' if missing_notes else 'REQUIRES_REMAINING_REVIEW_CHECKS',
-            'human_review_complete': False, 'notes_required_before_merge': True,
+            'human_review_complete': False, 'notes_required_before_merge': True, 'merge_authorized': False,
             'independent_inter_annotator_agreement_established': False, 'inter_annotator_kappa': None,
             'source_sha256': sha(path.read_bytes())}
 
@@ -120,9 +136,9 @@ def validate(root=ROOT):
     items = load(root / 'pilot_items.csv', ITEM_FIELDS)
     labels = load(root / 'pilot_labels.csv', LABEL_FIELDS)
     review = load(root / 'pilot_review.csv', REVIEW_FIELDS)
-    blind = load(root / 'blind_review.csv', BLIND_FIELDS)
+    blind = load(root / 'blind_review_template.csv', BLIND_FIELDS)
     mapping = load(root / 'revision_map.csv', MAP_FIELDS)
-    r2_rows = load(root / 'blind_review-R2.csv', BLIND_FIELDS) if (root / 'blind_review-R2.csv').exists() else []
+    r2_rows = load(root / 'blind_review.csv', BLIND_FIELDS) if (root / 'blind_review.csv').exists() else []
     r2_by_id = {r['item_id']: r for r in r2_rows}
     has_r2_summary = bool(manifest.get('r2_review_summary'))
     expected = {i + '_v02' for i in EXPECTED_IDS}
@@ -185,7 +201,7 @@ def validate(root=ROOT):
             require(iid in r2_by_id and r['reviewer_id'] == 'R2' and r['reviewer_decision'] == 'LABELS_MATCH'
                     and not r['corrected_label'] and r['reviewer_notes'] == r2_by_id[iid]['note'],
                     iid + ': construction metadata differs from the actual R2 review')
-            require(r['human_review_status'] == 'R2_LABEL_REVIEW_MATCHED_RELEASE_PENDING'
+            require(r['human_review_status'] == 'R2_ANNOTATION_COMPLETE_RELEASE_PENDING'
                     and r['include_in_frozen_dataset'] == 'false', iid + ': unapproved item marked reviewed/frozen')
         else:
             require(all(not r[k] for k in HUMAN_FIELDS), iid + ': draft review fields are no longer blank')
@@ -235,13 +251,13 @@ def validate(root=ROOT):
             'original_openings_preserved': 8, 'matched_twin_pairs': 4,
             'duplicate_ids': 0, 'duplicate_normalized_texts': 0, 'label_columns_in_model_items': False,
             'human_approved': 0, 'human_pending': 8,
-            'semantic_validation': ('R2 LABELS MATCH; FINAL RELEASE AND INDEPENDENT AGREEMENT PENDING' if has_r2_summary else 'PENDING HUMAN REVIEW'),
+            'semantic_validation': ('R2 ANNOTATION COMPLETE; FINAL RELEASE AND INDEPENDENT AGREEMENT PENDING' if has_r2_summary else 'PENDING HUMAN REVIEW'),
             'r2_review': r2_report,
             'frozen': False, 'new_performance_claim': False, 'inference_run': False,
             'cell_summary': sorted(cell_summary, key=lambda c: c['type']),
             'monitored_phrase_screen': phrase_screen, 'i2_loader_compatibility': compatibility,
             'csv_sha256': {name: sha((root / name).read_bytes()) for name in
-                           ('pilot_items.csv', 'pilot_labels.csv', 'blind_review.csv', 'pilot_review.csv', 'revision_map.csv')}}
+                           ('pilot_items.csv', 'pilot_labels.csv', 'blind_review.csv', 'blind_review-R2.csv', 'blind_review_template.csv', 'pilot_review.csv', 'revision_map.csv')}}
 
 
 def main():

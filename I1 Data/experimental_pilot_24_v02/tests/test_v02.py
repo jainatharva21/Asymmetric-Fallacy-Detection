@@ -20,7 +20,7 @@ class RevisionGuards(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         for name in ('manifest.json', 'revision_plan.json', 'pilot_items.csv', 'pilot_labels.csv',
-                     'pilot_review.csv', 'blind_review.csv', 'blind_review-R2.csv', 'revision_map.csv'):
+                     'pilot_review.csv', 'blind_review.csv', 'blind_review-R2.csv', 'blind_review_template.csv', 'revision_map.csv'):
             shutil.copyfile(ROOT / name, self.root / name)
 
     def save(self, name, rows):
@@ -39,6 +39,7 @@ class RevisionGuards(unittest.TestCase):
         self.assertEqual(report['retained_afa_fallacious_texts'], 2)
         self.assertEqual(report['other_categories_changed'], 0)
         self.assertEqual(report['r2_review']['reviewed_items'], 8)
+        self.assertTrue(report['r2_review']['r2_annotation_requirements_satisfied'])
         self.assertFalse(report['r2_review']['independent_inter_annotator_agreement_established'])
 
     def test_gold_label_column_cannot_enter_model_input(self):
@@ -93,7 +94,7 @@ class RevisionGuards(unittest.TestCase):
         r['text'] = ' '.join(r[k] for k in ('opening', 'reasoning_step', 'conclusion'))
         r['word_count'] = str(len(r['text'].split()))
         self.save('pilot_review.csv', rows)
-        for name in ('pilot_items.csv', 'blind_review.csv'):
+        for name in ('pilot_items.csv', 'blind_review_template.csv'):
             rows2 = load(self.root / name)
             next(x for x in rows2 if x['item_id'] == iid)['text'] = r['text']
             self.save(name, rows2)
@@ -120,48 +121,63 @@ class RevisionGuards(unittest.TestCase):
             i2_compatibility(self.root, json.loads((self.root / 'manifest.json').read_text()))
 
     def run_review_check(self):
-        # Refresh only the simulated review hash so field-level checks remain tested.
+        # Keep simulated provenance consistent, so field-level checks remain tested.
         path = self.root / 'manifest.json'
         manifest = json.loads(path.read_text())
-        manifest['r2_review_summary']['source_sha256'] = sha((self.root / 'blind_review-R2.csv').read_bytes())
+        data = (self.root / 'blind_review.csv').read_bytes()
+        (self.root / 'blind_review-R2.csv').write_bytes(data)
+        rows = load(self.root / 'blind_review.csv')
+        summary = manifest['r2_review_summary']
+        summary['source_sha256'] = sha(data)
+        summary['missing_note_count'] = sum(not r['note'].strip() for r in rows)
+        summary['notes_present_count'] = len(rows) - summary['missing_note_count']
+        summary['r2_annotation_requirements_satisfied'] = not summary['missing_note_count']
+        summary['confidence_by_item'] = {r['item_id']: int(r['confidence']) for r in rows}
         path.write_text(json.dumps(manifest))
         return validate_r2_review(self.root, manifest)
 
     def test_r2_reviewer_identity_must_match(self):
-        rows = load(self.root / 'blind_review-R2.csv')
+        rows = load(self.root / 'blind_review.csv')
         rows[0]['reviewer_id'] = 'R1'
-        self.save('blind_review-R2.csv', rows)
+        self.save('blind_review.csv', rows)
         with self.assertRaisesRegex(ValueError, 'identity mismatch'):
             self.run_review_check()
 
     def test_missing_r2_classification_response_blocks(self):
-        rows = load(self.root / 'blind_review-R2.csv')
+        rows = load(self.root / 'blind_review.csv')
         rows[0]['fallacy_present'] = ''
-        self.save('blind_review-R2.csv', rows)
+        self.save('blind_review.csv', rows)
         with self.assertRaisesRegex(ValueError, 'missing R2 response'):
             self.run_review_check()
 
     def test_duplicate_r2_item_id_blocks(self):
-        rows = load(self.root / 'blind_review-R2.csv')
+        rows = load(self.root / 'blind_review.csv')
         rows[1]['item_id'] = rows[0]['item_id']
-        self.save('blind_review-R2.csv', rows)
+        self.save('blind_review.csv', rows)
         with self.assertRaisesRegex(ValueError, 'eight unique'):
             self.run_review_check()
 
     def test_disagreeing_r2_type_is_not_reported_as_match(self):
-        rows = load(self.root / 'blind_review-R2.csv')
+        rows = load(self.root / 'blind_review.csv')
         rows[0]['fallacy_type'] = 'HG'
-        self.save('blind_review-R2.csv', rows)
+        self.save('blind_review.csv', rows)
         with self.assertRaisesRegex(ValueError, 'type mismatch'):
             self.run_review_check()
 
-    def test_blank_notes_are_reported_and_never_fabricated(self):
+    def test_all_supplied_notes_are_present_and_unchanged(self):
+        before = (self.root / 'blind_review.csv').read_bytes()
         result = self.run_review_check()
-        self.assertEqual(result['missing_note_count'], 8)
+        self.assertEqual(result['missing_note_count'], 0)
+        self.assertEqual(result['notes_present_count'], 8)
         self.assertEqual(result['missing_classification_responses'], 0)
-        self.assertFalse(result['codebook_notes_complete'])
+        self.assertTrue(result['codebook_notes_complete'])
+        self.assertTrue(result['r2_annotation_requirements_satisfied'])
+        self.assertEqual((self.root / 'blind_review.csv').read_bytes(), before)
 
     def test_notes_gap_blocks_publication_without_explicit_exception(self):
+        rows = load(self.root / 'blind_review.csv')
+        rows[0]['note'] = ''
+        self.save('blind_review.csv', rows)
         path = self.root / 'manifest.json'
         manifest = json.loads(path.read_text())
         manifest['r2_review_summary']['publication_with_blank_notes_explicitly_authorized'] = False
@@ -169,12 +185,13 @@ class RevisionGuards(unittest.TestCase):
         result = self.run_review_check()
         self.assertEqual(result['publication_review_gate'], 'BLOCKED_MISSING_CODEBOOK_NOTES')
 
-    def test_draft_publication_does_not_clear_missing_notes_or_merge_gate(self):
+    def test_complete_r2_annotation_does_not_authorize_merge_or_final_release(self):
         result = self.run_review_check()
         self.assertEqual(result['publication_review_gate'], 'PASS')
-        self.assertEqual(result['publication_scope'], 'PROVISIONAL_DEPENDENT_DRAFT_PR_ONLY')
-        self.assertEqual(result['merge_review_gate'], 'BLOCKED_MISSING_CODEBOOK_NOTES')
-        self.assertEqual(result['missing_note_count'], 8)
+        self.assertEqual(result['publication_scope'], 'UPDATE_EXISTING_DRAFT_PR_NO_MERGE')
+        self.assertEqual(result['merge_review_gate'], 'REQUIRES_REMAINING_REVIEW_CHECKS')
+        self.assertEqual(result['missing_note_count'], 0)
+        self.assertFalse(result['merge_authorized'])
         self.assertFalse(result['human_review_complete'])
 
     def test_draft_authorization_cannot_mark_review_complete(self):
@@ -184,6 +201,26 @@ class RevisionGuards(unittest.TestCase):
         path.write_text(json.dumps(manifest))
         with self.assertRaisesRegex(ValueError, 'must not mark review complete'):
             self.run_review_check()
+
+    def test_actual_confidences_are_seven_high_and_p016_medium(self):
+        result = self.run_review_check()
+        self.assertEqual(result['confidence_counts'], {'3': 7, '2': 1})
+        self.assertEqual(result['confidence_2_item_ids'], ['P016_v02'])
+        self.assertEqual(result['confidence_by_item']['P016_v02'], 2)
+
+    def test_stale_legacy_r2_record_is_rejected(self):
+        rows = load(self.root / 'blind_review-R2.csv')
+        rows[0]['note'] = ''
+        self.save('blind_review-R2.csv', rows)
+        with self.assertRaisesRegex(ValueError, 'stale or differs'):
+            validate_r2_review(self.root, json.loads((self.root / 'manifest.json').read_text()))
+
+    def test_construction_metadata_cannot_reword_bharats_note(self):
+        rows = load(self.root / 'pilot_review.csv')
+        rows[0]['reviewer_notes'] += ' TEST ONLY altered wording'
+        self.save('pilot_review.csv', rows)
+        with self.assertRaisesRegex(ValueError, 'differs from the actual R2 review'):
+            validate(self.root)
 
 
 if __name__ == '__main__':
