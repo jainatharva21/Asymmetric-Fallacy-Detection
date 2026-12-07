@@ -1,0 +1,44 @@
+{
+  "classification_status": "PASS",
+  "reviewer": "Bharat (R2)",
+  "reviewed_items": 8,
+  "unique_matching_ids": 8,
+  "matching_texts": 8,
+  "presence_matches": 8,
+  "type_matches": 8,
+  "side_matches": 8,
+  "missing_classification_responses": 0,
+  "confidence_counts": {
+    "2": 1,
+    "3": 7
+  },
+  "confidence_by_item": {
+    "P009_v02": 3,
+    "P010_v02": 3,
+    "P012_v02": 3,
+    "P016_v02": 2,
+    "P018_v02": 3,
+    "P019_v02": 3,
+    "P021_v02": 3,
+    "P023_v02": 3
+  },
+  "confidence_2_item_ids": [
+    "P016_v02"
+  ],
+  "notes_present_count": 8,
+  "r2_annotation_requirements_satisfied": true,
+  "missing_note_count": 0,
+  "missing_note_item_ids": [],
+  "codebook_note_requirement": "A one-line note per item",
+  "codebook_notes_complete": true,
+  "publication_with_blank_notes_explicitly_authorized": false,
+  "publication_scope": "UPDATE_EXISTING_DRAFT_PR_NO_MERGE",
+  "publication_review_gate": "PASS",
+  "merge_review_gate": "REQUIRES_REMAINING_REVIEW_CHECKS",
+  "human_review_complete": false,
+  "notes_required_before_merge": true,
+  "merge_authorized": false,
+  "independent_inter_annotator_agreement_established": false,
+  "inter_annotator_kappa": null,
+  "source_sha256": "7e0d89f4b6544d31db1c93bbeda56f18b428fe7b026f54c694230d17d7bfe590"
+}

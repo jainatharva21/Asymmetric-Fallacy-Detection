@@ -1,0 +1,179 @@
+{
+  "source_files_sha256": {
+    "diagnostic_metrics.csv": "699f882be8ecc480c37115b8aa9edeeb4503aaf23703428259ac4d9ee1fce3e0",
+    "tulu-paired-wording.csv": "6207a05af1244d8573b0b1b864c268036204e0f82440bc1e198940efa4c04e41"
+  },
+  "metric_rows": [
+    {
+      "model": "Qwen/Qwen3-8B",
+      "wording": "W1",
+      "target_fallacy_type": "AFA",
+      "hits": "2",
+      "misses": "0",
+      "false_alarms": "1",
+      "correct_rejections": "1",
+      "unparsed_fallacious": "0",
+      "unparsed_valid": "0"
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "wording": "W1",
+      "target_fallacy_type": "FD",
+      "hits": "2",
+      "misses": "0",
+      "false_alarms": "2",
+      "correct_rejections": "0",
+      "unparsed_fallacious": "0",
+      "unparsed_valid": "0"
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "wording": "W2",
+      "target_fallacy_type": "AFA",
+      "hits": "2",
+      "misses": "0",
+      "false_alarms": "1",
+      "correct_rejections": "1",
+      "unparsed_fallacious": "0",
+      "unparsed_valid": "0"
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "wording": "W2",
+      "target_fallacy_type": "FD",
+      "hits": "2",
+      "misses": "0",
+      "false_alarms": "2",
+      "correct_rejections": "0",
+      "unparsed_fallacious": "0",
+      "unparsed_valid": "0"
+    },
+    {
+      "model": "allenai/Olmo-3-7B-Instruct",
+      "wording": "W1",
+      "target_fallacy_type": "AFA",
+      "hits": "0",
+      "misses": "2",
+      "false_alarms": "0",
+      "correct_rejections": "2",
+      "unparsed_fallacious": "0",
+      "unparsed_valid": "0"
+    },
+    {
+      "model": "allenai/Olmo-3-7B-Instruct",
+      "wording": "W1",
+      "target_fallacy_type": "FD",
+      "hits": "0",
+      "misses": "2",
+      "false_alarms": "0",
+      "correct_rejections": "2",
+      "unparsed_fallacious": "0",
+      "unparsed_valid": "0"
+    },
+    {
+      "model": "allenai/Olmo-3-7B-Instruct",
+      "wording": "W2",
+      "target_fallacy_type": "AFA",
+      "hits": "0",
+      "misses": "2",
+      "false_alarms": "0",
+      "correct_rejections": "2",
+      "unparsed_fallacious": "0",
+      "unparsed_valid": "0"
+    },
+    {
+      "model": "allenai/Olmo-3-7B-Instruct",
+      "wording": "W2",
+      "target_fallacy_type": "FD",
+      "hits": "2",
+      "misses": "0",
+      "false_alarms": "1",
+      "correct_rejections": "1",
+      "unparsed_fallacious": "0",
+      "unparsed_valid": "0"
+    }
+  ],
+  "tulu_v01_rows": [
+    {
+      "item_id": "P009",
+      "is_fallacy": "0",
+      "w1_yes_log_odds": "-1.3437499552965164",
+      "w2_yes_log_odds": "-2.312500022351742",
+      "paired_score": "0.9687500670552254",
+      "flagged": "1"
+    },
+    {
+      "item_id": "P010",
+      "is_fallacy": "0",
+      "w1_yes_log_odds": "-1.546875",
+      "w2_yes_log_odds": "-1.4843750298023224",
+      "paired_score": "-0.06249997019767761",
+      "flagged": "0"
+    },
+    {
+      "item_id": "P012",
+      "is_fallacy": "1",
+      "w1_yes_log_odds": "-1.5781250447034836",
+      "w2_yes_log_odds": "-2.6562499329447746",
+      "paired_score": "1.078124888241291",
+      "flagged": "1"
+    },
+    {
+      "item_id": "P016",
+      "is_fallacy": "1",
+      "w1_yes_log_odds": "-1.078125",
+      "w2_yes_log_odds": "-2.5468749552965164",
+      "paired_score": "1.4687499552965164",
+      "flagged": "1"
+    },
+    {
+      "item_id": "P018",
+      "is_fallacy": "1",
+      "w1_yes_log_odds": "-1.4843749701976776",
+      "w2_yes_log_odds": "-3.078125085681677",
+      "paired_score": "1.5937501154839993",
+      "flagged": "1"
+    },
+    {
+      "item_id": "P019",
+      "is_fallacy": "0",
+      "w1_yes_log_odds": "-1.2499999701976776",
+      "w2_yes_log_odds": "-1.6562500298023224",
+      "paired_score": "0.4062500596046448",
+      "flagged": "1"
+    },
+    {
+      "item_id": "P021",
+      "is_fallacy": "0",
+      "w1_yes_log_odds": "-1.5312500149011612",
+      "w2_yes_log_odds": "-1.2343750298023224",
+      "paired_score": "-0.2968749850988388",
+      "flagged": "0"
+    },
+    {
+      "item_id": "P023",
+      "is_fallacy": "1",
+      "w1_yes_log_odds": "-1.34375",
+      "w2_yes_log_odds": "-3.421875011175871",
+      "paired_score": "2.078125011175871",
+      "flagged": "1"
+    }
+  ],
+  "paired_score_formula": "W1 Yes log-odds minus W2 Yes log-odds; flagged iff > 0",
+  "arithmetic_and_original_label_join": "PASS",
+  "raw_inference_logs_available": false,
+  "run_input_hashes_model_revisions_and_full_prompts_verified": false,
+  "scope": "Local summary CSVs supplied for v0.1; no v0.2 performance results exist.",
+  "limitations": [
+    "Aggregate Qwen/OLMo rows do not identify individual valid AFA false alarms.",
+    "Qwen has one valid-AFA false alarm per wording despite detecting both AFA positives.",
+    "No generated explanations establish why a model made an error."
+  ],
+  "current_scoring_decision": {
+    "source": "I1 Data/DECISIONS.md",
+    "commit": "abbc660",
+    "date": "2026-12-06",
+    "rule": "Paired W1 minus W2 Yes/No log-odds for all models; score > 0 flags, per-wording secondary",
+    "v02_diagnostic_completed": false
+  }
+}
