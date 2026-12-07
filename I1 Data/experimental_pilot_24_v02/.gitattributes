@@ -1,0 +1,2 @@
+# Preserve the supplied reviewer CSV bytes and accept its original CRLF endings.
+blind_review-R2.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

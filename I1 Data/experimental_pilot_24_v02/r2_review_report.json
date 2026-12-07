@@ -1,0 +1,36 @@
+{
+  "classification_status": "PASS",
+  "reviewer": "Bharat (R2)",
+  "reviewed_items": 8,
+  "unique_matching_ids": 8,
+  "matching_texts": 8,
+  "presence_matches": 8,
+  "type_matches": 8,
+  "side_matches": 8,
+  "missing_classification_responses": 0,
+  "confidence_counts": {
+    "3": 8
+  },
+  "missing_note_count": 8,
+  "missing_note_item_ids": [
+    "P009_v02",
+    "P010_v02",
+    "P012_v02",
+    "P016_v02",
+    "P018_v02",
+    "P019_v02",
+    "P021_v02",
+    "P023_v02"
+  ],
+  "codebook_note_requirement": "A one-line note per item",
+  "codebook_notes_complete": false,
+  "publication_with_blank_notes_explicitly_authorized": true,
+  "publication_scope": "PROVISIONAL_DEPENDENT_DRAFT_PR_ONLY",
+  "publication_review_gate": "PASS",
+  "merge_review_gate": "BLOCKED_MISSING_CODEBOOK_NOTES",
+  "human_review_complete": false,
+  "notes_required_before_merge": true,
+  "independent_inter_annotator_agreement_established": false,
+  "inter_annotator_kappa": null,
+  "source_sha256": "a4ad4a99bdf7618fccc053cc81413518f7096b571d8edcf5904e73c4ac104727"
+}
