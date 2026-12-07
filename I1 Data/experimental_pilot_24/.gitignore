@@ -1,0 +1,5 @@
+__pycache__/
+.work/
+model_outputs/
+pilot_blind_review_completed*.csv
+private_reviews/
