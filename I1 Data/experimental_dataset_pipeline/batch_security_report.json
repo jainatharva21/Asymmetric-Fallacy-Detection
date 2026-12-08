@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scanner": "I1 secret guard v1",
+  "scope": {
+    "staged_files": 31,
+    "history_objects": 532,
+    "worktree_files": 184
+  },
+  "findings": [],
+  "secret_values_in_report": false,
+  "history_rotation_required": false,
+  "limits": "Pattern and credential-assignment scanning; no scanner proves absence of every possible secret."
+}

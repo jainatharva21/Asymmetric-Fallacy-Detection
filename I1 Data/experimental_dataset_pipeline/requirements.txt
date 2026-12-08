@@ -1,0 +1,2 @@
+# Pinned for the existing Python 3.9+ pipeline.
+python-dotenv==1.2.1

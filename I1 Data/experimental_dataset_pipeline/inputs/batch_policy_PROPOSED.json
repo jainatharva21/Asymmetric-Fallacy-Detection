@@ -1,0 +1,16 @@
+{
+  "status": "PROPOSED",
+  "model_id": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "completion_window": "24h",
+  "requests_per_job": 8,
+  "max_attempts": 3,
+  "max_budget_usd": "10.00",
+  "warning_fraction": "0.80",
+  "batch_price_multiplier": "0.50",
+  "assumed_cache_hit_fraction": "0.00",
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "batch_source": "https://developers.openai.com/api/docs/guides/batch",
+  "verified_on": "2026-12-07",
+  "note": "Application reservations cover in-flight attempts; cancellation or a local cap cannot erase charges already incurred. Exact configuration and budget still require team approval."
+}

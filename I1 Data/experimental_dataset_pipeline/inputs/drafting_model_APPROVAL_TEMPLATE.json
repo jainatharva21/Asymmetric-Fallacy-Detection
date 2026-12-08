@@ -1,0 +1,23 @@
+{
+  "status": "PENDING",
+  "model_id": "gpt-6.2-sol",
+  "revision": "gpt-6.2-sol",
+  "drafting_config_sha256": null,
+  "adapter_sha256": null,
+  "catalog_sha256": null,
+  "prompt_version": "i1-openai-drafting-v1",
+  "approved_by": [],
+  "approved_at": null,
+  "decision_record_path": null,
+  "decision_record_sha256": null,
+  "undated_snapshot_limit_accepted": false,
+  "paid_generation_authorized": false,
+  "api_account_access_confirmed": false,
+  "api_access_confirmed_by": null,
+  "api_access_confirmed_at": null,
+  "generation_transport": null,
+  "batch_adapter_sha256": null,
+  "batch_policy_sha256": null,
+  "prompt_profile_sha256": null,
+  "max_budget_usd": null
+}

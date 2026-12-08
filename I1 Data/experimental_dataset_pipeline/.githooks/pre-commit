@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+task_repo_root=$(git rev-parse --show-toplevel)
+task_hook_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec python3 "$task_hook_dir/../scripts/secret_guard.py" --repo "$task_repo_root" --staged

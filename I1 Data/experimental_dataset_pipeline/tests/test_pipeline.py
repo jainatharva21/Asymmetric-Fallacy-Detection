@@ -38,7 +38,8 @@ def fixture():
                'pos_r2': 'Positive wording two.', 'neg_r1': 'Negative wording one.',
                'neg_r2': 'Negative wording two.', 'question': 'Select the test placeholder?', 'version': '1.0'}
         sign.append(key)
-        candidates.append({'candidate_id': cid, 'type': kind, 'convinceqa_test_claim_id': 'TESTONLY-source-' + str(index)})
+        candidates.append({'candidate_id': cid, 'type': kind, 'claim_pos': key['claim_pos'],
+                           'convinceqa_test_claim_id': 'TESTONLY-source-' + str(index)})
         if index < 12 or 20 <= index < 24:
             topics.append({**key, 'topic_id': 'T_' + cid, 'candidate_id': cid, 'type': kind,
                            'r2_reviewed': 'True', 'i2_stance_screen_complete': 'True'})

@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "tests_passed": 92,
+  "original_tests_preserved": 53,
+  "actual_openai_api_requests": 0,
+  "actual_generation_cost_usd": "0",
+  "test_credentials": "TESTONLY values; real API key was not passed to tests",
+  "secret_scan": {
+    "status": "PASS",
+    "scanner": "I1 secret guard v1",
+    "scope": {
+      "staged_files": 31,
+      "history_objects": 532,
+      "worktree_files": 184
+    },
+    "findings": [],
+    "secret_values_in_report": false,
+    "history_rotation_required": false,
+    "limits": "Pattern and credential-assignment scanning; no scanner proves absence of every possible secret."
+  },
+  "source_hashes": {
+    ".gitignore": "94b667a926e8af1ff9f6b4272fbcca2b558f568d4efb26bba07d35bf8a6b6201",
+    "I1 Data/experimental_dataset_pipeline/.gitignore": "775156535e0b99fe1f71f816415e568bd07b09140f7cdf7bc034ec8848461294",
+    "I1 Data/experimental_dataset_pipeline/.githooks/pre-commit": "f2d23411fadb0ae87af5601fcc241dd1d1eeecc062bc6935bbcee5edb4198658",
+    "I1 Data/experimental_dataset_pipeline/requirements.txt": "11b19b83b74d9a430a754ff5bd7103e58f351b291c6bc9125ed8a7c0fd64b44e",
+    "I1 Data/experimental_dataset_pipeline/scripts/credentials.py": "5e696e30c29d7f362460a0903728462f0e0b6185b55226fbe50d80b40b3a6731",
+    "I1 Data/experimental_dataset_pipeline/scripts/openai_batch.py": "d65584cb7271d3f7dbc9d846672c151a02841624d8a59013be8eb0134ba540b8",
+    "I1 Data/experimental_dataset_pipeline/scripts/openai_drafting.py": "1c1b1baf71a00a6fb4add85adc3b613ed60fe6a0b9155efffa71816240ab0e38",
+    "I1 Data/experimental_dataset_pipeline/scripts/pipeline.py": "c4358a7fa0cd77830e5ca11f023712535a54ab6c09ef29eac95901f67bded7bd",
+    "I1 Data/experimental_dataset_pipeline/scripts/prompt_profile.py": "f21489faa96c5c870b96294d6d9bd3df60450c59fd98109fca7e60e7428ed1ad",
+    "I1 Data/experimental_dataset_pipeline/scripts/secret_guard.py": "892cc0e1b9b1cfc77a71fb7e75ff7fa875dd2dcdf448284d73135e7d12995e07",
+    "I1 Data/experimental_dataset_pipeline/scripts/verify_integration.py": "da10834244277be933b0876e2919c556b91bc604b9aca3dafe1d2fe7a36e2a2e",
+    "I1 Data/experimental_dataset_pipeline/tests/test_batch.py": "e66e0441349b5b1fd6c677fc698242b51ead8d06c8ee475b45220edb64b735e2",
+    "I1 Data/experimental_dataset_pipeline/tests/test_openai_drafting.py": "b0db050c81893c31ba7dfd61347c37a5af71d9e685283a330e6db8a31fd8302d",
+    "I1 Data/experimental_dataset_pipeline/tests/test_pipeline.py": "20fc9157ae7904fcf49fa7eeff564de760b72d899cdb02acc1dae6a5bca38132",
+    "I1 Data/experimental_dataset_pipeline/inputs/batch_policy_PROPOSED.json": "868266437ff0d107bde37e79abbfefe177b137f52f9c74f153995507189133c2",
+    "I1 Data/experimental_dataset_pipeline/inputs/drafting_config_TEMPLATE.json": "039cb7b48ffb460a06f874d6298f06ffb39156bedce9a2c1af0f79dc7a3caac6",
+    "I1 Data/experimental_dataset_pipeline/inputs/drafting_model_APPROVAL_TEMPLATE.json": "a7645a06d7e1529900d8029b688e24a8c66ddcaf34c524a6c5cb968b80b80b80",
+    "I1 Data/experimental_dataset_pipeline/inputs/final_topics_APPROVAL_TEMPLATE.json": "6a155412c021ab288d5a3207be43e6fdca9fb39b8b42c248a6870853b42b2b8c",
+    "I1 Data/experimental_dataset_pipeline/inputs/openai_batch_drafting_PROPOSED.json": "9159a79c5fe95e3da9c379c9a3acbbe6b0b20702f3d4972888f58a51c8602262",
+    "I1 Data/experimental_dataset_pipeline/inputs/openai_drafting_PROPOSED.json": "b236eaf555facb90d372a3209fe24840d8d4613d93989eab08a047cd649aa21e",
+    "I1 Data/experimental_dataset_pipeline/inputs/openai_models_2026-12-07.json": "e839a837b872daa78397fb2cd903425007ad46b728f3b83a99edbdbadcd8973a",
+    "I1 Data/experimental_dataset_pipeline/inputs/r2_generation_profile_v02.md": "cafb64046ec0b6ce34f9b3204cc2f2b72aa26b5810d310fd4d4cf3587238971b"
+  },
+  "production_approval_implied": false,
+  "test_command": "python3 I1 Data/experimental_dataset_pipeline/scripts/verify_integration.py"
+}

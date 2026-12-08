@@ -1,7 +1,15 @@
 .work/
+.venv/
 __pycache__/
 runs/
 raw/
 *.parquet
 *.xlsx
 .env*
+api_key.env
+!.env.example
+inputs/*_LOCAL.json
+*credentials*.json
+secrets.*
+*.pem
+*.key

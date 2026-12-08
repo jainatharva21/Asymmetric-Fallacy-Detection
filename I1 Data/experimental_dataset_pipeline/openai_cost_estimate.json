@@ -1,0 +1,27 @@
+{
+  "model_id": "gpt-6.2-sol",
+  "pricing_verified_on": "2026-12-07",
+  "items": 456,
+  "requests": {
+    "cells": 96,
+    "paraphrases": 72,
+    "total": 168
+  },
+  "estimated_input_tokens": 1899744,
+  "estimated_output_tokens_including_reasoning": 378000,
+  "estimated_uncached_usd": "7.579488",
+  "all_30m_write_scenario_usd": "8.52936",
+  "write_scenario_with_25_percent_retry_allowance_usd": "10.6617000",
+  "capped_output_single_pass_scenario_usd": "15.5628",
+  "assumptions": [
+    "Codebook characters/3 plus 2500 input tokens per cell and 1100 per paraphrase.",
+    "Cell: 1000 visible/metadata output + 2000 reasoning tokens; paraphrase: 250 + 1000.",
+    "No cache-read savings assumed; reasoning tokens are included exactly once.",
+    "25% allowance is a planning scenario, not a measured rejection rate.",
+    "Input counts are estimates, so capped-pass cost is not a guaranteed invoice ceiling.",
+    "Human rejection/replacement, model access, prices, reasoning usage and retries may change cost."
+  ],
+  "actual_paid_calls": 0,
+  "actual_cost_usd_this_preparation": "0",
+  "approved_for_generation": false
+}

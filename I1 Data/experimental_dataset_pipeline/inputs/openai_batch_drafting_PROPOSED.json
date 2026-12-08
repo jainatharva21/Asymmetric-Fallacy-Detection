@@ -1,0 +1,23 @@
+{
+  "provider": "openai",
+  "model_id": "gpt-6.2-sol",
+  "revision": "gpt-6.2-sol",
+  "snapshot_status": "UNDATED_ID_ONLY_DOCUMENTED; IMMUTABILITY_NOT_CONFIRMED",
+  "temperature": null,
+  "top_p": null,
+  "seed_supported": false,
+  "seed": null,
+  "reasoning": {
+    "effort": "medium"
+  },
+  "service_tier": "default",
+  "store": false,
+  "prompt_version": "i1-openai-drafting-v2",
+  "max_output_tokens": {
+    "cells": 8192,
+    "paraphrases": 4096
+  },
+  "max_attempts": 3,
+  "timeout_seconds": 180,
+  "note": "Proposed optimized Batch configuration. Same model, medium reasoning and output caps; production settings/topics/budget still pending approval."
+}

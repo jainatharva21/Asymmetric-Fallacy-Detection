@@ -1,0 +1,90 @@
+{
+  "mode": "COUNTS_ONLY_DRY_RUN_NO_TOPIC_SELECTION",
+  "model_id": "gpt-6.2-sol",
+  "revision": "gpt-6.2-sol",
+  "snapshot_status": "UNDATED_ID_ONLY_DOCUMENTED; IMMUTABILITY_NOT_CONFIRMED",
+  "reasoning": {
+    "effort": "medium"
+  },
+  "prompt_version": "i1-openai-drafting-v2",
+  "planned_requests": 168,
+  "planned_jobs": 21,
+  "requests_per_job": 8,
+  "requests_by_stage": {
+    "cells": 96,
+    "paraphrases": 72
+  },
+  "planned_items": 456,
+  "actually_generated_items": 0,
+  "estimated_input_tokens": 947520,
+  "estimated_visible_output_tokens": 114000,
+  "estimated_reasoning_tokens": 264000,
+  "estimated_total_output_tokens": 378000,
+  "per_request_estimates": {
+    "cells": {
+      "input_tokens_estimate": 5721,
+      "shared_prefix_tokens_estimate": 4316,
+      "visible_output_tokens_estimate": 1000,
+      "reasoning_tokens_estimate": 2000,
+      "standard_usd_estimate": "0.0436",
+      "batch_usd_estimate": "0.02180",
+      "batch_reservation_usd": "0.0864225"
+    },
+    "paraphrases": {
+      "input_tokens_estimate": 5532,
+      "shared_prefix_tokens_estimate": 4316,
+      "visible_output_tokens_estimate": 250,
+      "reasoning_tokens_estimate": 1000,
+      "standard_usd_estimate": "0.025722",
+      "batch_usd_estimate": "0.0128610",
+      "batch_reservation_usd": "0.0645275"
+    }
+  },
+  "standard_usd_estimate": "6.037584",
+  "batch_usd_estimate": "3.0187920",
+  "batch_with_25_percent_retry_allowance_usd": "3.773490000",
+  "batch_discount_savings_usd": "3.0187920",
+  "batch_discount_percent": 50,
+  "legacy_standard_usd_estimate": "7.579488",
+  "expected_cache_savings_usd": "0",
+  "cache_savings_assumed": false,
+  "maximum_prefix_cache_savings_scenario_usd": "0.8701056",
+  "all_requests_simultaneous_reservation_usd": "12.9425400",
+  "configured_budget_usd": "10.00",
+  "warning_at_usd": "8.000",
+  "in_flight_charges_warning": "A cap blocks new submissions; already submitted requests may still incur charges.",
+  "missing_approvals": [
+    "Committed final 12 contested + 4 apolitical topics, exact sign key and full selection evidence.",
+    "Committed exact Batch configuration, model/account-access, snapshot-limit and budget approval.",
+    "Explicit production command; current task prohibits all API requests."
+  ],
+  "production_allowed": false,
+  "actual_api_calls": 0,
+  "actual_cost_usd": "0",
+  "security_scan": {
+    "status": "PASS",
+    "scanner": "I1 secret guard v1",
+    "scope": {
+      "staged_files": 31,
+      "history_objects": 532,
+      "worktree_files": 184
+    },
+    "findings": [],
+    "secret_values_in_report": false,
+    "history_rotation_required": false,
+    "limits": "Pattern and credential-assignment scanning; no scanner proves absence of every possible secret."
+  },
+  "validation": {
+    "status": "PASS",
+    "tests_passed": 92,
+    "source_hashes_match": true
+  },
+  "assumptions": [
+    "UTF-8 payload bytes/3 is a planning estimate, not tokenizer measurement.",
+    "Dry-run placeholders bound claim length; no final topic list or actual drafting request file is produced.",
+    "Medium reasoning: 2000 tokens/cell, 1000/paraphrase; visible+metadata: 1000/cell, 250/paraphrase.",
+    "No cache reads assumed. Every shared prefix is conservatively charged as a 30m cache write.",
+    "Cache upper-savings scenario is not an expected hit rate or a promised discount.",
+    "25% retry allowance is a scenario, not observed quality; all estimates exclude taxes/account-specific charges."
+  ]
+}
