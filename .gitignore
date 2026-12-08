@@ -1,1 +1,14 @@
 .DS_Store
+
+# Credentials remain local. Only placeholder examples may be versioned.
+.env
+.env.*
+!.env.example
+*credentials*.json
+.credentials*
+secrets.*
+*.pem
+*.key
+*_LOCAL.json
+*_local.json
+api_key.env

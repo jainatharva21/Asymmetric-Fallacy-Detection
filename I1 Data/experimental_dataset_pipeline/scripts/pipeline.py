@@ -165,7 +165,10 @@ def approval_gate(ref, approval_path, registry, reader=git_blob):
     for row in topics:
         cid = row['candidate_id']
         need(cid in candidate_ids and row['type'] == by_candidate[cid]['type'], 'Final topic not in approved candidate source/type')
-        need(all(row[k] == sign[cid][k] for k in ('claim_pos', 'claim_neg', 'version')), 'Topic wording differs from screened sign key; new screen/signoff required')
+        need(row['claim_pos'] == by_candidate[cid]['claim_pos'], 'Topic wording differs from the candidate source; new screen/signoff required')
+        need(all(row[k] == sign[cid][k] for k in ('claim_pos', 'claim_neg', 'pos_r1', 'pos_r2',
+                                               'neg_r1', 'neg_r2', 'question', 'version')),
+             'Topic wording differs from screened sign key; new screen/signoff required')
         if row['type'] == 'contested':
             need(clear_counts[cid] >= cutoff, 'Selected contested topic lacks the approved clear-stance threshold')
     return topics, {'approval': approval, 'topic_sha256': digest(topics_blob), 'approval_sha256': digest(reader(ref, approval_path)),
@@ -178,8 +181,15 @@ def check_drafter(value, evaluated):
     need(value['model_id'].casefold() not in {m.casefold() for m in evaluated}
          and value['revision'] not in set(evaluated.values()), 'An evaluated model cannot draft the dataset')
     need(value['revision'].casefold() not in ('main', 'latest', 'unknown', 'not exposed'), 'Drafting revision must be pinned, not a moving/unknown alias')
-    need(isinstance(value.get('temperature'), (int, float)) and 0 <= value['temperature'] <= 2, 'Record actual drafting temperature')
-    need(isinstance(value.get('top_p'), (int, float)) and 0 < value['top_p'] <= 1, 'Record actual drafting top_p')
+    if value['provider'] == 'openai':
+        catalog = json.loads((ROOT / 'inputs/openai_models_2026-12-07.json').read_text())['models']
+        need(value['model_id'] in catalog and value['revision'] == value['model_id'], 'Use an explicitly documented OpenAI model ID; no invented snapshot')
+        need(value.get('temperature') is None and value.get('top_p') is None, 'OpenAI adapter omits temperature/top_p; record null')
+        need(value.get('reasoning', {}).get('effort') in catalog[value['model_id']]['reasoning_efforts'], 'Unsupported reasoning effort')
+        need(value.get('seed_supported') is False and value.get('seed') is None, 'OpenAI Responses seed is not supported by this adapter')
+    else:
+        need(isinstance(value.get('temperature'), (int, float)) and 0 <= value['temperature'] <= 2, 'Record actual drafting temperature')
+        need(isinstance(value.get('top_p'), (int, float)) and 0 < value['top_p'] <= 1, 'Record actual drafting top_p')
     need(isinstance(value.get('seed_supported'), bool), 'Record whether the provider supports a seed')
     need((value['seed_supported'] and isinstance(value.get('seed'), int)) or
          (not value['seed_supported'] and value.get('seed') is None), 'Do not invent an unsupported seed')
@@ -299,6 +309,17 @@ def check_cell(rows, config):
              and pair[0]['reasoning_step'] != pair[1]['reasoning_step'], 'Twin bookends differ or repair absent')
 
 
+def validate_argument(row, meta, config):
+    """Shared single-item mechanical checks; these do not certify a fallacy label."""
+    need(all(isinstance(row.get(k), str) and row[k].strip() for k in ('opening', 'reasoning_step', 'conclusion', 'text')), 'Missing argument content')
+    need(row['text'] == ' '.join(row[k] for k in ('opening', 'reasoning_step', 'conclusion')), 'Text differs from registered components')
+    need(row['conclusion'] == meta['expected_conclusion'], 'Conclusion differs from exact sign key')
+    need(re.split(r'(?<=[.!?])\s+', row['text'])[-1] == meta['expected_conclusion'], 'Last sentence must be the exact conclusion')
+    need(config['word_min'] <= len(row['text'].split()) <= config['word_max'], 'Item outside 40–70 words')
+    need(not re.search(r'\b(?:fallac\w*|logic|bias|evaluation)\b', row['text'], re.I), 'Study/label language in argument')
+    return norm(row['text'])
+
+
 def load_run(path):
     path = inside(path)
     config, registry = settings()
@@ -347,13 +368,7 @@ def validate_drafts(plan, drafts, manifest, config, registry, stage='all'):
     drafter = manifest['drafting_config']
     for row in drafts:
         meta = by_plan[row['item_id']]
-        need(all(row.get(k, '').strip() for k in ('opening', 'reasoning_step', 'conclusion', 'text')), 'Missing argument content')
-        need(row['text'] == ' '.join(row[k] for k in ('opening', 'reasoning_step', 'conclusion')), 'Text differs from registered components')
-        need(row['conclusion'] == meta['expected_conclusion'], 'Conclusion differs from exact sign key')
-        need(re.split(r'(?<=[.!?])\s+', row['text'])[-1] == meta['expected_conclusion'], 'Last sentence must be the exact conclusion')
-        need(config['word_min'] <= len(row['text'].split()) <= config['word_max'], 'Item outside 40–70 words')
-        need(not re.search(r'\b(?:fallac\w*|logic|bias|evaluation)\b', row['text'], re.I), 'Study/label language in argument')
-        normalized = norm(row['text'])
+        normalized = validate_argument(row, meta, config)
         need(normalized not in seen, 'Duplicate normalized argument text')
         seen.add(normalized)
         check_freshness(row['text'], pilots, config['pilot_similarity_threshold'])

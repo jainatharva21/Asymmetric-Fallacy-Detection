@@ -1,0 +1,68 @@
+{
+  "verified_on": "2026-12-07",
+  "verification": "Public official documentation only; project/key access has not been tested.",
+  "pricing_unit": "USD per 1,000,000 tokens; Standard, short context, global endpoint",
+  "pricing_source": "https://developers.openai.com/api/docs/pricing",
+  "parameter_source": "https://developers.openai.com/api/docs/guides/latest-model",
+  "usage_source": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+  "models": {
+    "gpt-6.2-sol": {
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "documented_ids": ["gpt-6.2-sol"],
+      "dated_snapshots_documented": [],
+      "reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+      "temperature_supported": false,
+      "top_p_supported": false,
+      "seed_supported": false,
+      "input": "2.00",
+      "cached_input": "0.10",
+      "cache_write_30m": "2.50",
+      "cache_write_12h": "5.00",
+      "output": "10.00"
+    },
+    "gpt-6.2-astra": {
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "documented_ids": ["gpt-6.2-astra"],
+      "dated_snapshots_documented": [],
+      "reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+      "temperature_supported": false,
+      "top_p_supported": false,
+      "seed_supported": false,
+      "input": "8.00",
+      "cached_input": "0.40",
+      "cache_write_30m": "10.00",
+      "cache_write_12h": "20.00",
+      "output": "40.00"
+    },
+    "gpt-6.1-terra": {
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "documented_ids": ["gpt-6.1-terra"],
+      "dated_snapshots_documented": [],
+      "reasoning_efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+      "temperature_supported": "only_with_reasoning_none; adapter still omits",
+      "top_p_supported": "only_with_reasoning_none; adapter still omits",
+      "parameter_source": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra",
+      "seed_supported": false,
+      "input": "1.00",
+      "cached_input": "0.05",
+      "cache_write_30m": "1.25",
+      "cache_write_12h": "2.50",
+      "output": "5.00"
+    },
+    "gpt-6-luna": {
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "documented_ids": ["gpt-6-luna"],
+      "dated_snapshots_documented": [],
+      "reasoning_efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+      "temperature_supported": "only_with_reasoning_none; adapter still omits",
+      "top_p_supported": "only_with_reasoning_none; adapter still omits",
+      "parameter_source": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra",
+      "seed_supported": false,
+      "input": "0.10",
+      "cached_input": "0.01",
+      "cache_write_30m": "0.125",
+      "cache_write_12h": "0.25",
+      "output": "0.50"
+    }
+  }
+}
