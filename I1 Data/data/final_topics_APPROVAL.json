@@ -5,7 +5,7 @@
   "source_pr": 16,
   "source_pr_merged": true,
   "topic_csv_path": "I1 Data/data/final_topics.csv",
-  "topic_csv_sha256": "f6d209f4839a14c05086927ecc70d6819eea6adae3d1ccd123e57b77afbbaedf",
+  "topic_csv_sha256": "c07d307992eeac251e2fcfac30326cd451aec539fee08ae5ed607857cb3ddfb1",
   "selected_topic_ids": [
     "C13",
     "C10",
@@ -71,13 +71,13 @@
     "Atharva Jain"
   ],
   "approved_at": "2026-12-09",
-  "r2_claim_signoff_by": null,
+  "r2_claim_signoff_by": "Bharat (R2)",
   "decision_record_path": "I1 Data/DECISIONS.md",
   "decision_record_sha256": "c26e56268221ce28ae52b5c601c2c612c5ca619c19722663d36a43a46f4eff02",
   "stance_screen_status": "COMPLETE",
   "stance_screen_path": "results/stance-screen-1.1/stance_scores_all_candidates.csv",
   "stance_screen_sha256": "8a165b34a7a05483dab88d20cfa7f2663896d5ec11180ad3065c4432f7fef816",
-  "note": "APPROVED by the coordinator under the supplied written authorization; the existing production gate must reject missing R2 signoff. No source wording or review flags were changed.",
+  "note": "Bharat (R2) explicitly confirmed C22 wording on 2026-12-09 in team chat, as reported verbatim by I1. Only C22 r2_reviewed was changed; no claim text, other topic flags, model approval or smoke review was changed.",
   "source_pr_head_commit": "cfbea4591287916d469aa7941f262ae4e1a112cf",
   "source_pr_merged_at": "2026-12-09T19:34:26Z",
   "observed_coordinator_decision": {
@@ -104,9 +104,19 @@
   },
   "approval_scope": "Coordinator final-topic selection and generation configuration; independent R2/quality gates remain required",
   "generation_blockers": [
-    "C22 r2_reviewed is False; named R2 claim signoff not recorded.",
-    "Four smoke semantic-review and wording-cue decisions are still missing."
+    "Four C13 x FD smoke semantic-review and wording-cue decisions are still missing."
   ],
   "human_review_complete": false,
-  "dataset_frozen": false
+  "dataset_frozen": false,
+  "r2_claim_signoff_at": "2026-12-09",
+  "r2_claim_signoff_scope": [
+    "C22"
+  ],
+  "r2_claim_signoff_evidence": {
+    "path": "I1 Data/data/C22_wording_review.json",
+    "sha256": "36da0ded42b00bb91af89e103aae49d078573edad821fd957dd8c44a870e74c6",
+    "description": "Bharat explicitly confirmed C22 wording in the team chat on December 9, 2026; I1 supplied the exact message.",
+    "verbatim_confirmation": "C22's wording is correct."
+  },
+  "r2_scope_note": "Only C22 receives a new wording confirmation. The other 15 recorded topic-review flags are retained unchanged; this is not a smoke-argument review."
 }

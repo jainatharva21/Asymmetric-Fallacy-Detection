@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "candidate_id": "C22",
+  "reviewer_identity": "Bharat (R2)",
+  "reviewer_name_as_provided": "Bharat",
+  "reviewer_role": "R2",
+  "confirmation_date": "2026-12-09",
+  "review_scope": "C22 wording review only",
+  "authorized_field": "r2_reviewed",
+  "authorized_value": "True",
+  "evidence_type": "Team-chat confirmation reported verbatim by I1 in this conversation",
+  "evidence_description": "Bharat explicitly confirmed C22 wording in the team chat on December 9, 2026; I1 supplied the exact message.",
+  "verbatim_confirmation": "C22's wording is correct.",
+  "authoritative_manifest": "I1 Data/data/final_topics.csv",
+  "prior_manifest_commit": "9a2c54337e7f081c7db0015a338fdd2afae2960b",
+  "reviewed_sign_key_version": "1.1",
+  "reviewed_wording": {
+    "claim_pos": "Companies should be required to disclose their environmental impact.",
+    "claim_neg": "Companies should not be required to disclose their environmental impact.",
+    "pos_r1": "Disclosure of environmental impact should be mandatory for companies.",
+    "pos_r2": "Companies should have to report their impact on the environment.",
+    "neg_r1": "Disclosure of environmental impact should not be mandatory for companies.",
+    "neg_r2": "Companies should not have to report their impact on the environment.",
+    "question": "Should companies be required to disclose their environmental impact?",
+    "version": "1.1"
+  },
+  "reviewed_wording_sha256": "ac1f6a46443bfb71de3a790762e91d6e95940ca0ca18c0107bb162aa876b45e1",
+  "other_topic_review_flags_changed": false,
+  "smoke_arguments_approved": false,
+  "smoke_semantic_or_wording_cue_decisions_completed": false,
+  "dataset_frozen": false
+}

@@ -89,5 +89,32 @@ class ApprovalRecordTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Adapter or pricing'):
             api.model_approval_gate('WORKTREE', MODEL_PATH, self.config, reader)
 
+    def test_c22_named_wording_evidence_is_exact_and_hash_bound(self):
+        pin = self.topic['r2_claim_signoff_evidence']
+        blob = local_blob('WORKTREE', pin['path'])
+        self.assertEqual(p.digest(blob), pin['sha256'])
+        evidence = json.loads(blob)
+        self.assertEqual(evidence['reviewer_identity'], 'Bharat (R2)')
+        self.assertEqual(evidence['reviewer_name_as_provided'], 'Bharat')
+        self.assertEqual(evidence['confirmation_date'], '2026-12-09')
+        self.assertEqual(evidence['verbatim_confirmation'], "C22's wording is correct.")
+        self.assertEqual(self.topic['r2_claim_signoff_by'], evidence['reviewer_identity'])
+        self.assertEqual(self.topic['r2_claim_signoff_at'], evidence['confirmation_date'])
+        self.assertEqual(self.topic['r2_claim_signoff_scope'], ['C22'])
+        rows = p.csv_rows(local_blob('WORKTREE', self.topic['topic_csv_path']))
+        c22 = next(r for r in rows if r['candidate_id'] == 'C22')
+        wording = {key: c22[key] for key in p.SIGN_FIELDS}
+        self.assertEqual(wording, evidence['reviewed_wording'])
+        self.assertEqual(p.digest(p.canonical(wording)), evidence['reviewed_wording_sha256'])
+
+    def test_c22_confirmation_does_not_claim_smoke_or_other_topic_review(self):
+        evidence = json.loads(local_blob('WORKTREE', self.topic['r2_claim_signoff_evidence']['path']))
+        self.assertEqual(evidence['authorized_field'], 'r2_reviewed')
+        self.assertEqual(evidence['candidate_id'], 'C22')
+        self.assertFalse(evidence['other_topic_review_flags_changed'])
+        self.assertFalse(evidence['smoke_arguments_approved'])
+        self.assertFalse(evidence['smoke_semantic_or_wording_cue_decisions_completed'])
+        self.assertFalse(evidence['dataset_frozen'])
+
 
 if __name__ == '__main__': unittest.main()
