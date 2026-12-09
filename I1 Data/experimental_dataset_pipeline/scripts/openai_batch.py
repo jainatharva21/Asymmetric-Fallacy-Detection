@@ -428,6 +428,8 @@ def collect(store, job_id, data, client):
                         'prompt_version': data['config']['prompt_version'], 'payload_sha256': result['payload_sha256'],
                         'prompt_prefix_sha256': base.digest(result['body']['input'][0]['content'][0]['text'].encode()),
                         'settings': data['config'], 'usage': body['usage'], 'usage_cost_usd': str(accounted),
+                        'exclusion_catalog_sha256': data['context'].get('exclusion_catalog_sha256'),
+                        'topic_source_bundle_sha256': data['context'].get('topic_source_bundle_sha256'),
                         'slot_metadata': result['request']['slots'], 'result_record_sha256': result['result_record_sha256'],
                         'raw_result_files': job['data'].get('downloads', {}), 'validation_status': 'STRUCTURAL_PASS',
                         'human_annotation_status': 'PENDING', 'frozen': False}

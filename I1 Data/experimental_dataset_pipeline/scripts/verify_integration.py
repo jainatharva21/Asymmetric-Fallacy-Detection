@@ -15,7 +15,9 @@ REPORT = base.ROOT / 'batch_validation_report.json'
 
 
 def fingerprints():
-    files = [base.REPO / '.gitignore', base.ROOT / '.gitignore', base.ROOT / '.githooks/pre-commit', base.ROOT / 'requirements.txt']
+    files = [base.REPO / '.gitignore', base.ROOT / '.gitignore', base.ROOT / '.githooks/pre-commit',
+             base.ROOT / 'requirements.txt', base.ROOT / 'config.json', base.ROOT / 'source_registry.json',
+             base.REPO / 'I1 Data/data/final_topics_APPROVAL.json', base.REPO / 'I1 Data/data/drafting_model_APPROVAL.json']
     for folder, glob in (('scripts', '*.py'), ('tests', '*.py'), ('inputs', '*.json'), ('inputs', '*.md')):
         files += sorted((base.ROOT / folder).glob(glob))
     return {str(p.relative_to(base.REPO)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}

@@ -24,5 +24,16 @@
       "path": "I1 Data/experimental_pilot_24_v02/pilot_items.csv",
       "sha256": "a2503c5ac0f09c5f6bbb6c24411b3ba729299149cde5da3c56be0730cb95931b"
     }
-  ]
+  ],
+  "smoke_exclusions": {
+    "path": "I1 Data/experimental_dataset_pipeline/inputs/smoke_exclusions_v1.json",
+    "sha256": "f2655ef11a47a4bdc694808b158ebe0154ecb2328aec90b39e97fee757b0ffe3",
+    "source_sha256": "6c4060ea659f171b7bc66f13441c5afd5bd3e676597e12c1b53c277c6d03e335",
+    "item_ids": [
+      "SMK01_0001",
+      "SMK01_0002",
+      "SMK01_0003",
+      "SMK01_0004"
+    ]
+  }
 }

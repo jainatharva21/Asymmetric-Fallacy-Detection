@@ -122,11 +122,13 @@ class OpenAIDraftingTests(unittest.TestCase):
         decision = b'TESTONLY decision fixture; not a real approval.'
         value = json.loads((ROOT / 'inputs/drafting_model_APPROVAL_TEMPLATE.json').read_text())
         value.update(status='APPROVED', paid_generation_authorized=True, approved_by=['TESTONLY reviewer'],
+                     prompt_version=self.config['prompt_version'],
                      api_account_access_confirmed=True, api_access_confirmed_by='TESTONLY reviewer', api_access_confirmed_at='TESTONLY date',
                      approved_at='TESTONLY date', undated_snapshot_limit_accepted=True, max_budget_usd='20',
                      drafting_config_sha256=api.base.digest(api.base.canonical(self.config)),
                      adapter_sha256=api.base.digest(Path(api.__file__).read_bytes()),
                      catalog_sha256=api.base.digest(api.CATALOG_PATH.read_bytes()),
+                     exclusion_catalog_sha256=api.base.exclusion_catalog(api.base.settings()[1])['sha256'],
                      decision_record_path='decision.md', decision_record_sha256=api.base.digest(decision))
         return value, decision
 
@@ -136,7 +138,8 @@ class OpenAIDraftingTests(unittest.TestCase):
             return decision if path == 'decision.md' else json.dumps(value).encode()
         api.model_approval_gate('TESTONLY', 'approval.json', self.config, reader)
         for key, changed in [('approved_by', []), ('drafting_config_sha256', '0' * 64),
-                             ('adapter_sha256', '0' * 64), ('undated_snapshot_limit_accepted', False)]:
+                             ('adapter_sha256', '0' * 64), ('exclusion_catalog_sha256', '0' * 64),
+                             ('undated_snapshot_limit_accepted', False)]:
             original = value[key]
             value[key] = changed
             with self.subTest(key=key), self.assertRaises(ValueError):
@@ -169,6 +172,26 @@ class OpenAIDraftingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Model not approved'):
                 api.generate(SimpleNamespace(execute_paid_generation=True, run=self.root, approval_ref='origin/main', model_approval_path='TESTONLY'))
             transport.assert_not_called()
+
+    def test_generation_context_records_actual_prompt_and_exclusion_versions(self):
+        config = json.loads((ROOT / 'inputs/openai_batch_drafting_PROPOSED.json').read_text())
+        registry = api.base.settings()[1]
+        catalog = api.base.exclusion_catalog(registry)
+        manifest = {'drafting_config': config, 'evaluated_models': {}, 'approval_path': 'TESTONLY',
+                    'topic_sha256': 'TESTONLY', 'plan_sha256': 'TESTONLY', 'pipeline_sha256': 'TESTONLY',
+                    'exclusion_catalog_sha256': catalog['sha256']}
+        evidence = {'topic_sha256': 'TESTONLY', 'evaluated_models': {}, 'codebook': 'TESTONLY codebook'}
+        requests = [{'stage': 'cells', 'request_id': 'TESTONLY_' + str(i)} for i in range(96)]
+        args = SimpleNamespace(run=self.root, stage='cells', approval_ref='origin/main',
+                               model_approval_path='TESTONLY', max_cost_usd='10')
+        with patch.object(api.base, 'load_run', return_value=(self.root, [], manifest, self.settings, registry)), \
+             patch.object(api.base, 'approval_gate', return_value=([], evidence)), \
+             patch.object(api, 'model_approval_gate', return_value=({'max_budget_usd': '10'}, 'TESTONLY')), \
+             patch.object(api.base, 'read_jsonl', return_value=requests):
+            data = api.generation_context(args)
+        self.assertEqual(data['context']['prompt_version'], 'i1-openai-drafting-v2')
+        self.assertEqual(data['context']['exclusion_catalog_sha256'], catalog['sha256'])
+        self.assertEqual(len(data['pilots']), 36)
 
     def test_success_preserves_raw_response_provenance_and_cost(self):
         reply = wire(self.items)
