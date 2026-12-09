@@ -1,27 +1,32 @@
 {
-  "validation_scope": "Actual working-tree records prepared under explicit coordinator authorization; this is not a generation release",
-  "checked_at_utc": "2026-12-09T21:06:34.016420+00:00",
-  "approver": "Atharva Jain",
-  "approved_at": "2026-12-09",
-  "coordinator_authorization_in_both_records": "APPROVED",
+  "validation_scope": "C22-only wording confirmation; actual local topic and model approval records",
+  "checked_at_utc": "2026-12-09T22:44:22.979626+00:00",
   "json_parse": "PASS",
   "topic_source_schema_and_all_hashes": "PASS",
+  "topic_approval_gate": "PASS",
   "model_approval_gate": "PASS",
   "batch_adapter_policy_prompt_hashes": "PASS",
-  "topic_production_gate": "BLOCKED",
-  "topic_gate_reason": "Missing actual named approval/signoff provenance",
-  "r2_claim_signoff_by": null,
-  "C22_r2_reviewed": "False",
-  "smoke_human_review": "PENDING; all four original annotation rows and flag decisions remain blank",
+  "reviewer_identity": "Bharat (R2)",
+  "confirmation_date": "2026-12-09",
+  "verbatim_confirmation": "C22's wording is correct.",
+  "r2_claim_signoff_scope": [
+    "C22"
+  ],
+  "wording_evidence_path": "I1 Data/data/C22_wording_review.json",
+  "wording_evidence_sha256": "36da0ded42b00bb91af89e103aae49d078573edad821fd957dd8c44a870e74c6",
+  "C22_r2_reviewed": "True",
+  "other_topic_fields_changed": false,
+  "model_record_byte_for_byte_unchanged": true,
+  "smoke_records_byte_for_byte_unchanged": true,
+  "smoke_semantic_review": "PENDING",
   "production_ready": false,
   "paid_requests_this_task": 0,
   "new_arguments_generated": 0,
   "records_sha256": {
-    "I1 Data/data/final_topics_APPROVAL.json": "4f4f75226adfb0c2ce4ea39642b59379b083ab6acf531058dcd95593d0c916bc",
+    "I1 Data/data/final_topics_APPROVAL.json": "1185acebcc3d9b55115e5b341f48d630b9797a479495aae02de727d42f784cda",
     "I1 Data/data/drafting_model_APPROVAL.json": "6a71eba66b20876c20b287f7a9f732002de1d1dd8315420503a1c9983928378d"
   },
   "review_export_location": "I1 Data/experimental_dataset_pipeline/runs/smoke-C13-FD-01/review_export_2026-12-09",
-  "review_export_exact_text_and_credential_checks": "PASS",
   "review_export_in_git": false,
-  "blind_review_instruction": "Provide only blind_review.csv for blind annotation; intended labels and warnings are confined to local unblinded files."
+  "tests_passed": 134
 }

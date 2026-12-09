@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
   "status": "PENDING",
-  "source_commit": "c316c3eb4d8978737f4959d5d17365dd36a80fa6",
+  "source_commit": "84bf9126ad881d046799e8b2854fd801984221f1",
   "source_pr": 16,
   "source_pr_merged": true,
   "topic_csv_path": "I1 Data/data/final_topics.csv",
-  "topic_csv_sha256": "f6d209f4839a14c05086927ecc70d6819eea6adae3d1ccd123e57b77afbbaedf",
+  "topic_csv_sha256": "c07d307992eeac251e2fcfac30326cd451aec539fee08ae5ed607857cb3ddfb1",
   "selected_topic_ids": [
     "C13",
     "C10",
@@ -69,13 +69,13 @@
   ],
   "approved_by": [],
   "approved_at": null,
-  "r2_claim_signoff_by": null,
+  "r2_claim_signoff_by": "Bharat (R2)",
   "decision_record_path": "I1 Data/DECISIONS.md",
   "decision_record_sha256": "c26e56268221ce28ae52b5c601c2c612c5ca619c19722663d36a43a46f4eff02",
   "stance_screen_status": "COMPLETE",
   "stance_screen_path": "results/stance-screen-1.1/stance_scores_all_candidates.csv",
   "stance_screen_sha256": "8a165b34a7a05483dab88d20cfa7f2663896d5ec11180ad3065c4432f7fef816",
-  "note": "Main now records Atharva/R1 approval of final topics including C22 wording and the sol/medium/Batch/$10 configuration. This PENDING machine profile records that evidence without inventing R2 wording signoff, completed smoke review or approval of uncommitted adapter hashes.",
+  "note": "Pins the committed C22-only wording confirmation from Bharat (R2), reported by I1 on 2026-12-09. Existing other-topic flags, all claim text and model configuration are unchanged. Smoke semantic review remains separate and incomplete.",
   "source_pr_head_commit": "cfbea4591287916d469aa7941f262ae4e1a112cf",
   "source_pr_merged_at": "2026-12-09T19:34:26Z",
   "observed_coordinator_decision": {
@@ -84,5 +84,15 @@
     "commit": "c316c3eb4d8978737f4959d5d17365dd36a80fa6",
     "decision_date": "2026-12-09",
     "approver_as_recorded": "R1 (Atharva)"
+  },
+  "r2_claim_signoff_at": "2026-12-09",
+  "r2_claim_signoff_scope": [
+    "C22"
+  ],
+  "r2_claim_signoff_evidence": {
+    "path": "I1 Data/data/C22_wording_review.json",
+    "sha256": "36da0ded42b00bb91af89e103aae49d078573edad821fd957dd8c44a870e74c6",
+    "description": "Bharat explicitly confirmed C22 wording in the team chat on December 9, 2026; I1 supplied the exact message.",
+    "verbatim_confirmation": "C22's wording is correct."
   }
 }
