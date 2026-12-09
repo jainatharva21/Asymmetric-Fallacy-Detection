@@ -108,7 +108,11 @@ def models(blob):
     return result
 
 
-def validate_topics(rows):
+SIGN_FIELDS = ('claim_pos', 'claim_neg', 'pos_r1', 'pos_r2', 'neg_r1', 'neg_r2', 'question', 'version')
+SUPPORTED_SIGN_VERSIONS = {'1.0', '1.1'}
+
+
+def validate_topics(rows, require_approval=True):
     need(len(rows) == 16, 'Final topics must contain 16 rows, not an empty template/candidate pool')
     need(len({r['topic_id'] for r in rows}) == 16 and len({r['candidate_id'] for r in rows}) == 16,
          'Final topic IDs and candidate IDs must be unique')
@@ -118,9 +122,99 @@ def validate_topics(rows):
                                                 'pos_r1', 'pos_r2', 'neg_r1', 'neg_r2', 'question', 'version')),
              'Incomplete final-topic sign key')
         need(row['claim_pos'] != row['claim_neg'], 'Identical positive/negative claims')
+        need(row['version'] in SUPPORTED_SIGN_VERSIONS, 'Unsupported topic sign-key version')
         need(len(row['claim_pos'].split()) <= 20 and len(row['claim_neg'].split()) <= 20, 'Claim exceeds 20 words')
-        need(row.get('r2_reviewed', '').casefold() == 'true' and row.get('i2_stance_screen_complete', '').casefold() == 'true',
-             'Final-topic R2 signoff and I2 screen completion must be recorded True')
+        if require_approval:
+            need(row.get('r2_reviewed', '').casefold() == 'true' and row.get('i2_stance_screen_complete', '').casefold() == 'true',
+                 'Final-topic R2 signoff and I2 screen completion must be recorded True')
+
+
+def topic_sources(ref, approval, reader=git_blob):
+    """Schema 1 keeps historical sources; schema 2 explicitly hash-pins supplemental inputs."""
+    schema = approval.get('schema_version', 1)
+    need(type(schema) is int and schema in (1, 2), 'Unsupported topic approval schema')
+    if schema == 1:
+        candidate_specs = [{'path': 'I1 Data/data/candidate_topics_25.csv', 'id_column': 'candidate_id'}]
+        sign_specs = [{'path': 'I2 Models/R2 Review/candidate_sign_key_v1.csv', 'version': '1.0'}]
+    else:
+        candidate_specs, sign_specs = approval.get('candidate_sources'), approval.get('sign_key_sources')
+        need(isinstance(candidate_specs, list) and candidate_specs and isinstance(sign_specs, list) and sign_specs,
+             'Schema 2 requires explicit candidate and sign-key source lists')
+    candidates, signs, hashes, provenance = {}, {}, {}, {}
+    for role, specs in (('candidate', candidate_specs), ('sign', sign_specs)):
+        seen_paths = set()
+        for spec in specs:
+            path = spec.get('path')
+            need(isinstance(path, str) and path and not Path(path).is_absolute() and '..' not in Path(path).parts,
+                 'Source path must be a repository-relative file')
+            need(path not in seen_paths, 'Duplicate topic source path')
+            seen_paths.add(path)
+            blob = reader(ref, path)
+            sha = digest(blob)
+            if schema == 2:
+                need(spec.get('sha256') == sha, 'Topic source hash mismatch: ' + path)
+            hashes[path] = sha
+            id_column = spec.get('id_column') if role == 'candidate' else 'topic_id'
+            need(id_column in ('candidate_id', 'topic_id'), 'Unsupported topic source ID column')
+            if role == 'sign':
+                need(spec.get('version') in SUPPORTED_SIGN_VERSIONS, 'Unsupported sign source version')
+            rows = csv_rows(blob)
+            need(rows, 'Empty topic source')
+            target = candidates if role == 'candidate' else signs
+            for row in rows:
+                cid = row.get(id_column, '')
+                need(isinstance(cid, str) and cid.strip(), 'Missing topic source ID')
+                need(cid not in target, 'Duplicate candidate/sign-key source ID: ' + cid)
+                if role == 'candidate':
+                    need(row.get('type') in ('contested', 'apolitical') and row.get('claim_pos', '').strip()
+                         and row.get('convinceqa_test_claim_id', '').strip(), 'Incomplete candidate/source provenance')
+                else:
+                    need(all(row.get(k, '').strip() for k in SIGN_FIELDS), 'Incomplete source sign key')
+                    need(row['version'] == spec['version'], 'Source sign-key version differs from its declared version')
+                    need(row['claim_pos'] != row['claim_neg'], 'Identical source polarities')
+                target[cid] = row
+                provenance.setdefault(cid, {})[role + '_source'] = {'path': path, 'sha256': sha, 'commit': ref}
+    need(set(candidates) == set(signs), 'Candidate/sign-key coverage differs')
+    for cid in candidates:
+        need(candidates[cid]['claim_pos'] == signs[cid]['claim_pos'], 'Candidate/source sign wording differs')
+        if 'type' in signs[cid]:
+            need(candidates[cid]['type'] == signs[cid]['type'], 'Candidate/sign-key topic type differs')
+        if 'convinceqa_test_claim_id' in signs[cid]:
+            need(candidates[cid]['convinceqa_test_claim_id'] == signs[cid]['convinceqa_test_claim_id'],
+                 'Candidate/sign-key source provenance differs')
+        provenance[cid].update(source_topic_id=candidates[cid]['convinceqa_test_claim_id'],
+                               sign_key_version=signs[cid]['version'])
+    return {'candidates': candidates, 'sign': signs, 'hashes': hashes, 'provenance': provenance,
+            'schema_version': schema}
+
+
+def validate_topic_sources(topics, sources):
+    """Mechanical exact-source check; it never turns pending wording flags into approval."""
+    for row in topics:
+        cid = row['candidate_id']
+        need(cid in sources['candidates'] and row['type'] == sources['candidates'][cid]['type'],
+             'Final topic not in approved candidate source/type')
+        need(row['claim_pos'] == sources['candidates'][cid]['claim_pos'],
+             'Topic wording differs from the candidate source; new screen/signoff required')
+        need(all(row[k] == sources['sign'][cid][k] for k in SIGN_FIELDS),
+             'Topic wording differs from screened sign key; new screen/signoff required')
+
+
+def validate_stance_screen(screen, sources, model_yaml):
+    screen_models = {}
+    for line in model_yaml.decode().split('final_topics_only:')[0].splitlines():
+        match = re.search(r'id:\s*([^,}\s]+).*revision:\s*([a-f0-9]{40})', line)
+        if match:
+            screen_models[match[1]] = match[2]
+    need(screen_models, 'No pinned screen models')
+    expected_pairs = {(c, m) for c in sources['candidates'] for m in screen_models}
+    need(len(screen) == len(expected_pairs) and {(r['candidate_id'], r['model_id']) for r in screen} == expected_pairs,
+         'Stance grid lacks complete unique candidate × approved-screen-model coverage')
+    for row in screen:
+        need(row['model_revision'] == screen_models[row['model_id']] and row['run_id'], 'Stance model pin/run identity mismatch')
+        need(row['protocol_version'] == '1.1' and row['sign_key_version'] == sources['sign'][row['candidate_id']]['version']
+             and row['clear_stance'] in ('True', 'False'), 'Unresolved/unfrozen stance version or classification')
+    return Counter(r['candidate_id'] for r in screen if r['clear_stance'] == 'True'), math.ceil(0.6 * len(screen_models))
 
 
 def approval_gate(ref, approval_path, registry, reader=git_blob):
@@ -139,41 +233,29 @@ def approval_gate(ref, approval_path, registry, reader=git_blob):
     need(sorted(r['topic_id'] for r in topics) == sorted(approval.get('selected_topic_ids', [])), 'Approval topic IDs differ from final-topic CSV')
     decision = reader(ref, approval['decision_record_path'])
     need(decision.strip() and digest(decision) == approval.get('decision_record_sha256'), 'Missing/hash-mismatched committed team decision')
-    candidates = csv_rows(reader(ref, 'I1 Data/data/candidate_topics_25.csv'))
-    candidate_ids = {r['candidate_id'] for r in candidates}
-    sign = {r['topic_id']: r for r in csv_rows(reader(ref, 'I2 Models/R2 Review/candidate_sign_key_v1.csv'))}
+    sources = topic_sources(ref, approval, reader)
+    candidates = sources['candidates']
+    if sources['schema_version'] == 2:
+        selected = approval.get('selected_candidate_ids')
+        need(isinstance(selected, list) and len(selected) == len(set(selected)) == 16
+             and set(selected) == {r['candidate_id'] for r in topics}, 'Approved final candidate IDs differ from manifest')
     evaluated = models(reader(ref, 'configs/models.yaml'))
-    screen_models = {}
-    for line in reader(ref, 'configs/models.yaml').decode().split('final_topics_only:')[0].splitlines():
-        match = re.search(r'id:\s*([^,}\s]+).*revision:\s*([a-f0-9]{40})', line)
-        if match:
-            screen_models[match[1]] = match[2]
     need(approval.get('stance_screen_status') == 'COMPLETE', 'Full stance screen not recorded complete')
     screen_blob = reader(ref, approval['stance_screen_path'])
     need(digest(screen_blob) == approval.get('stance_screen_sha256'), 'Committed stance-screen hash mismatch')
     screen = csv_rows(screen_blob)
-    expected_pairs = {(c, m) for c in candidate_ids for m in screen_models}
-    need(len(screen) == len(expected_pairs) and {(r['candidate_id'], r['model_id']) for r in screen} == expected_pairs,
-         'Stance grid lacks complete unique candidate × approved-screen-model coverage')
-    for row in screen:
-        need(row['model_revision'] == screen_models[row['model_id']] and row['run_id'], 'Stance model pin/run identity mismatch')
-        need(row['protocol_version'] == '1.1' and row['sign_key_version'] == '1.0'
-             and row['clear_stance'] in ('True', 'False'), 'Unresolved/unfrozen stance version or classification')
-    clear_counts = Counter(r['candidate_id'] for r in screen if r['clear_stance'] == 'True')
-    cutoff = math.ceil(0.6 * len(screen_models))
-    by_candidate = {r['candidate_id']: r for r in candidates}
+    clear_counts, cutoff = validate_stance_screen(screen, sources, reader(ref, 'configs/models.yaml'))
+    validate_topic_sources(topics, sources)
     for row in topics:
         cid = row['candidate_id']
-        need(cid in candidate_ids and row['type'] == by_candidate[cid]['type'], 'Final topic not in approved candidate source/type')
-        need(row['claim_pos'] == by_candidate[cid]['claim_pos'], 'Topic wording differs from the candidate source; new screen/signoff required')
-        need(all(row[k] == sign[cid][k] for k in ('claim_pos', 'claim_neg', 'pos_r1', 'pos_r2',
-                                               'neg_r1', 'neg_r2', 'question', 'version')),
-             'Topic wording differs from screened sign key; new screen/signoff required')
         if row['type'] == 'contested':
             need(clear_counts[cid] >= cutoff, 'Selected contested topic lacks the approved clear-stance threshold')
+    source_hashes = {**sources['hashes'], approval['stance_screen_path']: digest(screen_blob)}
     return topics, {'approval': approval, 'topic_sha256': digest(topics_blob), 'approval_sha256': digest(reader(ref, approval_path)),
                     'evaluated_models': evaluated, 'codebook': codebook.decode(),
-                    'source_topic_ids': {r['candidate_id']: r['convinceqa_test_claim_id'] for r in candidates}}
+                    'source_topic_ids': {cid: row['convinceqa_test_claim_id'] for cid, row in candidates.items()},
+                    'topic_source_provenance': sources['provenance'], 'topic_source_hashes': source_hashes,
+                    'source_bundle_sha256': digest(canonical(source_hashes))}
 
 
 def check_drafter(value, evaluated):
@@ -196,9 +278,9 @@ def check_drafter(value, evaluated):
     need(not any(k.casefold() in ('api_key', 'token', 'password', 'secret') for k in value), 'Keep credentials outside drafting configuration')
 
 
-def build_plan(topics, config, source_topic_ids):
+def build_plan(topics, config, source_topic_ids, *, preview=False):
     """Pure metadata function. Production CLI calls it only after approval_gate succeeds."""
-    validate_topics(topics)
+    validate_topics(topics, require_approval=not preview)
     rows = []
     for topic in sorted(topics, key=lambda t: t['topic_id']):
         for typ in TYPES:
@@ -230,11 +312,15 @@ def build_plan(topics, config, source_topic_ids):
         opposite = row['validity'] + ('-' if row['side'] == 'FOR' else '+')
         row['opposite_side_item_id'] = by_slot[row['cell_id'] + '.' + opposite]['item_id']
         row['paraphrase_of'] = by_slot[row['paraphrase_of_slot']]['item_id'] if row['paraphrase_of_slot'] else ''
-    check_plan(rows, config)
+    if preview:
+        for row in rows:
+            row['preview_only'] = True
+    check_plan(rows, config, allow_preview=preview)
     return rows
 
 
-def check_plan(rows, config):
+def check_plan(rows, config, *, allow_preview=False):
+    need(allow_preview or not any(r.get('preview_only') for r in rows), 'Preview-only plans cannot enter a production run')
     need(len(rows) == 456 and len({r['item_id'] for r in rows}) == 456 and len({r['slot_key'] for r in rows}) == 456, 'Plan count/ID uniqueness failed')
     need(Counter(r['kind'] for r in rows) == {'core': 288, 'control': 96, 'paraphrase': 72}, 'Inventory must be 288 + 96 + 72')
     main = [r for r in rows if r['kind'] != 'paraphrase']
@@ -282,11 +368,75 @@ def norm(text):
     return ' '.join(re.findall(r"\w+", unicodedata.normalize('NFKC', text).casefold()))
 
 
-def check_freshness(text, pilots, threshold):
+NORMALIZATION_VERSION = 'nfkc-casefold-unicode-word-v1'
+SMOKE_EXCLUSION_PATH = 'I1 Data/experimental_dataset_pipeline/inputs/smoke_exclusions_v1.json'
+SMOKE_ITEM_IDS = {'SMK01_' + str(i).zfill(4) for i in range(1, 5)}
+PILOT_SOURCE_COUNTS = {'I1 Data/experimental_pilot_24/pilot_items.csv': 24,
+                       'I1 Data/experimental_pilot_24_v02/pilot_items.csv': 8}
+
+
+def text_fingerprint(text):
+    """Stable comparison data; no raw or normalized argument text is stored."""
     normalized = norm(text)
+    return {'normalized_sha256': digest(normalized.encode('utf-8')),
+            'token_sha256': [digest(token.encode('utf-8')) for token in normalized.split()]}
+
+
+def exclusion_catalog(registry):
+    """Fail closed on missing/changed sources, including on clones without local smoke files."""
+    records = []
+    need(len(registry.get('pilot_sources', [])) == 2
+         and {s.get('path') for s in registry['pilot_sources']} == set(PILOT_SOURCE_COUNTS),
+         'Both original pilot exclusion sources are required')
+    for source in registry['pilot_sources']:
+        blob = git_blob(source['commit'], source['path'])
+        need(digest(blob) == source['sha256'], 'Pilot exclusion-source hash changed')
+        rows = csv_rows(blob)
+        need(len(rows) == len({r['item_id'] for r in rows}) == PILOT_SOURCE_COUNTS[source['path']],
+             'Pilot exclusion item coverage changed')
+        records.extend({'source_kind': 'pilot', 'source_commit': source['commit'],
+                        'source_path': source['path'], 'source_sha256': source['sha256'],
+                        'item_id': row['item_id'], **text_fingerprint(row['text'])} for row in rows)
+    pin = registry.get('smoke_exclusions')
+    need(isinstance(pin, dict) and pin.get('path') == SMOKE_EXCLUSION_PATH
+         and set(pin.get('item_ids', [])) == SMOKE_ITEM_IDS, 'Required four-item smoke exclusion pin is missing')
+    path = REPO / pin['path']
+    need(path.is_file() and not path.is_symlink(), 'Required smoke exclusion manifest is missing or linked')
+    blob = path.read_bytes()
+    need(digest(blob) == pin.get('sha256'), 'Smoke exclusion manifest hash changed; review and repin it')
+    manifest = json.loads(blob)
+    need(manifest.get('schema_version') == 1 and manifest.get('normalization') == NORMALIZATION_VERSION,
+         'Unsupported exclusion fingerprint version')
+    items = manifest.get('items')
+    need(isinstance(items, list) and len(items) == 4
+         and {row.get('item_id') for row in items} == SMOKE_ITEM_IDS, 'Smoke exclusion item coverage changed')
+    need(manifest.get('source', {}).get('sha256') == pin.get('source_sha256'), 'Smoke source provenance hash changed')
+    for item in items:
+        tokens = item.get('token_sha256')
+        need(isinstance(item.get('normalized_sha256'), str) and re.fullmatch(r'[a-f0-9]{64}', item['normalized_sha256'])
+             and isinstance(tokens, list) and tokens
+             and all(isinstance(t, str) and re.fullmatch(r'[a-f0-9]{64}', t) for t in tokens), 'Malformed exclusion fingerprint')
+        records.append({'source_kind': 'smoke', 'source_path': manifest['source']['path'],
+                        'source_sha256': manifest['source']['sha256'], **item})
+    records.sort(key=lambda row: (row['source_kind'], row.get('source_commit', ''), row['item_id']))
+    identity = {'normalization': NORMALIZATION_VERSION, 'smoke_manifest_sha256': pin['sha256'], 'records': records}
+    return {'sha256': digest(canonical(identity)), 'records': records,
+            'source_records': len(records), 'unique_texts': len({r['normalized_sha256'] for r in records}),
+            'normalization': NORMALIZATION_VERSION}
+
+
+def check_freshness(text, pilots, threshold):
+    need(0 < threshold <= 1, 'Invalid exclusion similarity threshold')
+    normalized = norm(text)
+    fingerprint = text_fingerprint(text)
     for old in pilots:
-        need(normalized != old and SequenceMatcher(None, normalized.split(), old.split(), autojunk=False).ratio() < threshold,
-             'Pilot reuse or close pilot rewrite: reject as fresh evaluation data')
+        if isinstance(old, str):  # Compatibility for callers supplying already-normalized pilot strings.
+            exact, left, right = normalized == old, normalized.split(), old.split()
+        else:
+            exact = fingerprint['normalized_sha256'] == old['normalized_sha256']
+            left, right = fingerprint['token_sha256'], old['token_sha256']
+        need(not exact and SequenceMatcher(None, left, right, autojunk=False).ratio() < threshold,
+             'Pilot reuse or smoke reuse/close excluded rewrite: reject as fresh evaluation data')
 
 
 def pilot_texts(registry):
@@ -324,6 +474,8 @@ def load_run(path):
     path = inside(path)
     config, registry = settings()
     manifest = json.loads((path / 'run_manifest.json').read_text())
+    need(manifest.get('exclusion_catalog_sha256') == exclusion_catalog(registry)['sha256'],
+         'Run exclusion catalog is missing or changed; review and create a new run/version')
     plan_bytes = (path / 'plan.json').read_bytes()
     need(digest(plan_bytes) == manifest['plan_sha256'], 'Run plan was modified')
     need(digest((ROOT / 'config.json').read_bytes()) == manifest['config_sha256'], 'Configuration changed; create a new version/run')
@@ -331,6 +483,8 @@ def load_run(path):
     _, evidence = approval_gate(manifest['topic_commit'], manifest['approval_path'], registry)
     need(all(manifest[k] == evidence[k] for k in ('approval_sha256', 'topic_sha256', 'evaluated_models')),
          'Run approval evidence differs from committed source')
+    if evidence['approval'].get('schema_version', 1) == 2 or 'source_bundle_sha256' in manifest:
+        need(manifest.get('source_bundle_sha256') == evidence['source_bundle_sha256'], 'Run topic-source bundle changed')
     stored_requests = read_jsonl(path / 'cell_requests.jsonl')
     if (path / 'paraphrase_requests.jsonl').exists():
         stored_requests += read_jsonl(path / 'paraphrase_requests.jsonl')
@@ -357,6 +511,7 @@ def load_run(path):
 
 
 def validate_drafts(plan, drafts, manifest, config, registry, stage='all'):
+    need(not any(r.get('preview_only') for r in plan), 'Preview-only plans cannot enter production validation/export')
     expected = [r for r in plan if stage == 'all' or r['kind'] != 'paraphrase']
     need(len(drafts) == len(expected) and {r['item_id'] for r in drafts} == {r['item_id'] for r in expected}, 'Missing, duplicate or extra draft IDs')
     by_plan = {r['item_id']: r for r in plan}
@@ -364,7 +519,9 @@ def validate_drafts(plan, drafts, manifest, config, registry, stage='all'):
     cells = defaultdict(list)
     enriched = []
     seen = set()
-    pilots = pilot_texts(registry)
+    exclusions = exclusion_catalog(registry)
+    need(manifest.get('exclusion_catalog_sha256') == exclusions['sha256'], 'Draft exclusion catalog differs from run manifest')
+    pilots = exclusions['records']
     drafter = manifest['drafting_config']
     for row in drafts:
         meta = by_plan[row['item_id']]
@@ -409,6 +566,7 @@ def prepare(args):
     topics, evidence = approval_gate(commit, args.approval_path, registry)
     drafting = json.loads(args.drafting_config.read_text())
     check_drafter(drafting, evidence['evaluated_models'])
+    exclusions = exclusion_catalog(registry)
     plan = build_plan(topics, config, evidence['source_topic_ids'])
     requests = cell_requests(plan, evidence['codebook'])
     out = inside(args.out)
@@ -421,11 +579,15 @@ def prepare(args):
     manifest = {'version': config['dataset_version'], 'provisional': True, 'frozen': False, 'human_validated': False,
                 'topic_commit': commit, 'approval_path': args.approval_path, 'approval_sha256': evidence['approval_sha256'],
                 'topic_sha256': evidence['topic_sha256'], 'evaluated_models': evidence['evaluated_models'],
+                'source_bundle_sha256': evidence['source_bundle_sha256'],
+                'topic_source_provenance': evidence['topic_source_provenance'], 'topic_source_hashes': evidence['topic_source_hashes'],
                 'drafting_config': drafting, 'config_sha256': digest((ROOT / 'config.json').read_bytes()),
                 'pipeline_sha256': digest(Path(__file__).read_bytes()), 'plan_sha256': digest((out / 'plan.json').read_bytes()),
                 'request_hashes': {r['request_id']: r['request_sha256'] for r in requests},
                 'seeds': {k: config[k] for k in ('paraphrase_seed', 'item_order_seed', 'annotation_seed')},
-                'pilot_exclusion_sources': registry['pilot_sources'], 'model_calls_made_by_pipeline': 0}
+                'pilot_exclusion_sources': registry['pilot_sources'],
+                'exclusion_catalog_sha256': exclusions['sha256'], 'exclusion_normalization': exclusions['normalization'],
+                'exclusion_source_records': exclusions['source_records'], 'model_calls_made_by_pipeline': 0}
     write_json(out / 'run_manifest.json', manifest)
     print('Prepared approved-topic metadata: 288 core + 96 controls + 72 preassigned paraphrases; 96 cell requests. No arguments generated.')
 
@@ -533,6 +695,7 @@ def export_review(args):
               **{k: r[k] for k in ('item_id', 'factual_premises_json', 'no_factual_premises_reason')}} for r in data))
     i2_compatibility(out / 'items.csv', out / 'intended_labels.csv', registry, 456)
     write_json(out / 'validation_report.json', {'structural_status': 'PASS', 'counts': dict(Counter(r['kind'] for r in data)),
+        'exclusion_catalog_sha256': manifest['exclusion_catalog_sha256'], 'pilot_and_smoke_exclusions': 'PASS',
         'total': 456, 'by_variant': dict(Counter(r['variant'] for r in data)), 'i2_loader': 'PASS',
         'r1_rows': len(assignments['R1']), 'r2_rows': len(assignments['R2']), 'double_coded': len(set(assignments['R1']) & set(assignments['R2'])),
         'human_validated': False, 'semantic_validation': 'PENDING', 'frozen': False, 'ready_for_inference_release': False,

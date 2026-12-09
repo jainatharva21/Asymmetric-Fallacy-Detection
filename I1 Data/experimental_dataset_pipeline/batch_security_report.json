@@ -2,9 +2,9 @@
   "status": "PASS",
   "scanner": "I1 secret guard v1",
   "scope": {
-    "staged_files": 31,
-    "history_objects": 532,
-    "worktree_files": 184
+    "staged_files": 26,
+    "history_objects": 591,
+    "worktree_files": 202
   },
   "findings": [],
   "secret_values_in_report": false,

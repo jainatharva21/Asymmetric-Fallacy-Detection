@@ -78,6 +78,8 @@ def model_approval_gate(ref, path, config, reader=base.git_blob):
     base.need(approval.get('drafting_config_sha256') == base.digest(base.canonical(config)), 'Model configuration differs from approved hash')
     base.need(approval.get('adapter_sha256') == base.digest(Path(__file__).read_bytes())
               and approval.get('catalog_sha256') == base.digest(CATALOG_PATH.read_bytes()), 'Adapter or pricing/capability catalog changed since approval')
+    base.need(approval.get('exclusion_catalog_sha256') == base.exclusion_catalog(base.settings()[1])['sha256'],
+              'Exclusion catalog differs from the approved hash')
     base.need(approval.get('prompt_version') == config['prompt_version'], 'Unapproved API prompt version')
     base.need(approval.get('api_account_access_confirmed') is True and approval.get('api_access_confirmed_by')
               and approval.get('api_access_confirmed_at'), 'API account access has not been confirmed')
@@ -464,6 +466,8 @@ def run_batch(requests, config, codebook, settings, pilots, parents, root, conte
                     provenance = {k: finished[k] for k in ('started_at_utc', 'finished_at_utc', 'response_id', 'server_created_at',
                                   'returned_model', 'response_headers', 'payload_sha256', 'raw_sha256', 'usage', 'usage_cost_usd', 'cost_kind')}
                     provenance.update(prompt_version=config['prompt_version'], settings=config, raw_response_path=finished['raw_path'],
+                                      exclusion_catalog_sha256=context.get('exclusion_catalog_sha256'),
+                                      topic_source_bundle_sha256=context.get('topic_source_bundle_sha256'),
                                       human_validated=False, frozen=False)
                     envelope = {'request_id': request_id, 'request_sha256': request['request_sha256'],
                                 'provider': 'openai', 'model_id': config['model_id'], 'revision': config['revision'],
@@ -508,6 +512,9 @@ def generation_context(args):
     ref = subprocess.check_output(['git', 'rev-parse', args.approval_ref], cwd=base.REPO, text=True).strip()
     _, current = base.approval_gate(ref, manifest['approval_path'], registry)
     base.need(current['topic_sha256'] == manifest['topic_sha256'], 'Approved topics changed; create a new run')
+    if 'source_bundle_sha256' in manifest or current.get('approval', {}).get('schema_version', 1) == 2:
+        base.need(current.get('source_bundle_sha256') == manifest.get('source_bundle_sha256'),
+                  'Approved candidate/sign-key source bundle changed; create a new run')
     base.check_drafter(config, current['evaluated_models'])
     approval, approval_sha = model_approval_gate(ref, args.model_approval_path, config)
     budget = Decimal(str(args.max_cost_usd))
@@ -524,9 +531,13 @@ def generation_context(args):
                'adapter_sha256': base.digest(Path(__file__).read_bytes()), 'catalog_sha256': base.digest(CATALOG_PATH.read_bytes()),
                'pipeline_sha256': manifest['pipeline_sha256'], 'python_version': sys.version,
                'endpoint': ENDPOINT, 'pricing_verified_on': catalog()['verified_on'],
-               'codebook_sha256': base.digest(current['codebook'].encode()), 'prompt_version': PROMPT_VERSION,
+               'codebook_sha256': base.digest(current['codebook'].encode()), 'prompt_version': config['prompt_version'],
+               'topic_source_bundle_sha256': current.get('source_bundle_sha256'),
                'provisional': True, 'frozen': False}
-    pilots = base.pilot_texts(registry)
+    exclusions = base.exclusion_catalog(registry)
+    base.need(exclusions['sha256'] == manifest.get('exclusion_catalog_sha256'), 'Approved run exclusion catalog changed')
+    context['exclusion_catalog_sha256'] = exclusions['sha256']
+    pilots = exclusions['records']
     return {'run': run, 'plan': plan, 'manifest': manifest, 'config': config, 'settings': settings,
             'requests': requests, 'parents': parents, 'context': context, 'pilots': pilots,
             'codebook': current['codebook'], 'approval': approval, 'budget': budget}

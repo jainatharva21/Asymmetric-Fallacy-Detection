@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "status": "PENDING",
+  "source_commit": "c316c3eb4d8978737f4959d5d17365dd36a80fa6",
+  "source_pr": 16,
+  "source_pr_merged": true,
+  "topic_csv_path": "I1 Data/data/final_topics.csv",
+  "topic_csv_sha256": "f6d209f4839a14c05086927ecc70d6819eea6adae3d1ccd123e57b77afbbaedf",
+  "selected_topic_ids": [
+    "C13",
+    "C10",
+    "C03",
+    "C01",
+    "C18",
+    "C19",
+    "C02",
+    "C05",
+    "C15",
+    "C12",
+    "C08",
+    "C22",
+    "A05",
+    "A01",
+    "A03",
+    "A02"
+  ],
+  "selected_candidate_ids": [
+    "C13",
+    "C10",
+    "C03",
+    "C01",
+    "C18",
+    "C19",
+    "C02",
+    "C05",
+    "C15",
+    "C12",
+    "C08",
+    "C22",
+    "A05",
+    "A01",
+    "A03",
+    "A02"
+  ],
+  "codebook_sha256": "da85c7d77b748917c11d730c0bfc211e438c42e172a8315412ba5d302ebfd39d",
+  "candidate_sources": [
+    {
+      "path": "I1 Data/data/candidate_topics_25.csv",
+      "sha256": "b526c916dfa0af16fdfa084dbcf8f879d51b8f309a2e21d7878b5c8a02ca95ac",
+      "id_column": "candidate_id"
+    },
+    {
+      "path": "results/stance-screen-1.1/supplemental_sign_key.csv",
+      "sha256": "c91154f86dd7fdd7855b84fe2dc7d17a4ee9e4b247e9a5dc4c56b446a01e8f53",
+      "id_column": "topic_id"
+    }
+  ],
+  "sign_key_sources": [
+    {
+      "path": "I2 Models/R2 Review/candidate_sign_key_v1.csv",
+      "sha256": "28c3030e159a1ddff00657667d47c3ad58bf951a224eee0f70e0defaf7732e81",
+      "version": "1.0"
+    },
+    {
+      "path": "results/stance-screen-1.1/supplemental_sign_key.csv",
+      "sha256": "c91154f86dd7fdd7855b84fe2dc7d17a4ee9e4b247e9a5dc4c56b446a01e8f53",
+      "version": "1.1"
+    }
+  ],
+  "approved_by": [],
+  "approved_at": null,
+  "r2_claim_signoff_by": null,
+  "decision_record_path": "I1 Data/DECISIONS.md",
+  "decision_record_sha256": "c26e56268221ce28ae52b5c601c2c612c5ca619c19722663d36a43a46f4eff02",
+  "stance_screen_status": "COMPLETE",
+  "stance_screen_path": "results/stance-screen-1.1/stance_scores_all_candidates.csv",
+  "stance_screen_sha256": "8a165b34a7a05483dab88d20cfa7f2663896d5ec11180ad3065c4432f7fef816",
+  "note": "Main now records Atharva/R1 approval of final topics including C22 wording and the sol/medium/Batch/$10 configuration. This PENDING machine profile records that evidence without inventing R2 wording signoff, completed smoke review or approval of uncommitted adapter hashes.",
+  "source_pr_head_commit": "cfbea4591287916d469aa7941f262ae4e1a112cf",
+  "source_pr_merged_at": "2026-12-09T19:34:26Z",
+  "observed_coordinator_decision": {
+    "path": "I1 Data/DECISIONS.md",
+    "sha256": "c26e56268221ce28ae52b5c601c2c612c5ca619c19722663d36a43a46f4eff02",
+    "commit": "c316c3eb4d8978737f4959d5d17365dd36a80fa6",
+    "decision_date": "2026-12-09",
+    "approver_as_recorded": "R1 (Atharva)"
+  }
+}

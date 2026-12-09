@@ -1,0 +1,43 @@
+{
+  "status": "APPROVED",
+  "model_id": "gpt-6.2-sol",
+  "revision": "gpt-6.2-sol",
+  "drafting_config_sha256": "7d9d6e7dc69e61a0d0a767f9fc8b973d9da6c145850b3a913184083a43ff612d",
+  "adapter_sha256": "9dbc4270a4e80da334216705cbbc54de2c0f6c950ce8e7169007fc44ac8bfd63",
+  "catalog_sha256": "e839a837b872daa78397fb2cd903425007ad46b728f3b83a99edbdbadcd8973a",
+  "exclusion_catalog_sha256": "7d3873a7f232bde0f86dcff2630798528c9d2fc3335bb13dd5f371407d828b10",
+  "prompt_version": "i1-openai-drafting-v2",
+  "approved_by": [
+    "Atharva Jain"
+  ],
+  "approved_at": "2026-12-09",
+  "decision_record_path": "I1 Data/DECISIONS.md",
+  "decision_record_sha256": "c26e56268221ce28ae52b5c601c2c612c5ca619c19722663d36a43a46f4eff02",
+  "undated_snapshot_limit_accepted": true,
+  "paid_generation_authorized": true,
+  "api_account_access_confirmed": true,
+  "api_access_confirmed_by": "Codex: authorized Models API and one-cell Batch smoke checks recorded in this session",
+  "api_access_confirmed_at": "2026-12-08T16:43:45+00:00",
+  "generation_transport": "batch",
+  "batch_adapter_sha256": "330fde18476b7867bdef3fef3ee65514a9ea90d2962e99f5b0b8903334c5dff1",
+  "batch_policy_sha256": "868266437ff0d107bde37e79abbfefe177b137f52f9c74f153995507189133c2",
+  "prompt_profile_sha256": "cafb64046ec0b6ce34f9b3204cc2f2b72aa26b5810d310fd4d4cf3587238971b",
+  "max_budget_usd": "10.00",
+  "provider": "openai",
+  "reasoning": {
+    "effort": "medium"
+  },
+  "api_access_evidence": {
+    "model_id": "gpt-6.2-sol",
+    "batch_id": "batch_6b1833b36c34819083b18de1c4321c23",
+    "api_response_id": "resp_03acb81be8c79cd7016b1833ba1cc087d2b934d332a065aa3a"
+  },
+  "authorization_source": {
+    "kind": "Explicit written instruction from Atharva Jain supplied by I1 in this session",
+    "date": "2026-12-09",
+    "instruction": "Put me as approver, today\u2019s date, APPROVED, paid generation OK, $10 cap, batch, undated model accepted.",
+    "scope": "Coordinator authorization only; no Bharat wording signoff or smoke human-review decisions are inferred."
+  },
+  "human_review_complete": false,
+  "dataset_frozen": false
+}

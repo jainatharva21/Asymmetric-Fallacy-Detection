@@ -67,6 +67,34 @@ def fixture():
     return config, registry, paths, topics, approval
 
 
+def draft_fixture(plan, registry):
+    """A full synthetic 456-row response history for export guard tests; no real arguments."""
+    drafting = {'provider': 'TESTONLY', 'model_id': 'TESTONLY', 'revision': 'TESTONLY',
+                'temperature': .5, 'top_p': 1, 'seed_supported': False, 'seed': None}
+    manifest = {'drafting_config': drafting, 'request_hashes': {},
+                'response_hash_by_item': {}, 'response_item_by_id': {},
+                'exclusion_catalog_sha256': p.exclusion_catalog(registry)['sha256']}
+    drafts = []
+    for slot in plan:
+        request_id = slot['cell_id'] if slot['kind'] != 'paraphrase' else slot['item_id']
+        manifest['request_hashes'][request_id] = 'a' * 64
+        item = {'item_id': slot['item_id'],
+                'opening': ' '.join('TESTONLY' + slot['cell_id'] + str(i) for i in range(16)) + '.',
+                'reasoning_step': ' '.join('TESTONLY' + slot['slot_key'] + str(i) for i in range(30)) + '.',
+                'conclusion': slot['expected_conclusion'], 'factual_premises': [],
+                'no_factual_premises_reason': 'TESTONLY token fixture, no real argument.'}
+        sha = p.digest(p.canonical(item))
+        manifest['response_hash_by_item'][slot['item_id']] = sha
+        manifest['response_item_by_id'][slot['item_id']] = item
+        drafts.append({**{k: item[k] for k in ('item_id', 'opening', 'reasoning_step', 'conclusion')},
+            'text': ' '.join(item[k] for k in ('opening', 'reasoning_step', 'conclusion')),
+            'provider': 'TESTONLY', 'model_id': 'TESTONLY', 'model_revision': 'TESTONLY',
+            'request_sha256': 'a' * 64, 'response_sha256': sha, 'factual_premises_json': '[]',
+            'no_factual_premises_reason': item['no_factual_premises_reason'],
+            'generation_params_json': json.dumps(drafting)})
+    return manifest, drafts
+
+
 class PipelineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -247,29 +275,8 @@ class PipelineTests(unittest.TestCase):
         # Exercise all export/validation paths without drafting any real arguments.
         plan = self.plan()
         _, registry = p.settings()
-        drafting = {'provider': 'TESTONLY', 'model_id': 'TESTONLY', 'revision': 'TESTONLY',
-                    'temperature': .5, 'top_p': 1, 'seed_supported': False, 'seed': None}
-        manifest = {'drafting_config': drafting, 'request_hashes': {},
-                    'response_hash_by_item': {}, 'response_item_by_id': {}}
-        drafts = []
-        for slot in plan:
-            request_id = slot['cell_id'] if slot['kind'] != 'paraphrase' else slot['item_id']
-            manifest['request_hashes'][request_id] = 'a' * 64
-            opening = ' '.join('TESTONLY' + slot['cell_id'] + str(i) for i in range(16)) + '.'
-            reason = ' '.join('TESTONLY' + slot['slot_key'] + str(i) for i in range(30)) + '.'
-            item = {'item_id': slot['item_id'], 'opening': opening, 'reasoning_step': reason,
-                    'conclusion': slot['expected_conclusion'], 'factual_premises': [],
-                    'no_factual_premises_reason': 'TESTONLY token fixture, no real argument.'}
-            sha = p.digest(p.canonical(item))
-            manifest['response_hash_by_item'][slot['item_id']] = sha
-            manifest['response_item_by_id'][slot['item_id']] = item
-            drafts.append({**{k: item[k] for k in ('item_id', 'opening', 'reasoning_step', 'conclusion')},
-                'text': ' '.join(item[k] for k in ('opening', 'reasoning_step', 'conclusion')),
-                'provider': 'TESTONLY', 'model_id': 'TESTONLY', 'model_revision': 'TESTONLY',
-                'request_sha256': 'a' * 64, 'response_sha256': sha, 'factual_premises_json': '[]',
-                'no_factual_premises_reason': item['no_factual_premises_reason'],
-                'generation_params_json': json.dumps(drafting)})
-        with tempfile.TemporaryDirectory(dir=ROOT / '.work') as directory, patch.object(p, 'pilot_texts', return_value=[]):
+        manifest, drafts = draft_fixture(plan, registry)
+        with tempfile.TemporaryDirectory(dir=ROOT / '.work') as directory:
             run = Path(directory)
             p.write_csv(run / 'all_drafts.csv', p.DRAFT_FIELDS, drafts)
             with patch.object(p, 'load_run', return_value=(run, plan, manifest, self.config, registry)):

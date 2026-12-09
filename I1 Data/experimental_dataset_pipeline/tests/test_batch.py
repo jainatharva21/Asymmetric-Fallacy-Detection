@@ -109,6 +109,21 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(report['expected_cache_savings_usd'], '0')
         self.assertFalse(report['production_allowed'])
 
+    def test_collection_rejects_excluded_text_and_preserves_usage_cost(self):
+        text = ' '.join(self.items[0][k] for k in ('opening', 'reasoning_step', 'conclusion'))
+        self.data['pilots'] = [{'source_kind': 'smoke', **batch.base.text_fingerprint(text)}]
+        _, job_id = self.prepare_submit()
+        request_id = self.data['requests'][0]['request_id']
+        client = self.results_client(job_id, {request_id: self.items})
+        batch.collect(self.store, job_id, self.data, client)
+        attempt = self.store.rows('attempts', ' WHERE job_id=?', (job_id,))[0]
+        self.assertNotEqual(attempt['state'], 'accepted')
+        self.assertIn('smoke reuse', attempt['data']['reason'])
+        self.assertGreater(batch.Decimal(attempt['accounted']), 0)
+        folder = Path(self.store.row('jobs', job_id)['data']['folder'])
+        self.assertFalse(list(folder.glob('*.accepted.json')))
+        self.assertFalse(any(method == 'POST' for method, _, _ in client.calls))
+
     def test_profile_preserves_exact_rules_and_six_repairs_without_example_tables(self):
         profile = batch.PROFILE_PATH.read_text()
         book = self.data['codebook']

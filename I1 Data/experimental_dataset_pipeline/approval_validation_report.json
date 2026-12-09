@@ -1,0 +1,27 @@
+{
+  "validation_scope": "Actual working-tree records prepared under explicit coordinator authorization; this is not a generation release",
+  "checked_at_utc": "2026-12-09T21:06:34.016420+00:00",
+  "approver": "Atharva Jain",
+  "approved_at": "2026-12-09",
+  "coordinator_authorization_in_both_records": "APPROVED",
+  "json_parse": "PASS",
+  "topic_source_schema_and_all_hashes": "PASS",
+  "model_approval_gate": "PASS",
+  "batch_adapter_policy_prompt_hashes": "PASS",
+  "topic_production_gate": "BLOCKED",
+  "topic_gate_reason": "Missing actual named approval/signoff provenance",
+  "r2_claim_signoff_by": null,
+  "C22_r2_reviewed": "False",
+  "smoke_human_review": "PENDING; all four original annotation rows and flag decisions remain blank",
+  "production_ready": false,
+  "paid_requests_this_task": 0,
+  "new_arguments_generated": 0,
+  "records_sha256": {
+    "I1 Data/data/final_topics_APPROVAL.json": "4f4f75226adfb0c2ce4ea39642b59379b083ab6acf531058dcd95593d0c916bc",
+    "I1 Data/data/drafting_model_APPROVAL.json": "6a71eba66b20876c20b287f7a9f732002de1d1dd8315420503a1c9983928378d"
+  },
+  "review_export_location": "I1 Data/experimental_dataset_pipeline/runs/smoke-C13-FD-01/review_export_2026-12-09",
+  "review_export_exact_text_and_credential_checks": "PASS",
+  "review_export_in_git": false,
+  "blind_review_instruction": "Provide only blind_review.csv for blind annotation; intended labels and warnings are confined to local unblinded files."
+}
