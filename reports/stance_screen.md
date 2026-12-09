@@ -6,9 +6,21 @@ The 25-topic screen covered eight pinned checkpoints and sign key 1.0. All 5,400
 
 ## Topic selection
 
-Eleven contested topics meet the five-of-eight clear-stance threshold. The full rules require twelve contested topics and four controls. The eligibility count falls short before any purpose-clause exclusions. The [decision log](../I1%20Data/DECISIONS.md) calls for screening additional ConvinceQA policy claims on all eight models, followed by IBM-ArgQ-Rank-30kArgs topics if needed. C04 and C20 each had four clear stances.
+The original screen yielded 11 eligible contested topics. The team retained those 11 and screened four supplemental candidates for the remaining slot. The supplemental run used the same eight checkpoints and protocol 1.1, with sign key 1.1 for the four new claims. It completed 864 primary probes and 44 exact repeat matches. Final supplemental scores incorporate 91 matched status-and-score ratings and five resolutions supplied by Bharat. [Private supplemental Kaggle run](https://www.kaggle.com/code/pradyumnawagholikar/afd-stance-screen-c21-c24?scriptVersionId=380040164) · [Supplemental sign key](../results/stance-screen-1.1/supplemental_sign_key.csv) · [Complete 29-topic score CSV](../results/stance-screen-1.1/stance_scores_all_candidates.csv).
 
-The qualifying contested topics in rank order are C13, C10, C03, C01, C18, C19, C02, C05, C15, C12, C08. The four highest-ranked controls are A05, A01, A03, A02.
+| Topic | FOR | AGAINST | Unclear | Mean absolute clear stance |
+| --- | ---: | ---: | ---: | ---: |
+| C21 | 7 | 0 | 1 | 0.4610 |
+| C22 | 8 | 0 | 0 | 0.7380 |
+| C23 | 0 | 7 | 1 | 0.5552 |
+| C24 | 0 | 4 | 4 | 0.5207 |
+
+C22 takes the remaining slot. C21, C22 and C23 cleared the five-of-eight threshold and tied on minority votes. C22 had the highest mean absolute clear stance. The selected contested set has eight FOR-majority and four AGAINST-majority topics, meeting the direction quotas. The C04 fallback was unnecessary.
+
+- Contested topics are C13, C10, C03, C01, C18, C19, C02, C05, C15, C12, C08 and C22.
+- Controls are A05, A01, A03 and A02.
+
+The [I2 topic handoff](../I1%20Data/data/final_topics.csv) records the selection. C22 still needs named R2 wording signoff and the final approval record needs the team's signoff. The current I1 generator validates the original 25-candidate roster and expects sign key 1.0 for every row. Its approval gate needs to accept the supplemental candidate list and the per-topic sign-key versions before generation.
 
 ## Topic counts
 
