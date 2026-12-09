@@ -10,8 +10,8 @@
     "scanner": "I1 secret guard v1",
     "scope": {
       "staged_files": 0,
-      "history_objects": 625,
-      "worktree_files": 202
+      "history_objects": 638,
+      "worktree_files": 203
     },
     "findings": [],
     "secret_values_in_report": false,
@@ -25,7 +25,7 @@
     "I1 Data/experimental_dataset_pipeline/requirements.txt": "11b19b83b74d9a430a754ff5bd7103e58f351b291c6bc9125ed8a7c0fd64b44e",
     "I1 Data/experimental_dataset_pipeline/config.json": "a5876b227df3edbb1bab56c49f4aae912ac53aaf27a1022eca5cae56bf1cb760",
     "I1 Data/experimental_dataset_pipeline/source_registry.json": "b07b845faf49525d1da480f70b3f6a63a0448b3c494ec70f5d925cfe82b0e018",
-    "I1 Data/data/final_topics_APPROVAL.json": "3ca7cf7d9be8d7fa5c84cc403dbc1db6ec8f93e856cb4047289b266f2093c6bc",
+    "I1 Data/data/final_topics_APPROVAL.json": "1185acebcc3d9b55115e5b341f48d630b9797a479495aae02de727d42f784cda",
     "I1 Data/data/drafting_model_APPROVAL.json": "6a71eba66b20876c20b287f7a9f732002de1d1dd8315420503a1c9983928378d",
     "I1 Data/data/C22_wording_review.json": "36da0ded42b00bb91af89e103aae49d078573edad821fd957dd8c44a870e74c6",
     "I1 Data/experimental_dataset_pipeline/scripts/credentials.py": "5e696e30c29d7f362460a0903728462f0e0b6185b55226fbe50d80b40b3a6731",
@@ -45,7 +45,7 @@
     "I1 Data/experimental_dataset_pipeline/inputs/batch_policy_PROPOSED.json": "868266437ff0d107bde37e79abbfefe177b137f52f9c74f153995507189133c2",
     "I1 Data/experimental_dataset_pipeline/inputs/drafting_config_TEMPLATE.json": "039cb7b48ffb460a06f874d6298f06ffb39156bedce9a2c1af0f79dc7a3caac6",
     "I1 Data/experimental_dataset_pipeline/inputs/drafting_model_APPROVAL_TEMPLATE.json": "e9673175c416b2d003c52d66859b69dd25b6c7de531c00e8612f787d1d75a43a",
-    "I1 Data/experimental_dataset_pipeline/inputs/final_selection_v11_PROPOSED.json": "f62d056fa4cb90ee462d40261ff1d245df40936c7c95aa47495110953fc2b381",
+    "I1 Data/experimental_dataset_pipeline/inputs/final_selection_v11_PROPOSED.json": "475c63891e016ed9d0e304b3ff2f37d0cdbe522982ed81b10fac92260e0932b3",
     "I1 Data/experimental_dataset_pipeline/inputs/final_topics_APPROVAL_TEMPLATE.json": "6a155412c021ab288d5a3207be43e6fdca9fb39b8b42c248a6870853b42b2b8c",
     "I1 Data/experimental_dataset_pipeline/inputs/openai_batch_drafting_PROPOSED.json": "9159a79c5fe95e3da9c379c9a3acbbe6b0b20702f3d4972888f58a51c8602262",
     "I1 Data/experimental_dataset_pipeline/inputs/openai_drafting_PROPOSED.json": "b236eaf555facb90d372a3209fe24840d8d4613d93989eab08a047cd649aa21e",

@@ -3,7 +3,7 @@
 Atharva Jain explicitly instructed I1 on 2026-12-09 to fill the two approval templates with him as approver, that date, `APPROVED`, paid generation authorized, Batch, a $10 cap, and acceptance of the undated model identifier. `I1 Data/DECISIONS.md` already records his final-topic and sol/medium/Batch decisions. The new JSONs record that authorization and the actual local hashes; they do not invent independent R2 signoff.
 
 - `I1 Data/data/drafting_model_APPROVAL.json`: the model/configuration gate passes. Provider `openai`, `gpt-6.2-sol`, medium reasoning, Batch and the $10 cap are unchanged. The previous authorized Models API and one-cell Batch checks are recorded as technical access evidence; no new API check or generation was performed.
-- `I1 Data/data/final_topics_APPROVAL.json`: coordinator decision is `APPROVED`, and source/manifest/codebook/decision hashes validate. `r2_claim_signoff_by` remains null. The authoritative C22 row still has `r2_reviewed=False`, so the existing production topic gate remains blocked. The approval scope explicitly distinguishes the coordinator decision from R2's missing wording confirmation.
+- `I1 Data/data/final_topics_APPROVAL.json`: coordinator decision is `APPROVED`, and source/manifest/codebook/decision hashes validate. Bharat (R2) explicitly confirmed on 2026-12-09, "C22's wording is correct." I1 supplied this team-chat confirmation verbatim. `I1 Data/data/C22_wording_review.json` records the exact reviewer name, role, date, quote, evidence description and reviewed wording hash. The new signoff scope is C22 only, and only its `r2_reviewed` field changed to `True`; every other topic field and claim sentence is unchanged. The topic approval gate now passes. The four smoke arguments remain unapproved.
 
 File hashes use SHA-256 of the exact bytes. The drafting-configuration hash uses the existing canonical JSON function: UTF-8, sorted keys, no extra separators, and `ensure_ascii=False`. The records bind the current adapters, pricing catalog, prompt/profile, Batch policy and pilot/smoke exclusion catalog. The verification report also fingerprints both operative approval JSONs.
 
@@ -22,7 +22,7 @@ For blind annotation, provide only `blind_review.csv` before revealing the key. 
 
 ## Before production
 
-1. Obtain and record Bharat's actual C22 wording confirmation and consistent authoritative review status. Do not infer this from Atharva's instruction or switch the flag merely to pass validation.
+1. C22 wording confirmation is recorded from the explicit team-chat message, not inferred from Atharva's instruction. Preserve this scope and evidence; it does not approve smoke items or assign new reviews to other topics.
 2. Complete the four smoke-test semantic reviews and document resolution of the existing F/V wording-cue and factual-premise flags. The original review rows and human decision fields remain blank.
 3. Refresh any affected hashes after the authoritative human records change, rerun full verification and preflight, and use one pinned approval commit for preparation and resumes.
 
