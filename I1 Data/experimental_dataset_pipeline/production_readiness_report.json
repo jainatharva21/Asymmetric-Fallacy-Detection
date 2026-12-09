@@ -1,6 +1,6 @@
 {
   "mode": "FULL_456_PREVIEW_NOT_A_PRODUCTION_RUN",
-  "checked_at_utc": "2026-12-09T22:43:10.871629+00:00",
+  "checked_at_utc": "2026-12-09T22:50:15.737572+00:00",
   "source_commit": "84bf9126ad881d046799e8b2854fd801984221f1",
   "source_pr": 16,
   "source_pr_merged_as_recorded": true,
@@ -115,7 +115,7 @@
     "scanner": "I1 secret guard v1",
     "scope": {
       "staged_files": 0,
-      "history_objects": 638,
+      "history_objects": 655,
       "worktree_files": 203
     },
     "findings": [],
@@ -153,7 +153,7 @@
   "human_approved": false,
   "frozen": false,
   "status": "WORDING_AND_MODEL_GATES_PASS_SMOKE_REVIEW_PENDING",
-  "validation_scope": "Updated PR18 wording confirmation; no production execution authorized by this report",
+  "validation_scope": "C22-only wording confirmation after PR18 merged; no production execution authorized by this report",
   "approval_records_present": true,
   "topic_approval_gate": "PASS",
   "model_approval_gate": "PASS",
@@ -167,7 +167,7 @@
   "smoke_review_records_unchanged": true,
   "new_generation_jobs": 0,
   "completed_production_items": 0,
-  "preview_output": "I1 Data/experimental_dataset_pipeline/runs/c22-wording-confirmation-preflight-01",
+  "preview_output": "I1 Data/experimental_dataset_pipeline/runs/c22-wording-confirmation-preflight-02",
   "approval_validation_report": "I1 Data/experimental_dataset_pipeline/approval_validation_report.json",
   "source_hashes_for_verification": {
     ".gitignore": "94b667a926e8af1ff9f6b4272fbcca2b558f568d4efb26bba07d35bf8a6b6201",
@@ -191,7 +191,7 @@
     "I1 Data/experimental_dataset_pipeline/tests/test_batch.py": "ffb791590a8b5123d2cb48fa943a4b07574a91c28479a60c7bc6d8fbf5567ff7",
     "I1 Data/experimental_dataset_pipeline/tests/test_exclusions.py": "07442e5f18257214f8fa39776f11c95d164c739d0b9d15230ae151dd1af62224",
     "I1 Data/experimental_dataset_pipeline/tests/test_openai_drafting.py": "cfeacc4f54acbc6a68093d75ffc2b1603b33d8f43cc599c4e78acdcc3b7e348f",
-    "I1 Data/experimental_dataset_pipeline/tests/test_pipeline.py": "e54a4e72932f18ad16dfef2e58a1935148a6aac157d9ba8c88db2a69dd00e88f",
+    "I1 Data/experimental_dataset_pipeline/tests/test_pipeline.py": "9031e9fde82634f890b46d034ab1819b97b8d866f60ef260f2b19795205f23ad",
     "I1 Data/experimental_dataset_pipeline/tests/test_topic_sources.py": "c1ddacd3314212a08ce55b0e92224800678678cfc8c90cfe8347b0bba596f946",
     "I1 Data/experimental_dataset_pipeline/inputs/batch_policy_PROPOSED.json": "868266437ff0d107bde37e79abbfefe177b137f52f9c74f153995507189133c2",
     "I1 Data/experimental_dataset_pipeline/inputs/drafting_config_TEMPLATE.json": "039cb7b48ffb460a06f874d6298f06ffb39156bedce9a2c1af0f79dc7a3caac6",

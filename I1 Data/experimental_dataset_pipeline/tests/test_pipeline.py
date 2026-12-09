@@ -261,14 +261,17 @@ class PipelineTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'must contain'):
                 p.i2_compatibility(root / 'items.csv', root / 'labels.csv', registry, 1)
 
-    def test_actual_gate_blocks_before_creating_run(self):
+    def test_missing_r2_signoff_blocks_before_creating_run(self):
         with tempfile.TemporaryDirectory(dir=ROOT / '.work') as directory:
             out = Path(directory) / 'must-not-exist'
+            # This committed record predates Bharat's C22 confirmation. Pin it so
+            # merging later approvals cannot change the state under test.
             result = subprocess.run([sys.executable, str(ROOT / 'scripts/pipeline.py'), 'prepare',
+                                     '--ref', '9a2c54337e7f081c7db0015a338fdd2afae2960b',
                                      '--drafting-config', str(ROOT / 'inputs/drafting_config_TEMPLATE.json'),
                                      '--out', str(out)], cwd=p.REPO, capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn('Missing committed artifact', result.stderr)
+            self.assertIn('Missing actual named approval/signoff provenance', result.stderr)
             self.assertFalse(out.exists())
 
     def test_full_review_export_with_testonly_token_strings(self):

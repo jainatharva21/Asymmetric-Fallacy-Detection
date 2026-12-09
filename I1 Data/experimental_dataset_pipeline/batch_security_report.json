@@ -3,7 +3,7 @@
   "scanner": "I1 secret guard v1",
   "scope": {
     "staged_files": 0,
-    "history_objects": 638,
+    "history_objects": 655,
     "worktree_files": 203
   },
   "findings": [],
