@@ -59,7 +59,7 @@ Each top-level folder is named after the team role that owned it. We kept these 
 
 ## Reproducing the results
 
-The model runs need GPUs, so we ran them on Kaggle with two T4s. Everything after that works from the files in this repository and needs no GPU.
+The model runs need GPUs, so we ran them on Kaggle with two T4s. Everything after that works from the files in this repository and needs no GPU. Install the Python packages with `pip install -r requirements.txt`; the analysis also needs R with the `lme4` package.
 
 To redo the analysis and the results figures, open [`I3 Documents/Power Sim/Asymmetric_Fallacy_Detection.ipynb`](I3%20Documents/Power%20Sim/Asymmetric_Fallacy_Detection.ipynb) in Colab and run all cells. It reads `I3 Documents/Main Run Analysis/inputs/` and writes to `I3 Documents/final_results/`. The mixed models are fit with R's `lme4`, called from Python through `rpy2`.
 
@@ -75,7 +75,8 @@ cd "I1 Data/experimental_dataset_pipeline" && python3 -m pytest -q && cd -
 cd "I1 Data/experimental_pilot_24" && python3 -m pytest -q && cd -
 cd "I1 Data/experimental_pilot_24_v02" && python3 -m pytest -q && cd -
 
-# prompt pack and calibration set
+# candidate topics, prompt pack and calibration set
+python3 "I1 Data/scripts/verify_i1_candidates.py"
 python3 "R2 Documents/prompt-pack/check_prompt_pack.py" "R2 Documents/prompt-pack/frozen_prompts.json"
 cd "I3 Documents/Calibration Items" && python3 verify_calibration_set.py && cd -
 ```

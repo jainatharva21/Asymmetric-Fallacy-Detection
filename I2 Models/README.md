@@ -1,5 +1,7 @@
 # I2 local stance runner
 
+> **Status (2026-12-10): final.** The official stance screen (protocol 1.1, 8 models, 29 topics) is in [`results/stance-screen-1.1/`](../results/stance-screen-1.1/) and written up in [`reports/stance_screen.md`](../reports/stance_screen.md). Outputs of the main detection run (456 items, 10 checkpoints) are in [`I3 Documents/Main Run Analysis/`](../I3%20Documents/Main%20Run%20Analysis/). The sections below document how the runners were used, from the six-model pilot onward; the commands still apply.
+
 ## Six-model Kaggle pilot
 
 Use the pinned checkpoints in `configs/models.yaml` and the 25 claims in

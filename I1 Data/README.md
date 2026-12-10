@@ -1,5 +1,7 @@
 # I1 Data Lead — ConvinceQA source audit and candidate handoff
 
+> **Status (2026-12-10): final.** The 12 contested and 4 control topics are in [`data/final_topics.csv`](data/final_topics.csv), approved in [`data/final_topics_APPROVAL.json`](data/final_topics_APPROVAL.json). The 456 items were drafted and checked by [`experimental_dataset_pipeline/`](experimental_dataset_pipeline/), and the version used in the main run is [`I3 Documents/Main Run Analysis/inputs/items.csv`](../I3%20Documents/Main%20Run%20Analysis/inputs/items.csv). The two pilot item sets are in `experimental_pilot_24/` and `experimental_pilot_24_v02/`, and every team decision is logged in [`DECISIONS.md`](DECISIONS.md). The rest of this page is the original 2026-11-24 handoff, kept as a record.
+
 **2026-11-24 | Draft, not frozen.** These files make R2’s candidate list machine-readable and independently auditable; they do **not** constitute a completed fallacy dataset.
 
 ## Included
