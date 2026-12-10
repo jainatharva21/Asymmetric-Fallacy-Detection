@@ -1,0 +1,18 @@
+# Analysis notebook, report-figure notebook, tests and checks.
+# Install with: pip install -r requirements.txt
+numpy
+pandas
+scipy
+statsmodels
+matplotlib
+tqdm
+pyyaml
+pytest
+python-dotenv   # item-generation pipeline tests
+
+# The mixed models are fit in R. The analysis notebook calls R through rpy2,
+# which needs R installed with the lme4 package: install.packages("lme4")
+rpy2
+
+# The model runners (I2 Models/) run on Kaggle GPUs and also need torch,
+# transformers 5.20.1 and accelerate. See I2 Models/README.md.
