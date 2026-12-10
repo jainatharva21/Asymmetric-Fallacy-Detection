@@ -1,0 +1,2 @@
+test,n_obs_raw,chisq,df,p_value,aic_additive,aic_interaction,gamma_est_with_interaction,gamma_p_with_interaction,delta_est_with_interaction,delta_p_with_interaction
+LRT: model_id * wording vs additive wording (raw W1+W2 rows),3782,820.1111046121032,7.0,8.478446253301129e-173,3300.972375457527,2494.861270845424,-1.6402180386420202,4.145455075810397e-117,0.34312298487796133,0.006796228131331655

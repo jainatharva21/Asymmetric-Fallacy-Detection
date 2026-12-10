@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+\textbf{family} & \textbf{short\_name} & \textbf{model\_type} & \textbf{d\_prime\_cong} & \textbf{d\_prime\_incong} & \textbf{delta\_d\_prime} & \textbf{c\_cong} & \textbf{c\_incong} & \textbf{delta\_c} & \textbf{gamma\_est} & \textbf{gamma\_p\_holm} & \textbf{delta\_est} & \textbf{delta\_p\_holm} \\
+\midrule
+OLMo-3 7B & OLMo-3 Base & base & 0.764 & 0.447 & 0.317 & 0.416 & -0.673 & 1.090 & -1.209 & 0.000 & 0.315 & 1.000 \\
+OLMo-3 7B & OLMo-3 Instruct & tuned & 1.210 & 0.490 & 0.720 & 0.788 & -0.503 & 1.291 & -1.503 & 0.000 & 0.849 & 0.417 \\
+Llama-3.1/Tulu & Llama-3.1 Base & base & 2.386 & 1.020 & 1.366 & 1.076 & -0.745 & 1.822 & -2.629 & 0.000 & 1.713 & 0.569 \\
+Llama-3.1/Tulu & Tulu-3 Final & tuned & 1.592 & 1.369 & 0.223 & -0.028 & -1.282 & 1.254 & -1.432 & 0.000 & 0.163 & 1.000 \\
+Qwen3 8B & Qwen3 Base & base & 1.154 & 1.214 & -0.060 & 1.000 & -0.107 & 1.107 & -1.258 & 0.000 & -0.086 & 1.000 \\
+Qwen3 8B & Qwen3 Instruct & tuned & 2.031 & 1.554 & 0.477 & -0.376 & -1.657 & 1.281 & -1.763 & 0.002 & -0.162 & 1.000 \\
+Mistral 7B & Mistral Base & base & 1.837 & 0.920 & 0.917 & 1.443 & -0.414 & 1.858 & -2.784 & 0.000 & 1.490 & 0.782 \\
+Mistral 7B & Mistral Instruct & tuned & 2.091 & 1.165 & 0.926 & 1.389 & -0.809 & 2.198 & -3.095 & 0.000 & 1.491 & 0.782 \\
+\bottomrule
+\end{tabular}
+\caption{Per-model Hautus (1995) SDT metrics and probit GLMM congruence shifts with Holm-Bonferroni corrected p-values.}
+\label{tab:sdt_by_model}
+\end{table}
