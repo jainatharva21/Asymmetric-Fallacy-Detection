@@ -36,11 +36,4 @@ The model runs used Kaggle GPUs; see [`I2 Models/`](I2%20Models/). Everything af
 2. Open [`analysis/Asymmetric_Fallacy_Detection.ipynb`](analysis/Asymmetric_Fallacy_Detection.ipynb) in Colab and run all cells.
 3. Run [`analysis/report_figures/report_figures.ipynb`](analysis/report_figures/report_figures.ipynb) for the method and appendix figures.
 
-Tests (166) and checks, from the repository root:
-
-```sh
-for d in experimental_dataset_pipeline experimental_pilot_24 experimental_pilot_24_v02; do (cd "I1 Data/$d" && python3 -m pytest -q); done
-python3 "I1 Data/scripts/verify_i1_candidates.py"
-```
-
 Item `EXP01_0122` is excluded from all analyses (garbled text). Raw ConvinceQA data and API keys are not in the repository.
