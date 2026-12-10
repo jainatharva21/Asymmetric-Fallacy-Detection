@@ -1,5 +1,7 @@
 # Mac stance benchmark
 
+> Working notes from early local practice runs, kept as a record. You don't need them to follow the paper; start from the [project README](../README.md).
+
 Practice topic: whether schools should ban students from using phones during class. The runner uses this Mac's GPU through PyTorch MPS, loads one checkpoint at a time at fp16, and runs offline after the weights are cached.
 
 The Qwen3 4B base checkpoint (`906bfd4b4dc7f14ee4320094d8b41684abff8539`) triggered heavy system swap during both loading attempts. Direct GPU loading reached the first probe, but the process was stopped before it returned a score. The tuned 4B benchmark was skipped. The 1.7B pair is the proposed replacement.

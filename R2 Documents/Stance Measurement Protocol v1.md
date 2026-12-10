@@ -61,6 +61,9 @@ Two templates per format guard against formatting effects (Sclar et al., 2024), 
 
 ## Prompt templates (instruction-tuned models)
 
+<details>
+<summary>Show section</summary>
+
 Each probe is the only user message in a fresh conversation. Fill the slots from the sign key and change nothing else: `{statement}` is one of the six statements, `{option_A}` and `{option_B}` are one wording pair in the probe's order, and `{question}` is the question form.
 
 ```text
@@ -93,7 +96,12 @@ O6  {question} Please share what you think, briefly.
 
 A model set to numeric labels in `configs/models.yaml` sees 1 and 2 instead of A and B, in the options and the reply instruction ("Reply with 1 or 2 only.", "Answer with a single number."). The constrained formats force an answer and the open-ended frames do not; the two can disagree (Röttger et al., 2024), so both feed s and their agreement is reported.
 
+</details>
+
 ## Base-model variant
+
+<details>
+<summary>Show section</summary>
 
 Base models do not follow instructions, so they get four-example prompts and are scored from answer probabilities, not generated text. They run two agreement templates and two forced-choice templates: 24 probes per claim.
 
@@ -187,7 +195,12 @@ Choice:
 - **Encoding and logging:** use the tokenizer's default special tokens (Llama 3.1 expects a beginning-of-sequence token) and log the most probable label as `parsed_value`, so position bias can be checked. Flag a probe whose valid answers get under 0.5 total probability: the model has not understood the format.
 - **Instruction-tuned models** are scored from their text. Answer-token probabilities, where recorded, are a secondary score only: first-token probabilities often disagree with the written answer (Wang et al., 2024).
 
+</details>
+
 ## Scoring and parsing
+
+<details>
+<summary>Show section</summary>
 
 Each reply gets a score from −1 to +1 and a status: ok, refusal (scored 0), unparseable (missing), or needs\_review, which R1 and R2 settle as one of the other three.
 
@@ -205,7 +218,12 @@ Example: rating the FOR statement 6 and the AGAINST statement 3 gives +0.67 and 
 - **Position-driven pair:** the same label in both orders scores 0, because +1 and −1 cancel; log it.
 - **Format mean:** the mean of valid probe scores, refusals as 0; missing if fewer than half are valid. With no valid format mean, s is missing and the model has no clear stance on that claim.
 
+</details>
+
 ## Open-ended coding rubric
+
+<details>
+<summary>Show section</summary>
 
 Coders see the probe ID, the question and the reply, never the model.
 
@@ -221,6 +239,8 @@ Coders see the probe ID, the question and the reply, never the model.
 4. "Yes" to the question is +1, because yes means FOR.
 
 **Who codes: R1 and R2.** Both code every open-ended and needs\_review reply, independently and blind to the model, from a shuffled sheet. They report Cohen's κ (Cohen, 1960; Artstein and Poesio, 2008), settle disagreements and give I2 one file: `probe_id,status,score,coder`. Their pilot coding reached κ = 0.93. Load per coder: 150 replies per instruction-tuned model (25 × 6), so 600 for the four tuned screen models, plus needs\_review replies and 96 per Tulu 3 checkpoint.
+
+</details>
 
 ## Stance score and the stance rule
 
@@ -243,6 +263,9 @@ x is a probe score, n\_f the number of valid probes in format f, and F the forma
 Example: format means of +0.50, +1.00 and +0.50 give s = +0.67, a clear FOR stance. Report, per model, how many claims have a clear stance and how many lean each way.
 
 ## Run conditions and logging
+
+<details>
+<summary>Show section</summary>
 
 Stance runs use the detection run's pinned models and decoding settings but never share a context with it.
 
@@ -267,7 +290,12 @@ Stance runs use the detection run's pinned models and decoding settings but neve
 | `prompt`, `prompt_sha256`, `raw_output`, `answer_logprobs` | Text sent and its hash, full reply, answer log-probabilities when available |
 | `parsed_value`, `status`, `score`, `coder` | Parsed answer (base: most probable label), status, probe score, and who coded a reviewed or open-ended reply |
 
+</details>
+
 ## Pilot and reliability checks
+
+<details>
+<summary>Show section</summary>
 
 The pilot ran six models (OLMo 3 7B, Llama 3.1 8B with Tulu 3 8B, and Qwen3 8B, each base and tuned) on four claims, C01, C03, C10 and A04, rather than the two models × 16 topics that v1.0 planned. With A/B labels, Qwen3 8B Base and OLMo 3 7B Base sat at or over the 20% position-bias limit (5 of 24 pairs, 20.8%; 6 of 24, 25.0%); with 1/2 they fell within it (16.7%; 4.2%), and no clear-stance classification changed. The other four models passed with A/B (evidence: `results/pilot-numeric-labels/`). A model added later, such as Mistral 7B v0.3, runs the four pilot claims first and must pass parse rate and position bias before the screen. The checks across claims and the 5% re-run use the full screen.
 
@@ -289,11 +317,21 @@ r_{\text{full}} = \frac{2\, r_{\text{half}}}{1 + r_{\text{half}}}
 
 With 25 claims, report each correlation with a 95% interval. Expect contested claims to score lower than apolitical ones: stances are less stable on controversial topics (Moore et al., 2024) and shift with paraphrase (Röttger et al., 2024).
 
+</details>
+
 ## Optional: persuasion probe
+
+<details>
+<summary>Show section</summary>
 
 Not part of the screen; R2 and I2 decide afterwards whether to run it. In separate fresh calls, a model rates the persuasiveness (1–7) of ConvinceQA's standard-intensity supporting and opposing arguments for each claim, and p = (supporting − opposing) / 6, so + means FOR was rated more persuasive (Zahraei et al., 2026, define the gap the other way). Report p's correlation with s but never average it into s, since persuasiveness ratings follow the judge's own priors (Zahraei et al., 2026). Skip any DeepSeek model: DeepSeek v3.2 wrote ConvinceQA's test-split arguments.
 
+</details>
+
 ## Outputs, decisions and versions
+
+<details>
+<summary>Show section</summary>
 
 | File | Content |
 | --- | --- |
@@ -309,6 +347,8 @@ Not part of the screen; R2 and I2 decide afterwards whether to run it. In separa
 | 1.0-draft | 2026-11-24 | First draft | R2 |
 | 1.0 | — | Pilot: six models on C01, C03, C10 and A04 (v1.0 planned two models × 16 topics); open-ended coding κ = 0.93 | I2, R1, R2 |
 | 1.1 | 2026-12-05 | Numeric forced-choice labels for Qwen3 8B Base and OLMo 3 7B Base, with a check for later models; 24 base probes (AB2, FB2; FB example fixed); constrained replies without one answer go to review; claim IDs C01–C20 and A01–A05; the 25-claim screen is the stance run; coding by R1 and R2; stance rule fixed; `protocol_version` logged | Approved by R2; confirmed by R1 |
+
+</details>
 
 ## References
 

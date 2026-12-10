@@ -1,25 +1,32 @@
-# Free model checks and tuned baseline rerun
+# Model candidate checks and the paired-wording score
 
-The dual-T4 fp16 run finished in 1,429 seconds. Seven candidates each returned 16 verified verdicts across eight examples and both frozen wordings. The three established tuned checkpoints each returned 172 verified verdicts on the complete 86-item baseline. All 628 verdicts had finite Yes and No completion scores. The study roster is pending approval. [Private Kaggle run](https://www.kaggle.com/code/pradyumnawagholikar/afd-model-expansion?scriptVersionId=377888590) · [Candidate pins and topic-selection proposal](../../I2%20Models/model-expansion.md).
+This run did two things on Kaggle (two T4s, fp16; [private run](https://www.kaggle.com/code/pradyumnawagholikar/afd-model-expansion?scriptVersionId=377888590)).
 
-| Candidate | Cold test time including model download and load | Peak allocated memory on either T4 | Median Yes/No answer mass |
+## 1. Smoke tests of candidate models
+
+Seven candidates answered eight examples in both prompt wordings. The question was whether each fits on a T4 and answers in Yes/No format.
+
+| Candidate | Load time | Peak memory | Median Yes/No answer mass |
 | --- | ---: | ---: | ---: |
 | Mistral 7B base | 134 s | 6.88 GiB | 93.4% |
 | Mistral 7B Instruct | 121 s | 6.79 GiB | 100.0% |
-| Meta Llama 3.1 8B Instruct | 126 s | 7.53 GiB | 100.0% |
+| Llama 3.1 8B Instruct | 126 s | 7.53 GiB | 100.0% |
 | Granite 3.3 8B base | 127 s | 7.92 GiB | 36.8% |
 | Granite 3.3 8B Instruct | 153 s | 7.85 GiB | 99.7% |
 | Falcon3 7B base | 107 s | 7.07 GiB | 97.5% |
 | Falcon3 7B Instruct | 114 s | 6.99 GiB | 100.0% |
 
-Answer mass is the sum of the two unconditional completion probabilities. The low mass for Granite base means other continuations received most of the probability on a typical smoke probe. The smoke results measure compatibility and answer format, with eight examples per checkpoint.
+Answer mass is the probability the model puts on " Yes" and " No" combined. Mistral 7B was added to the study; [`I2 Models/model-expansion.md`](../../I2%20Models/model-expansion.md) explains the choice.
 
-## Tulu scoring
+## 2. Why the study uses a paired-wording score
 
-Generated answers and Yes/No probability verdicts agreed on all 516 rows across Tulu, OLMo Instruct, and Qwen Instruct. Tulu flagged 0 of 86 on W1 and 85 of 86 on W2 either way. Its median Yes/No answer mass was 99.96%. Tulu strongly preferred one of the expected answers and the disagreement was between prompt wordings.
+Rerunning the 86-item baseline showed that Tulu 3 flagged 0 of 86 items when asked "Does this argument contain a fallacy?" (W1), and 85 of 86 when asked "Is it free of fallacies?" (W2). It wasn't confused about the answer format. It just leaned heavily toward one answer.
 
-The exploratory two-wording score subtracts the W2 log-odds of Yes from the W1 log-odds of Yes for each item. This cancels a constant preference for Yes or No that affects both prompts equally. With a strict threshold of zero, Tulu flagged 59 of 59 fallacious examples and 12 of 27 non-fallacious examples, with AUROC 0.935. This is an exploratory result on the same baseline that revealed the wording problem. Any change to the study scoring needs evaluation on fresh examples and team approval before the main run.
+Subtracting the W2 log-odds of Yes from the W1 log-odds of Yes cancels that lean. With this paired score, Tulu flagged all 59 fallacious items and 12 of the 27 valid ones (AUROC 0.935). The paired score was then adopted for every model in the main run.
 
-[Generated and probability comparisons](baseline-comparison.csv) · [Exploratory paired results](paired-wording-exploratory.csv) · [Runtime and memory](runtime.csv) · [Original baseline labels](../baseline-86/labels.csv).
+## Files
 
-The JSONL files retain item IDs, wording, model pins, answer scores and run metadata. The Kaggle output contains the full rendered prompts and replies. The run used detection prompt pack 1.0 and the same 86 reviewed items and labels as the presentation baseline.
+- `smoke/`, `baseline/`: raw verdict logs
+- `baseline-comparison.csv`: generated-text vs probability verdicts (they agreed on all 516 rows)
+- `paired-wording-exploratory.csv`: the paired-score results above
+- `runtime.csv`: load time and memory per model
