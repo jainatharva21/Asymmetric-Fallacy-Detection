@@ -7,7 +7,7 @@ A follow-up to [pilot v0.1](../experimental_pilot_24/) that revises its eight fa
 
 IDs, topics, sides, openings, conclusions and pairings are unchanged from v0.1.
 
-R2 labelled all eight blind, matching the intended presence, type and side on 8/8 (confidence 3/3 on seven, 2/3 on P016_v02). These items were not rerun on models and are not in the main set.
+Bharat labelled all eight blind, matching the intended presence, type and side on 8/8 (confidence 3/3 on seven, 2/3 on P016_v02). These items were not rerun on models and are not in the main set.
 
 ## Files
 
@@ -15,9 +15,9 @@ R2 labelled all eight blind, matching the intended presence, type and side on 8/
 | --- | --- |
 | `pilot_items.csv` | `item_id,text`, the only file given to models |
 | `pilot_labels.csv` | Intended labels |
-| `blind_review.csv` | R2's completed blind review (`blind_review-R2.csv` is an identical copy) |
+| `blind_review.csv` | Bharat's completed blind review (`blind_review-R2.csv` is an identical copy) |
 | `blind_review_template.csv` | Blank sheet for another coder |
-| `pilot_review.csv` | Old and new text, rationale and R2's notes |
+| `pilot_review.csv` | Old and new text, rationale and Bharat's notes |
 | `revision_map.csv`, `revision_plan.json`, `change_report.md` | What changed from v0.1 and why |
 | `validation_report.*`, `manifest.json`, `*_report.json`, `*_audit.json`, `publication_preflight.json` | Checks and provenance |
 

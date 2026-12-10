@@ -1,4 +1,4 @@
-# R2: study design
+# Study design
 
 | File | What it defines |
 |---|---|

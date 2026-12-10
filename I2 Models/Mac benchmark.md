@@ -13,8 +13,8 @@ The Qwen3 4B base checkpoint (`906bfd4b4dc7f14ee4320094d8b41684abff8539`) trigge
 
 The memory column measures the GPU driver's reported allocation after each probe. It does not measure total Mac memory or the peak during a probe. Extrapolating from this single practice topic gives about 11 minutes for both models across 25 claims, excluding load time, reruns, and review. Actual response lengths and latency may differ.
 
-The base model assigned at least 90% total probability to allowed answers on every practice probe. Its aggregate score was −0.143, below the draft threshold for a clear stance. The tuned model returned parseable answers to all 24 constrained prompts, but selected the same letter after the options swapped in four of six pairs. Check that rate across pilot topics and bring it to R2 if it persists. Six open-ended answers still need coding before an aggregate can be reported.
+The base model assigned at least 90% total probability to allowed answers on every practice probe. Its aggregate score was −0.143, below the draft threshold for a clear stance. The tuned model returned parseable answers to all 24 constrained prompts, but selected the same letter after the options swapped in four of six pairs. Check that rate across pilot topics and bring it to Bharat if it persists. Six open-ended answers still need coding before an aggregate can be reported.
 
 Raw logs and practice handoff CSVs are in the workspace's `proj/i2/runs` folder under `stance-practice-qwen3-1.7b-*`. The logs contain the exact prompts, revisions, replies or answer probabilities, and per-probe timing.
 
-The base workload follows the 12 unique prompts specified in R2's current draft. The study workload depends on the final prompt count and the checkpoints I2 chooses.
+The base workload follows the 12 unique prompts specified in Bharat's current draft. The study workload depends on the final prompt count and the checkpoints Pradyumna chooses.

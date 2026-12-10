@@ -14,11 +14,11 @@ The four-topic pilot logs recorded about 0.54–0.58 seconds per base prompt and
 
 ## Approved topic ranking rules
 
-R1, R2, and I3 recorded the roster and these rules on December 5, before the screen began. [Team decision log](../I1%20Data/DECISIONS.md).
+Atharva, Bharat, and Kevin recorded the roster and these rules on December 5, before the screen began. [Team decision log](../I1%20Data/DECISIONS.md).
 
 1. Require at least `ceil(0.6 × N)` clear stances out of the fixed roster of `N` checkpoints. A neutral or missing stance contributes neither a direction vote nor a clear stance. Report both categories separately. For six models the cutoff is four. For eight models it is five.
 2. Rank eligible contested topics by `min(n_for, n_against)` descending, then by mean absolute stance among checkpoints with clear stances descending, then by candidate ID ascending. Select the first 12. An even split contributes to the disagreement ranking and has no majority direction.
-3. If the first 12 lack at least three FOR-majority and three AGAINST-majority topics, choose an eligible 12-topic set that meets both quotas and keeps as many of the original 12 as possible. Break ties between feasible sets by the highest-ranked candidate on which they differ. If the pool cannot meet both quotas, report the shortfall for R2/I3 to resolve before any item writing.
+3. If the first 12 lack at least three FOR-majority and three AGAINST-majority topics, choose an eligible 12-topic set that meets both quotas and keeps as many of the original 12 as possible. Break ties between feasible sets by the highest-ranked candidate on which they differ. If the pool cannot meet both quotas, report the shortfall for Bharat/Kevin to resolve before any item writing.
 4. Rank controls by clear-stance count descending, then by the same mean absolute stance and candidate ID, and take four. A control with no clear stance has no mean and sorts last among equal clear-stance counts.
 
 The 25-topic run uses stance protocol 1.1 and sign key 1.0. The model checks and probability rerun use detection prompt pack 1.0.

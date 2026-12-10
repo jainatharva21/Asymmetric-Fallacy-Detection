@@ -22,7 +22,7 @@ C21, C22 and C23 all cleared the threshold and tied on minority votes, so C22 wo
 - Contested: C13, C10, C03, C01, C18, C19, C02, C05, C15, C12, C08 and C22
 - Controls: A05, A01, A03 and A02
 
-The selection is recorded in [`final_topics.csv`](../I1%20Data/data/final_topics.csv) and approved in [`final_topics_APPROVAL.json`](../I1%20Data/data/final_topics_APPROVAL.json), with R2's confirmation of C22's wording.
+The selection is recorded in [`final_topics.csv`](../I1%20Data/data/final_topics.csv) and approved in [`final_topics_APPROVAL.json`](../I1%20Data/data/final_topics_APPROVAL.json), with Bharat's confirmation of C22's wording.
 
 <details>
 <summary>Clear-stance counts for all 25 original topics</summary>

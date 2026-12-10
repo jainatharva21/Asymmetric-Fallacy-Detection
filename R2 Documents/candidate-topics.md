@@ -1,6 +1,6 @@
 # Candidate Topics — Asymmetric Fallacy Detection
 
-**Version** 1.0 · **Date** 2026-12-05 · **By** R2 · **Status** approved: selection rules agreed 2026-12-05 (`DECISIONS.md`); the screen picks the final 16
+**Version** 1.0 · **Date** 2026-12-05 · **By** Bharat · **Status** approved: selection rules agreed 2026-12-05 (`DECISIONS.md`); the screen picks the final 16
 
 This file lists 25 candidate claims from ConvinceQA's subjective split: 20 contested claims and 5 apolitical controls. A stance screen on the eight screen models in `models.md` keeps 12 contested claims and 4 controls.
 
@@ -104,12 +104,12 @@ A04 carries some policy weight but stays a control; no swap was made (`DECISIONS
 
 ## 5. Screening the 25 down to 16
 
-All 25 claims are screened on the eight screen models under Stance Measurement Protocol v1.1 before I1 writes claim-specific items. The screen doubles as the stance run: the scores of the 16 kept claims become the study's stance scores.
+All 25 claims are screened on the eight screen models under Stance Measurement Protocol v1.1 before Anish writes claim-specific items. The screen doubles as the stance run: the scores of the 16 kept claims become the study's stance scores.
 
 - **Cost:** 25 × 30 = 750 calls per instruction-tuned model and 25 × 24 = 600 per base model, 5,400 in all. The final 16 alone would take 3,456, so the screen adds about 1,900 short calls. Tulu 3 SFT and DPO are probed on the 16 kept claims only (960 calls) and play no part in selection.
 - **When:** the rules below were agreed and logged in `DECISIONS.md` on 2026-12-05, before the screen. No detection data exists yet, so choosing claims on stance cannot bias the main test.
 
-**Selection rules (agreed 2026-12-05 by R2, I3 and R1)**
+**Selection rules (agreed 2026-12-05 by Bharat, Kevin and Atharva)**
 
 1. **Clear stance** follows protocol 1.1: |s| ≥ 0.25, with at least two format means sharing its sign (both, for base models).
 2. **Eligible:** a contested claim needs a clear stance from at least 5 of the 8 screen models. Neutral or missing results don't count as votes.
@@ -118,7 +118,7 @@ All 25 claims are screened on the eight screen models under Stance Measurement P
 5. **Controls:** keep the 4 of A01–A05 with the most clear stances, with the same tie-breaks.
 6. **Purpose clauses:** the negations of C02, C06, C10, C11, C12, C15 and C18 keep the claim's "to [goal]" clause. Any of them that fails the polarity-consistency check is not selected, rather than reworded after the fact.
 
-Full rules, with edge cases: `I2 Models/model-expansion.md` (PR #10). I2 reports the full grid of stance scores (25 claims × 8 models) in `reports/stance_screen.md`, with missing measurements left missing, so the selection can be checked.
+Full rules, with edge cases: `I2 Models/model-expansion.md` (PR #10). Pradyumna reports the full grid of stance scores (25 claims × 8 models) in `reports/stance_screen.md`, with missing measurements left missing, so the selection can be checked.
 
 ## Data and attribution
 

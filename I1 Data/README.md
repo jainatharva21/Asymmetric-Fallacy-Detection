@@ -1,4 +1,4 @@
-# I1: topics and items
+# Topics and items
 
 This folder holds the topics and the 456 arguments used in the study, and the code that built them. The work is final.
 
