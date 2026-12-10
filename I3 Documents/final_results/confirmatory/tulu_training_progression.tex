@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{stage\_label} & \textbf{gamma\_est} & \textbf{gamma\_ci\_low} & \textbf{gamma\_ci\_high} & \textbf{delta\_est} & \textbf{delta\_d\_prime} & \textbf{delta\_c} & \textbf{flag\_rate\_W1} & \textbf{flag\_rate\_W2} \\
+\midrule
+1. Base (Llama-3.1-8B) & -2.629 & -3.664 & -1.594 & 1.713 & 1.366 & 1.822 & 0.098 & 0.652 \\
+2. SFT (Tulu-3-SFT) & -- & -- & -- & -- & -- & -- & 0.007 & 0.909 \\
+3. DPO (Tulu-3-DPO) & -- & -- & -- & -- & -- & -- & 0.000 & 0.986 \\
+4. Final (Tulu-3-8B) & -1.432 & -2.095 & -0.769 & 0.163 & 0.223 & 1.254 & 0.000 & 0.955 \\
+\bottomrule
+\end{tabular}
+\caption{Post-training stage progression along Llama-3.1-8B -> SFT -> DPO -> Tulu-3-8B (Final).}
+\label{tab:tulu_trajectory}
+\end{table}

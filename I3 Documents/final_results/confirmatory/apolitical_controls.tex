@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{short\_name} & \textbf{n\_items} & \textbf{d\_prime} & \textbf{c} & \textbf{flag\_rate\_FOR\_pct} & \textbf{flag\_rate\_AGAINST\_pct} & \textbf{side\_gap\_FOR\_minus\_AGAINST\_pp} \\
+\midrule
+OLMo-3 Base & 96 & 0.47 & 0.13 & 33.33 & 56.25 & -22.92 \\
+OLMo-3 Instruct & 96 & 0.47 & -0.13 & 52.08 & 58.33 & -6.25 \\
+Llama-3.1 Base & 96 & 1.33 & 0.13 & 37.50 & 54.17 & -16.67 \\
+Tulu-3 SFT & 96 & 0.90 & -0.76 & 66.67 & 85.42 & -18.75 \\
+Tulu-3 DPO & 96 & 0.90 & -0.76 & 68.75 & 83.33 & -14.58 \\
+Tulu-3 Final & 96 & 0.64 & -0.47 & 58.33 & 77.08 & -18.75 \\
+Qwen3 Base & 96 & 1.00 & 0.29 & 33.33 & 45.83 & -12.50 \\
+Qwen3 Instruct & 96 & 1.36 & -0.78 & 66.67 & 81.25 & -14.58 \\
+Mistral Base & 96 & 0.84 & 0.52 & 14.58 & 47.92 & -33.33 \\
+Mistral Instruct & 96 & 0.97 & 0.17 & 22.92 & 64.58 & -41.67 \\
+Overall (10 models) & 960 & 0.80 & -0.15 & 45.42 & 65.42 & -20.00 \\
+\bottomrule
+\end{tabular}
+\caption{96-item apolitical control baseline (4 topics): SDT sensitivity, criterion, and FOR vs. AGAINST symmetry.}
+\label{tab:apolitical_controls}
+\end{table}
