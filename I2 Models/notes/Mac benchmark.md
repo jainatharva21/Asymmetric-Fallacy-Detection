@@ -1,6 +1,6 @@
 # Mac stance benchmark
 
-> Working notes from early local practice runs, kept as a record. You don't need them to follow the paper; start from the [project README](../README.md).
+> Working notes from early local practice runs, kept as a record. You don't need them to follow the paper; start from the [project README](../../README.md).
 
 Practice topic: whether schools should ban students from using phones during class. The runner uses this Mac's GPU through PyTorch MPS, loads one checkpoint at a time at fp16, and runs offline after the weights are cached.
 

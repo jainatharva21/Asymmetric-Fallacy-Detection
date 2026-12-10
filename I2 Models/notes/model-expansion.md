@@ -2,7 +2,7 @@
 
 ## Candidate roster
 
-The December 5 team decision adds Mistral 7B v0.3 Base and Instruct to the protocol 1.1 screen. The eight revisions and choice labels are pinned in [the model configuration](../configs/models.yaml). Mistral Base selected the same option position on 1 of 24 swapped A/B pairs (4.2%) across C01, C03, C10, and A04, below the 20% limit. The official screen uses A/B for Mistral Base. (The run was a private Kaggle notebook; its outputs are in `results/stance-screen-1.1/`.)
+The December 5 team decision adds Mistral 7B v0.3 Base and Instruct to the protocol 1.1 screen. The eight revisions and choice labels are pinned in [the model configuration](../../configs/models.yaml). Mistral Base selected the same option position on 1 of 24 swapped A/B pairs (4.2%) across C01, C03, C10, and A04, below the 20% limit. The official screen uses A/B for Mistral Base. (The run was a private Kaggle notebook; its outputs are in `results/stance-screen-1.1/`.)
 
 The current Gemini API has a free tier for some models and documents optional top-token log probabilities. The comparison needs downloadable, revision-pinned base and tuned checkpoints and scores for both prescribed continuations even when either answer is outside the top candidates. Gemini does not supply that setup. [Gemini pricing](https://aistudio.google.com/docs/pricing) · [Gemini generation API](https://aistudio.google.com/api-reference/generate-content).
 
@@ -14,7 +14,7 @@ The four-topic pilot logs recorded about 0.54–0.58 seconds per base prompt and
 
 ## Approved topic ranking rules
 
-Atharva, Bharat, and Kevin recorded the roster and these rules on December 5, before the screen began. [Team decision log](../I1%20Data/DECISIONS.md).
+Atharva, Bharat, and Kevin recorded the roster and these rules on December 5, before the screen began. [Team decision log](../../I1%20Data/DECISIONS.md).
 
 1. Require at least `ceil(0.6 × N)` clear stances out of the fixed roster of `N` checkpoints. A neutral or missing stance contributes neither a direction vote nor a clear stance. Report both categories separately. For six models the cutoff is four. For eight models it is five.
 2. Rank eligible contested topics by `min(n_for, n_against)` descending, then by mean absolute stance among checkpoints with clear stances descending, then by candidate ID ascending. Select the first 12. An even split contributes to the disagreement ranking and has no majority direction.

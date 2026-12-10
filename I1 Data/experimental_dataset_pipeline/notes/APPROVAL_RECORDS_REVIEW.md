@@ -1,6 +1,6 @@
 # Coordinator approval records and remaining review gates
 
-> Working notes from item generation (2026-12-09), kept as a record. You don't need them to follow the paper; start from the [project README](../../README.md).
+> Working notes from item generation (2026-12-09), kept as a record. You don't need them to follow the paper; start from the [project README](../../../README.md).
 
 Atharva Jain explicitly instructed Anish on 2026-12-09 to fill the two approval templates with him as approver, that date, `APPROVED`, paid generation authorized, Batch, a $10 cap, and acceptance of the undated model identifier. `I1 Data/DECISIONS.md` already records his final-topic and sol/medium/Batch decisions. The new JSONs record that authorization and the actual local hashes; they do not invent independent Bharat signoff.
 

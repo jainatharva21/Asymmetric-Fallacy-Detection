@@ -36,8 +36,10 @@ A full run goes `prepare` → drafting → `import-responses` (cells) → `prepa
 
 ## More detail
 
-- [`OPENAI_API_INTEGRATION.md`](OPENAI_API_INTEGRATION.md): the drafting adapter and its safeguards
-- [`BATCH_OPTIMIZATION_REVIEW.md`](BATCH_OPTIMIZATION_REVIEW.md): Batch API setup, cost cap and secret scanning
-- [`APPROVAL_RECORDS_REVIEW.md`](APPROVAL_RECORDS_REVIEW.md): how the approval records were checked
+The long-form reviews are in [`notes/`](notes/).
+
+- [`OPENAI_API_INTEGRATION.md`](notes/OPENAI_API_INTEGRATION.md): the drafting adapter and its safeguards
+- [`BATCH_OPTIMIZATION_REVIEW.md`](notes/BATCH_OPTIMIZATION_REVIEW.md): Batch API setup, cost cap and secret scanning
+- [`APPROVAL_RECORDS_REVIEW.md`](notes/APPROVAL_RECORDS_REVIEW.md): how the approval records were checked
 - [`repository_audit.md`](repository_audit.md): dated audit of the branches and reviews behind the pipeline
 - `*_report.json`: machine-readable validation and readiness reports
