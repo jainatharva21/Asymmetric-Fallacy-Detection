@@ -2,7 +2,17 @@
 
 Do language models call an argument fallacious more readily when it argues against their own stance? We measure each model's stance on contested claims, ask it to judge matched fallacious and valid arguments on both sides, and use signal detection theory to separate skill ($d'$) from threshold ($c$).
 
-**Result:** all 8 models with stance data flag arguments against their stance far more often. The threshold shift is $\gamma = -1.72$ (95% CI $[-1.91, -1.54]$), or flag rates 44 to 48 points higher on opposing arguments; skill drops a little too ($\delta = 0.43$, $[0.10, 0.77]$).
+## Results
+
+We tested 8 open models (OLMo 3, Llama 3.1 / Tulu 3, Qwen3 and Mistral, each in a base and an instruction-tuned version) on 455 arguments covering 12 contested topics and 4 neutral control topics.
+
+![Skill and threshold on arguments a model agrees with versus opposes](analysis/final_results/figures/fig_sdt_dumbbell_by_model.png)
+
+Every model is quicker to call an argument fallacious when it argues against the model's own stance. In the figure, the threshold $c$ (right) drops for every model on opposing arguments. Overall the threshold shift is $\gamma = -1.72$ (95% CI $[-1.91, -1.54]$), which means opposing arguments get flagged 44 to 48 percentage points more often, whether or not they actually contain a fallacy.
+
+Skill $d'$ (left) also drops a little on opposing arguments ($\delta = 0.43$, $[0.10, 0.77]$), so models are both stricter with the other side and slightly worse at telling a flawed argument from a sound one.
+
+The gap grows with how strongly a model holds its view, from 35 points for weak stances to 51 for strong ones. It holds for all six fallacy types, and it is far larger than the shift caused by rewording an argument. The full tables are in [`analysis/final_results/`](analysis/final_results/).
 
 ## Where things are
 
@@ -17,16 +27,6 @@ Do language models call an argument fallacious more readily when it argues again
 | [`configs/`](configs/) | Pinned model checkpoints ([`models.yaml`](configs/models.yaml)) |
 
 The `I1`/`I2`/`R2` prefixes were team roles. The folders keep those names because the approval records hash each file under its path.
-
-## Paper to file
-
-| In the paper | Source |
-|---|---|
-| Models table | [`configs/models.yaml`](configs/models.yaml) |
-| Method and appendix figures | [`analysis/report_figures/`](analysis/report_figures/) |
-| Detection results ($d'$, $c$) | [`analysis/main_run/inputs/paired_scores.csv`](analysis/main_run/inputs/paired_scores.csv) |
-| Congruence results ($\gamma$, $\delta$) and figures | [`analysis/final_results/`](analysis/final_results/) |
-| Topics and coder agreement (appendix) | [`final_topics.csv`](I1%20Data/data/final_topics.csv), [`I3 Documents/`](I3%20Documents/) |
 
 ## Reproducing
 
