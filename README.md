@@ -30,10 +30,20 @@ The `I1`/`I2`/`R2` prefixes were team roles. The folders keep those names becaus
 
 ## Reproducing
 
-The model runs used Kaggle GPUs; see [`I2 Models/`](I2%20Models/). Everything after that runs from this repository:
+The model runs used Kaggle GPUs (see [`I2 Models/`](I2%20Models/)). The analysis and figures run from the saved scores in this repository.
 
-1. `pip install -r requirements.txt` (the analysis also needs R with `lme4`).
-2. Open [`analysis/Asymmetric_Fallacy_Detection.ipynb`](analysis/Asymmetric_Fallacy_Detection.ipynb) in Colab and run all cells.
-3. Run [`analysis/report_figures/report_figures.ipynb`](analysis/report_figures/report_figures.ipynb) for the method and appendix figures.
+To set up locally:
+
+```bash
+git clone https://github.com/jainatharva21/Asymmetric-Fallacy-Detection.git
+cd Asymmetric-Fallacy-Detection
+pip install -r requirements.txt
+Rscript -e 'install.packages(c("lme4", "blme"), repos = "https://cloud.r-project.org")'
+```
+
+The two notebooks are set up for Colab and clone the repository themselves, so the easiest way is to open them there and choose **Runtime → Run all**:
+
+- Analysis and results: [open in Colab](https://colab.research.google.com/github/jainatharva21/Asymmetric-Fallacy-Detection/blob/main/analysis/Asymmetric_Fallacy_Detection.ipynb) (writes to `analysis/final_results/`)
+- Method and appendix figures: [open in Colab](https://colab.research.google.com/github/jainatharva21/Asymmetric-Fallacy-Detection/blob/main/analysis/report_figures/report_figures.ipynb)
 
 Item `EXP01_0122` is excluded from all analyses (garbled text). Raw ConvinceQA data and API keys are not in the repository.
