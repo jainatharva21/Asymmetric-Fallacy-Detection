@@ -12,7 +12,7 @@ This folder holds the topics and the 456 arguments used in the study, and the co
 | [`DECISIONS.md`](DECISIONS.md) | Dated log of every team decision |
 | [`scripts/`](scripts/) | Checks on the candidate list and the source audit |
 
-The items used in the main run are in [`I3 Documents/Main Run Analysis/inputs/items.csv`](../I3%20Documents/Main%20Run%20Analysis/inputs/items.csv).
+The items used in the main run are in [`analysis/main_run/inputs/items.csv`](../analysis/main_run/inputs/items.csv).
 
 ## Source data
 
