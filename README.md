@@ -6,14 +6,14 @@ CS 546 final project, University of Illinois Urbana-Champaign: Atharva Jain (R1)
 
 ## Main result
 
-All 8 models with stance data flag arguments against their own stance far more often. The threshold shift is $\gamma = -1.72$ (95% CI $[-1.91, -1.54]$): flag rates are 44 to 48 percentage points higher on opposing arguments. Skill also drops a little ($\delta = 0.43$, $[0.10, 0.77]$). Full tables are in [`I3 Documents/final_results/confirmatory/`](I3%20Documents/final_results/confirmatory/).
+All 8 models with stance data flag arguments against their own stance far more often. The threshold shift is $\gamma = -1.72$ (95% CI $[-1.91, -1.54]$), which means flag rates 44 to 48 percentage points higher on opposing arguments. Skill drops a little too ($\delta = 0.43$, $[0.10, 0.77]$). The full tables are in [`I3 Documents/final_results/confirmatory/`](I3%20Documents/final_results/confirmatory/).
 
 ## How the project fits together
 
 ```
 1. Design        R2 Documents/            codebook, stance protocol, prompt pack
-2. Topics        I1 Data/data/            25 candidate claims from ConvinceQA
-3. Stance        I2 Models/run_stance.py  stance screen on 8 models
+2. Topics        I1 Data/data/            25 candidate claims from ConvinceQA (4 more added during the screen)
+3. Stance        I2 Models/run_stance.py  stance screen on 8 models, 29 topics
                  results/stance-screen-1.1/, reports/stance_screen.md
 4. Selection     I1 Data/data/final_topics.csv   12 contested + 4 control topics
 5. Items         I1 Data/experimental_dataset_pipeline/   456 arguments drafted and checked
@@ -27,7 +27,7 @@ All 8 models with stance data flag arguments against their own stance far more o
 
 ## What the folder names mean
 
-The top-level folders are named after the team role that owned them. Files stay at these paths because the approval records in `I1 Data/data/*_APPROVAL.json` store a SHA-256 hash for each file under its path; moving files would break those records and the tests that check them.
+Each top-level folder is named after the team role that owned it. We kept these names because the approval records in `I1 Data/data/*_APPROVAL.json` store a SHA-256 hash of each file under its current path, and the tests check those hashes. Moving a file would break both.
 
 | Folder | Owner | What is in it |
 |---|---|---|
@@ -59,15 +59,15 @@ The top-level folders are named after the team role that owned them. Files stay 
 
 ## Reproducing the results
 
-The model runs need GPUs and were done on Kaggle (two T4s). Everything after them runs on a laptop from files in this repository.
+The model runs need GPUs, so we ran them on Kaggle with two T4s. Everything after that works from the files in this repository and needs no GPU.
 
-**Analysis and results figures.** Open [`I3 Documents/Power Sim/Asymmetric_Fallacy_Detection.ipynb`](I3%20Documents/Power%20Sim/Asymmetric_Fallacy_Detection.ipynb) in Colab and run all cells. It reads `I3 Documents/Main Run Analysis/inputs/` and writes `I3 Documents/final_results/`. The mixed models use R's `lme4` through the notebook.
+To redo the analysis and the results figures, open [`I3 Documents/Power Sim/Asymmetric_Fallacy_Detection.ipynb`](I3%20Documents/Power%20Sim/Asymmetric_Fallacy_Detection.ipynb) in Colab and run all cells. It reads `I3 Documents/Main Run Analysis/inputs/` and writes to `I3 Documents/final_results/`. The mixed models are fit with R's `lme4`, called from Python through `rpy2`.
 
-**Report figures.** Run [`results/report-figures/report_figures.ipynb`](results/report-figures/report_figures.ipynb) (Kaggle or Colab; it clones this repository).
+The method and appendix figures come from [`results/report-figures/report_figures.ipynb`](results/report-figures/report_figures.ipynb), which clones this repository and runs on Kaggle or Colab.
 
-**Model runs.** See [`I2 Models/README.md`](I2%20Models/README.md). Checkpoints and revisions are pinned in `configs/models.yaml`, and the prompts in `R2 Documents/prompt-pack/frozen_prompts.json`.
+For the model runs themselves, see [`I2 Models/README.md`](I2%20Models/README.md). The checkpoints and their revisions are pinned in `configs/models.yaml`, and the prompts are in `R2 Documents/prompt-pack/frozen_prompts.json`.
 
-**Checks.** From the repository root:
+To run the tests and checks, start from the repository root:
 
 ```sh
 # item-generation pipeline and pilot tests (166 tests)
