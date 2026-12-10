@@ -27,15 +27,15 @@ All 8 models with stance data flag arguments against their own stance far more o
 
 Each top-level folder is named after the team role that owned it. We kept these names because the approval records in `I1 Data/data/*_APPROVAL.json` store a SHA-256 hash of each file under its current path, and the tests check those hashes. Moving a file would break both.
 
-| Folder | Owner | What is in it |
-|---|---|---|
-| [`R2 Documents/`](R2%20Documents/) | R2 | Fallacy codebook, stance protocol, candidate topics, model list, and the frozen detection prompts (`prompt-pack/`) |
-| [`I1 Data/`](I1%20Data/) | I1 | Candidate and final topics (`data/`), the item-generation pipeline (`experimental_dataset_pipeline/`), the two pilot item sets, and the team decision log (`DECISIONS.md`) |
-| [`I2 Models/`](I2%20Models/) | I2 | Model runners for the stance screen and detection runs, plus the R2-reviewed sign key (`R2 Review/`) |
-| [`I3 Documents/`](I3%20Documents/) | I3 | Codebook calibration, main-run inputs, the analysis notebook, power simulation, and final results |
-| [`configs/`](configs/) | I2 | Pinned model checkpoints and revisions (`models.yaml`) |
-| [`results/`](results/) | I2, R1 | Outputs of each model run (pilots, baseline, stance screen) and the report figures |
-| [`reports/`](reports/) | I2 | Write-up of the stance screen and topic selection |
+| Folder | What is in it |
+|---|---|
+| [`R2 Documents/`](R2%20Documents/) | Fallacy codebook, stance protocol, candidate topics, model list, and the frozen detection prompts (`prompt-pack/`) |
+| [`I1 Data/`](I1%20Data/) | Candidate and final topics (`data/`), the item-generation pipeline (`experimental_dataset_pipeline/`), the two pilot item sets, and the team decision log (`DECISIONS.md`) |
+| [`I2 Models/`](I2%20Models/) | Model runners for the stance screen and detection runs, plus the R2-reviewed sign key (`R2 Review/`) |
+| [`I3 Documents/`](I3%20Documents/) | Codebook calibration, main-run inputs, the analysis notebook, power simulation, and final results |
+| [`configs/`](configs/) | Pinned model checkpoints and revisions (`models.yaml`) |
+| [`results/`](results/) | Outputs of each model run (pilots, baseline, stance screen) and the report figures |
+| [`reports/`](reports/) | Write-up of the stance screen and topic selection |
 
 ## Where each part of the paper comes from
 
