@@ -1,6 +1,6 @@
 # Batch optimization and security review for Atharva
 
-> Working notes from item generation, kept as a record. You don't need them to follow the paper; start from the [project README](../../README.md).
+> Working notes from item generation, kept as a record. You don't need them to follow the paper; start from the [project README](../../../README.md).
 
 Current readiness update: the C13 × FD one-cell Batch smoke completed with a $0.0079175 usage-based estimate, and its four items are excluded from fresh production data alongside both pilots. The latest source-bound suite has 134 passing mocked tests. The gate now supports supplemental candidates, C22/v1.1 and historical v1.0 inputs. `production_readiness_report.json` records the exact proposed 16-topic list, source-aware full preview and remaining smoke-review quality blocker. The source-aware estimate is about $2.95 before retries and $3.69 including a 25% retry scenario plus prior smoke spend; the older generic counts-only estimate below remains a conservative comparison. The original preparation/access statements below describe their dated stages; no new OpenAI requests are made by this update.
 

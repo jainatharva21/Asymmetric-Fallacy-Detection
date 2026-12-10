@@ -1,6 +1,6 @@
 # Stance screen decisions for Bharat
 
-> Working notes from early model selection, kept as a record. You don't need them to follow the paper; start from the [project README](../README.md). The blank pre-review sign key it mentions has been removed; Bharat's reviewed version is [`R2 Review/candidate_sign_key_v1.csv`](R2%20Review/candidate_sign_key_v1.csv).
+> Working notes from early model selection, kept as a record. You don't need them to follow the paper; start from the [project README](../../README.md). The blank pre-review sign key it mentions has been removed; Bharat's reviewed version is [`R2 Review/candidate_sign_key_v1.csv`](../R2%20Review/candidate_sign_key_v1.csv).
 
 Pradyumna has tested these candidate checkpoints locally at fp16 on the Mac. The four-model list is the proposed replacement for the earlier shortlist.
 

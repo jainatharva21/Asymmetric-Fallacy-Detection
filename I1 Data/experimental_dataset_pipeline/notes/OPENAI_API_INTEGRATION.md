@@ -1,6 +1,6 @@
 # OpenAI drafting integration — proposed, not authorized to run
 
-> Working notes from item generation, kept as a record. You don't need them to follow the paper; start from the [project README](../../README.md).
+> Working notes from item generation, kept as a record. You don't need them to follow the paper; start from the [project README](../../../README.md).
 
 **Latest extension:** [Batch optimization/security review](BATCH_OPTIMIZATION_REVIEW.md). OpenAI use and final-topic selection are approved as reported by Anish; both topic and model approval records now pass their gates; the four smoke semantic reviews remain pending. The current implementation keeps `gpt-6.2-sol`/medium, Batch processing, a $10 cap and security scanning, and passes 134 unpaid tests. The source-aware 456-slot preview estimates about $2.95 Batch, or $3.69 including a 25% retry scenario and prior smoke usage. See `production_readiness_report.json`. The older counts-only report and Standard-adapter estimates below are historical comparisons; the paid Standard command is not a fallback for a Batch-approved configuration.
 

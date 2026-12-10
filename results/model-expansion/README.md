@@ -16,7 +16,7 @@ Seven candidates answered eight examples in both prompt wordings. The question w
 | Falcon3 7B base | 107 s | 7.07 GiB | 97.5% |
 | Falcon3 7B Instruct | 114 s | 6.99 GiB | 100.0% |
 
-Answer mass is the probability the model puts on " Yes" and " No" combined. Mistral 7B was added to the study; [`I2 Models/model-expansion.md`](../../I2%20Models/model-expansion.md) explains the choice.
+Answer mass is the probability the model puts on " Yes" and " No" combined. Mistral 7B was added to the study; [`I2 Models/model-expansion.md`](../../I2%20Models/notes/model-expansion.md) explains the choice.
 
 ## 2. Why the study uses a paired-wording score
 

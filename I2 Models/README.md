@@ -48,4 +48,4 @@ python 'I2 Models/run_kaggle.py' fallacy \
 
 The item CSV needs only `item_id` and `text`; labels never go to the GPU machine. The fallacy runner writes one row per model, item and wording, with the Yes and No log probabilities used for the paired score. Qwen Base and OLMo Base use `1`/`2` instead of `A`/`B` for forced-choice labels, which cut their same-position bias (see [`results/pilot-numeric-labels/`](../results/pilot-numeric-labels/)).
 
-Notes from earlier stages: [`model-expansion.md`](model-expansion.md) (why Mistral 7B was added and other candidates were not), [`R2 handoff.md`](R2%20handoff.md), and the Mac notes (`Mac benchmark.md`, `Mac model shortlist.md`) from local practice runs.
+Notes from earlier stages are in [`notes/`](notes/): why Mistral 7B was added to the roster ([`model-expansion.md`](notes/model-expansion.md)), the handoff to Bharat, and benchmarks from early practice runs on a Mac.
