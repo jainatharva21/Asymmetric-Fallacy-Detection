@@ -1,0 +1,68 @@
+{
+  "source_commit": "64c7adeadd7a371b5782005ed46e279674ffd2f5",
+  "item_count": 456,
+  "items_sha256": "2e25572b8af0197adeb31ee12247d9bc38d5626402283e5953bedaa9e4563091",
+  "prompt_pack_sha256": "f053376eedd301431ed56bf5411fa84bd9713c28b3d8596928c2bdc8d188b662",
+  "models": {
+    "allenai/Olmo-3-1025-7B": {
+      "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+      "exit_code": 0,
+      "rows": 912,
+      "complete": true
+    },
+    "allenai/Olmo-3-7B-Instruct": {
+      "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+      "exit_code": 0,
+      "rows": 912,
+      "complete": true
+    },
+    "meta-llama/Llama-3.1-8B": {
+      "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+      "exit_code": 0,
+      "rows": 912,
+      "complete": true
+    },
+    "allenai/Llama-3.1-Tulu-3-8B": {
+      "revision": "666943798adbde0b1aff34626007e26986a3c107",
+      "exit_code": 0,
+      "rows": 912,
+      "complete": true
+    },
+    "Qwen/Qwen3-8B-Base": {
+      "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+      "exit_code": 0,
+      "rows": 912,
+      "complete": true
+    },
+    "Qwen/Qwen3-8B": {
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "exit_code": 0,
+      "rows": 912,
+      "complete": true
+    },
+    "mistralai/Mistral-7B-v0.3": {
+      "revision": "caa1feb0e54d415e2df31207e5f4e273e33509b1",
+      "exit_code": 0,
+      "rows": 912,
+      "complete": true
+    },
+    "mistralai/Mistral-7B-Instruct-v0.3": {
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "exit_code": 0,
+      "rows": 912,
+      "complete": true
+    },
+    "allenai/Llama-3.1-Tulu-3-8B-SFT": {
+      "revision": "f2a0b46b0cfda21003c6141b1ff837b7e165524d",
+      "exit_code": 0,
+      "rows": 912,
+      "complete": true
+    },
+    "allenai/Llama-3.1-Tulu-3-8B-DPO": {
+      "revision": "a7beb67e33ffd01cc87ac3b46cadc1000985b8db",
+      "exit_code": 0,
+      "rows": 912,
+      "complete": true
+    }
+  }
+}
