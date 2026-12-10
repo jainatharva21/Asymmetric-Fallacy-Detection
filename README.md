@@ -2,8 +2,6 @@
 
 Do language models call an argument fallacious more readily when it argues against their own stance? We measure each model's stance on contested claims, ask it to judge matched fallacious and valid arguments on both sides, and use signal detection theory to separate skill ($d'$) from threshold ($c$).
 
-CS 546 final project, University of Illinois Urbana-Champaign: Atharva Jain (R1), Bharat Sharma (R2), Anish Chauhan (I1), Pradyumna Wagholikar (I2), Kevin Cai (I3).
-
 ## Main result
 
 All 8 models with stance data flag arguments against their own stance far more often. The threshold shift is $\gamma = -1.72$ (95% CI $[-1.91, -1.54]$), which means flag rates 44 to 48 percentage points higher on opposing arguments. Skill drops a little too ($\delta = 0.43$, $[0.10, 0.77]$). The full tables are in [`I3 Documents/final_results/confirmatory/`](I3%20Documents/final_results/confirmatory/).
