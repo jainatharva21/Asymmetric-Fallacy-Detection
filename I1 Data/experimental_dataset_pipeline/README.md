@@ -20,7 +20,7 @@ That gives 228 fallacious and 228 valid items, and 228 FOR and 228 AGAINST. The 
 - No item repeats a pilot or smoke-test text, checked by exact and near-duplicate matching.
 - IDs, pair links, paraphrase allocation and drafting provenance (model, settings, request and response hashes) are recorded.
 
-Two coders then labelled every item blind to its intended label, 274 items each with 92 in common. The result of that check is in [`I3 Documents/Main Run Analysis/inputs/`](../../I3%20Documents/Main%20Run%20Analysis/inputs/).
+Two coders then labelled every item blind to its intended label, 274 items each with 92 in common. The result of that check is in [`analysis/main_run/inputs/`](../../analysis/main_run/inputs/).
 
 ## Running it
 

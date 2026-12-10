@@ -4,7 +4,7 @@ A feasibility pilot written before the main item set, to check that the matched-
 
 ## Result
 
-Qwen3 8B and OLMo 3 7B Instruct were less sensitive on these items than on the 86 textbook baseline items ($d'$ 2.54 to 1.75 and 1.67 to 0.85). That confirmed the design is harder than textbook examples; see the pilot figure in [`results/report-figures/`](../../results/report-figures/). One blind review matched the intended presence and type labels on all 24 items. The weak FD and AFA items were revised in [v0.2](../experimental_pilot_24_v02/).
+Qwen3 8B and OLMo 3 7B Instruct were less sensitive on these items than on the 86 textbook baseline items ($d'$ 2.54 to 1.75 and 1.67 to 0.85). That confirmed the design is harder than textbook examples; see the pilot figure in [`analysis/report_figures/`](../../analysis/report_figures/). One blind review matched the intended presence and type labels on all 24 items. The weak FD and AFA items were revised in [v0.2](../experimental_pilot_24_v02/).
 
 ## Files
 

@@ -4,7 +4,7 @@ Scripts that run the models for the stance screen and the fallacy-detection runs
 
 Where the outputs are:
 - **Stance screen** (protocol 1.1, 8 models, 29 topics): [`results/stance-screen-1.1/`](../results/stance-screen-1.1/), written up in [`reports/stance_screen.md`](../reports/stance_screen.md)
-- **Main detection run** (456 items, 10 checkpoints): [`I3 Documents/Main Run Analysis/`](../I3%20Documents/Main%20Run%20Analysis/)
+- **Main detection run** (456 items, 10 checkpoints): [`analysis/main_run/`](../analysis/main_run/)
 
 ## Scripts
 
