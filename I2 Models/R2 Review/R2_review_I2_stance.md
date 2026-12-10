@@ -1,5 +1,7 @@
 # R2 review: I2 stance runner and screen plan
 
+> Working notes from R2's 2026-11-25 review of the stance runner, kept as a record. You don't need them to follow the paper; start from the [project README](../../README.md).
+
 **Date** 2026-11-25 · **By** R2 · **Reviews** `run_stance.py`, `summarize_stance.py`, `assemble_screen.py`, `README.md`, `R2 handoff.md`, Mac shortlist and benchmark · **Checked against** I1's handoff of 2026-11-24 · **Returns** `candidate_sign_key_v1.csv`
 
 The runner follows Stance Measurement Protocol v1 closely. The ten templates, AB and FB, the probe IDs, both scoring rules, the 0.5 answer-mass flag, the half-valid format-mean rule, the clear-stance rule and the decoding settings all match, and the export columns are exactly I1's stance-screen template. Four things need to change before the 25-claim screen: refusal handling in the reply parser, a CUDA path so larger models can run on Colab or Kaggle, a frozen model list, and the base templates.

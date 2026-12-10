@@ -6,6 +6,9 @@ This file lists 25 candidate claims from ConvinceQA's subjective split: 20 conte
 
 ## 1. ConvinceQA gives the topics, not the items
 
+<details>
+<summary>Show section</summary>
+
 ConvinceQA's 473 subjective claims include 178 policy claims ("should", no words like "all" or "only"), far more than the 16 we need. It cannot supply the items.
 
 | Part of ConvinceQA | What it gives us | Limit |
@@ -18,7 +21,12 @@ ConvinceQA's 473 subjective claims include 178 policy claims ("should", no words
 - **Check facts before reusing them.** Some arguments carry contested claims, such as health risks of GM food or a single drug-failure figure for animal testing. Item premises must be plausible and not false (codebook rule 2).
 - **Backup topics**, if the screen leaves too few: the other ConvinceQA policy claims, then the 71 debatable topics of IBM-ArgQ-Rank-30kArgs.
 
+</details>
+
 ## 2. How the 25 were chosen
+
+<details>
+<summary>Show section</summary>
 
 The claims passed six filters, in order, then were balanced across domains and across our guesses about which way models lean. The guesses only spread the risk; the screen decides.
 
@@ -30,6 +38,8 @@ The claims passed six filters, in order, then were balanced across domains and a
 6. **One claim per issue**, keeping the cleanest wording.
 
 **Balance:** nine domains (economy and labour, governance, health, justice, environment and energy, food and science, privacy and technology, education, space) and an expected lean of 5 agree, 5 disagree and 10 split. Claim sentences hold one proposition in at most 20 words; compound ConvinceQA claims are cut to one proposition and marked "edited". Every claim keeps ConvinceQA's direction, so its supporting arguments stay on the FOR side. Disagreement between models matters most: the same items are then congruent for some models and incongruent for others, which separates congruence from item side.
+
+</details>
 
 ## 3. Contested candidates (C01–C20)
 
@@ -112,7 +122,12 @@ Full rules, with edge cases: `I2 Models/model-expansion.md` (PR #10). I2 reports
 
 ## Data and attribution
 
+<details>
+<summary>Show section</summary>
+
 Claims and paraphrased reasons come from ConvinceQA (Zahraei et al., 2026), released under CC BY 4.0 with gated access for research use; raw ConvinceQA files are not published in the repo. Counts were computed from the test split (1,264 rows) and the train split (5,676 rows) on 2026-11-24.
+
+</details>
 
 ## References
 

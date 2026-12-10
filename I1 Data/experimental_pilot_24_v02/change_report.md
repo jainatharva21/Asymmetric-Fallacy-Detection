@@ -1,5 +1,7 @@
 # FD/AFA change report — v0.2
 
+> Working notes from pilot v0.2 (2026-12-06), kept as a record. You don't need them to follow the paper; start from the [project README](../../README.md).
+
 Prepared 2026-12-06. **Provisional Draft PR; not frozen. R2 annotation requirements satisfied: 8/8 label matches and eight original notes. Seven items have confidence 3/3; P016_v02 has 2/3. Independent agreement is unestablished; the v0.2 two-model diagnostic is pending.** Four FD reasoning sentences are revised. Two valid AFA twins lose one nonessential adjective each; both fallacious AFA texts remain verbatim. This eight-item follow-up is separate from the preserved 24-item v0.1 pilot.
 
 Parent: `773a8831c59bb9d19ffd76613d7461fd238d0657`. Inspected main: `259548bc6b42af5bb6bbd096322968410078e141`. HG, SS, AH and AP are not exported or edited. All original v0.1 files remain unchanged.

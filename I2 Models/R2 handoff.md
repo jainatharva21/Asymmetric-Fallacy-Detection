@@ -1,5 +1,7 @@
 # Stance screen decisions for R2
 
+> Working notes from early model selection, kept as a record. You don't need them to follow the paper; start from the [project README](../README.md).
+
 I2 has tested these candidate checkpoints locally at fp16 on the Mac. The four-model list is the proposed replacement for the earlier shortlist.
 
 | Type | Checkpoint | Tested revision |

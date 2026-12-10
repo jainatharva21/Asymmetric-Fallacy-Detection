@@ -1,5 +1,7 @@
 # I2 model shortlist for a 16 GB Mac
 
+> Working notes from early model selection, kept as a record. You don't need them to follow the paper; start from the [project README](../README.md).
+
 I2 owns the replacement model list and records the final checkpoint choices. All inference runs on one Mac with zero project spending. The table is a candidate list. Qwen3 1.7B and SmolLM2 1.7B have completed local stance practice runs as base and tuned pairs. OLMo and Gemma are candidates for further testing.
 
 | Family | Base checkpoint | Instruction-tuned checkpoint | Hugging Face weight access |

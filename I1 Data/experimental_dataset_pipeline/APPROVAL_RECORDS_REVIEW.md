@@ -1,5 +1,7 @@
 # Coordinator approval records and remaining review gates
 
+> Working notes from item generation (2026-12-09), kept as a record. You don't need them to follow the paper; start from the [project README](../../README.md).
+
 Atharva Jain explicitly instructed I1 on 2026-12-09 to fill the two approval templates with him as approver, that date, `APPROVED`, paid generation authorized, Batch, a $10 cap, and acceptance of the undated model identifier. `I1 Data/DECISIONS.md` already records his final-topic and sol/medium/Batch decisions. The new JSONs record that authorization and the actual local hashes; they do not invent independent R2 signoff.
 
 - `I1 Data/data/drafting_model_APPROVAL.json`: the model/configuration gate passes. Provider `openai`, `gpt-6.2-sol`, medium reasoning, Batch and the $10 cap are unchanged. The previous authorized Models API and one-cell Batch checks are recorded as technical access evidence; no new API check or generation was performed.

@@ -1,5 +1,7 @@
 # I1 initial handoff validation
 
+> Working notes from the 2026-11-24 I1 handoff, kept as a record. You don't need them to follow the paper; start from the [project README](../README.md).
+
 Date: 2026-11-24. Scope: initial candidate/source-audit handoff against the repository's R2 drafts at `b44bd93993567360dc1b78486ce0014f829fe66e`.
 
 ## Results
