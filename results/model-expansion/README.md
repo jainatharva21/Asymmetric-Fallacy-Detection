@@ -1,6 +1,6 @@
 # Model candidate checks and the paired-wording score
 
-This run did two things on Kaggle (two T4s, fp16; [private run](https://www.kaggle.com/code/pradyumnawagholikar/afd-model-expansion?scriptVersionId=377888590)).
+This run did two things on Kaggle (two T4s, fp16, in a private notebook).
 
 ## 1. Smoke tests of candidate models
 
