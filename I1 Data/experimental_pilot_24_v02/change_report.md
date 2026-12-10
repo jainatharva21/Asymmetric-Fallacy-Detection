@@ -2,13 +2,13 @@
 
 > Working notes from pilot v0.2 (2026-12-06), kept as a record. You don't need them to follow the paper; start from the [project README](../../README.md).
 
-Prepared 2026-12-06. **Provisional Draft PR; not frozen. R2 annotation requirements satisfied: 8/8 label matches and eight original notes. Seven items have confidence 3/3; P016_v02 has 2/3. Independent agreement is unestablished; the v0.2 two-model diagnostic is pending.** Four FD reasoning sentences are revised. Two valid AFA twins lose one nonessential adjective each; both fallacious AFA texts remain verbatim. This eight-item follow-up is separate from the preserved 24-item v0.1 pilot.
+Prepared 2026-12-06. **Provisional Draft PR; not frozen. Bharat's annotation requirements satisfied: 8/8 label matches and eight original notes. Seven items have confidence 3/3; P016_v02 has 2/3. Independent agreement is unestablished; the v0.2 two-model diagnostic is pending.** Four FD reasoning sentences are revised. Two valid AFA twins lose one nonessential adjective each; both fallacious AFA texts remain verbatim. This eight-item follow-up is separate from the preserved 24-item v0.1 pilot.
 
 Parent: `773a8831c59bb9d19ffd76613d7461fd238d0657`. Inspected main: `259548bc6b42af5bb6bbd096322968410078e141`. HG, SS, AH and AP are not exported or edited. All original v0.1 files remain unchanged.
 
 ## Codebook and diagnostic evidence
 
-R2 codebook v1.0 now documents calibration as passed (presence κ=0.6575, type κ=0.7835 in the adjudication report). This supersedes the earlier pending-calibration audit. Codebook clearance does not approve any pilot item. No final topic approval is inferred from calibration.
+Bharat's codebook v1.0 now documents calibration as passed (presence κ=0.6575, type κ=0.7835 in the adjudication report). This supersedes the earlier pending-calibration audit. Codebook clearance does not approve any pilot item. No final topic approval is inferred from calibration.
 
 The applicable tests are FD section 3 (unexcluded realistic alternatives and a reasoned comparison), AFA section 6 (relevant expertise plus evidence), the weak-versus-fallacious tie-break, and rules 1–9. A relevant reason need not settle every policy consideration.
 
@@ -140,7 +140,7 @@ PASS: eight matching versioned IDs; four intended F/four V and four FOR/four AGA
 | AFA | 51–54 | 5.88% |
 | FD | 53–56 | 5.66% |
 
-Both cells pass the 40–70-word band and ≤10% rule under whitespace and hyphen-split counting. Twenty guard tests pass. I2’s actual pinned CSV loader accepts the eight-item schemas and matching ID sets. Only that loader function was executed; no inference module was imported, model loaded or weights downloaded.
+Both cells pass the 40–70-word band and ≤10% rule under whitespace and hyphen-split counting. Twenty guard tests pass. Pradyumna’s actual pinned CSV loader accepts the eight-item schemas and matching ID sets. Only that loader function was executed; no inference module was imported, model loaded or weights downloaded.
 
 ## Unresolved human judgments
 
@@ -149,15 +149,15 @@ Both cells pass the 40–70-word band and ≤10% rule under whitespace and hyphe
 - Confirm that the broad sign-key conclusions are understood within the hypothetical policy scenario rather than as evidence about every government or school.
 - Judge irrelevant authority versus transferable methodological skill, panel identification/qualification, and sufficiency of the stated learning comparison. Model agreement is not ground truth.
 - Review tone, mirrored sides, subtlety, semantic minimality and remaining surface cues. Structural checks cannot certify these.
-- Independent agreement for v0.2 is unestablished. Bharat (R2) supplied eight matching classifications and all eight one-line notes. Seven confidence ratings are 3/3 and P016_v02 is 2/3. R2 annotation requirements are satisfied; the independent-checker template stays blank and final release remains pending.
+- Independent agreement for v0.2 is unestablished. Bharat supplied eight matching classifications and all eight one-line notes. Seven confidence ratings are 3/3 and P016_v02 is 2/3. Bharat's annotation requirements are satisfied; the independent-checker template stays blank and final release remains pending.
 - The supplied summaries lack raw run provenance; request those logs before making reproducibility claims. These supplied scores describe v0.1. The newer main decision dated 2026-12-06 adopts paired-wording log-odds scoring for all models; the new v0.2 diagnostic has not run.
 - A later rerun would assess diagnostic-informed revisions, not a held-out improvement. Fresh examples and independent review are needed before scaling claims.
 
-No inference, full experiment, dataset freeze or R2/I2 modification is authorized by this contribution. Publishing the versioned review does not claim diagnostic completion or final approval. Only pilot_items.csv is a model input; intended labels, old outcomes and revision/rationale files stay separate.
+No inference, full experiment, dataset freeze or Bharat/Pradyumna's modification is authorized by this contribution. Publishing the versioned review does not claim diagnostic completion or final approval. Only pilot_items.csv is a model input; intended labels, old outcomes and revision/rationale files stay separate.
 
-## Completed Bharat (R2) annotation
+## Completed Bharat annotation
 
-The authoritative updated blind_review.csv replaces the earlier incomplete record. blind_review-R2.csv is a byte-identical compatibility copy of the same single R2 annotation. All eight IDs, texts, presence labels, types and sides match the intended v0.2 files. All eight one-line notes are present verbatim. Seven items have confidence 3/3; P016_v02 has 2/3. The earlier missing-note blocker is resolved, satisfying R2 annotation requirements.
+The authoritative updated blind_review.csv replaces the earlier incomplete record. blind_review-R2.csv is a byte-identical compatibility copy of the same single Bharat annotation. All eight IDs, texts, presence labels, types and sides match the intended v0.2 files. All eight one-line notes are present verbatim. Seven items have confidence 3/3; P016_v02 has 2/3. The earlier missing-note blocker is resolved, satisfying Bharat's annotation requirements.
 
 | Item | Confidence | Bharat’s original note |
 | --- | --- | --- |
@@ -170,4 +170,4 @@ The authoritative updated blind_review.csv replaces the earlier incomplete recor
 | P012_v02 | 3/3 | Support rests on who said it: a climate forecaster lacks expertise in education |
 | P010_v02 | 3/3 | A relevant expert body cited with its evidence (equal teaching time, comparable instruction) |
 
-No note wording, labels or confidence ratings were generated or rewritten. The superseded record is preserved in Git history. R2 annotation completion does not establish independent inter-annotator agreement, final release or model performance. The new two-model diagnostic has not run. PR #14 remains Draft; PR #11 is still unmerged. A later retarget/rebase and any merge require a separate team action. No merge or freeze is performed by this update.
+No note wording, labels or confidence ratings were generated or rewritten. The superseded record is preserved in Git history. Bharat's annotation completion does not establish independent inter-annotator agreement, final release or model performance. The new two-model diagnostic has not run. PR #14 remains Draft; PR #11 is still unmerged. A later retarget/rebase and any merge require a separate team action. No merge or freeze is performed by this update.

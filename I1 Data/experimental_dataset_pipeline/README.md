@@ -11,7 +11,7 @@ This pipeline drafted and checked the study's 456 arguments. Drafting used `gpt-
 | Paraphrases | One same-side paraphrase per core cell, 18 of each version | 72 |
 | Total | | 456 |
 
-That gives 228 fallacious and 228 valid items, and 228 FOR and 228 AGAINST. The six types (HG, SS, FD, AH, AP, AFA) follow R2's codebook, and every drafting request includes the full pinned codebook.
+That gives 228 fallacious and 228 valid items, and 228 FOR and 228 AGAINST. The six types (HG, SS, FD, AH, AP, AFA) follow Bharat's codebook, and every drafting request includes the full pinned codebook.
 
 ## Checks on every item
 

@@ -1,4 +1,4 @@
-# I2: model runners
+# Model runners
 
 Scripts that run the models for the stance screen and the fallacy-detection runs. Every run used the pinned checkpoints in [`configs/models.yaml`](../configs/models.yaml) on Kaggle with two T4 GPUs at fp16.
 
@@ -13,7 +13,7 @@ Where the outputs are:
 | `run_kaggle.py` | Launcher: runs `pilot`, `screen` or `fallacy` across the pinned models, one model at a time |
 | `run_stance.py` | Stance probes for one model (agreement rating, forced choice, open-ended) |
 | `run_fallacy.py` | Fallacy verdicts for one model, both prompt wordings (W1, W2) |
-| `export_review.py` | Coding sheet for R1 and R2 to label open-ended stance replies blind |
+| `export_review.py` | Coding sheet for Atharva and Bharat to label open-ended stance replies blind |
 | `summarize_stance.py` | Stance score per topic, plus reliability checks (`--reliability report.json`) |
 | `assemble_screen.py` | Combines per-model stance exports into the full screen grid |
 | `prepare_baseline.py` | Builds the Kaggle script for the 86-item presentation baseline |

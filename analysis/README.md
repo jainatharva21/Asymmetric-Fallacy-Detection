@@ -1,6 +1,6 @@
 # Analysis
 
-Everything from the main-run scores to the paper's results. The analysis was owned by I3; the report figures by R1.
+Everything from the main-run scores to the paper's results. The analysis was owned by Kevin; the report figures by Atharva.
 
 | Path | What it is |
 |---|---|

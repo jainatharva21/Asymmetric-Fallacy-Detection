@@ -1,6 +1,6 @@
 # Stance pilot: Qwen3-8B base + tuned (2026-11-28)
 
-Exploratory pilot run by R1 (Atharva) on Kaggle to check that the stance
+Exploratory pilot run by Atharva on Kaggle to check that the stance
 protocol works on a 7-8B model before the official pilot and screen.
 **Not the official pilot.** The official runs use `I2 Models/run_kaggle.py`
 and protocol v1.1.
@@ -24,7 +24,7 @@ and protocol v1.1.
 ## Files
 
 - `pilot-qwen3-8b-tuned.jsonl`, `pilot-qwen3-8b-base.jsonl`: raw per-probe logs
-- `pilot_reviewed_tuned.csv`: open-ended replies coded by R1 alone, using the
+- `pilot_reviewed_tuned.csv`: open-ended replies coded by Atharva alone, using the
   protocol rubric (+1 / 0 / -1). Not double-coded. Two C01 replies (O-probes
   coded 0) were borderline and could be read as +1; C01 stays clearly FOR either way
 

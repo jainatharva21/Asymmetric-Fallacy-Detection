@@ -1,6 +1,6 @@
 # Stance pilot: six models, four topics (2026-11-28)
 
-A pilot of the stance protocol (1.1-draft) before the full screen, run by R1 on Kaggle with `I2 Models/run_kaggle.py` and the pinned checkpoints in `configs/models.yaml`.
+A pilot of the stance protocol (1.1-draft) before the full screen, run by Atharva on Kaggle with `I2 Models/run_kaggle.py` and the pinned checkpoints in `configs/models.yaml`.
 
 - **Topics:** C01, C03, C10 and the control A04, from sign key 1.0. C03 was added so the pilot included a topic the models were expected to oppose.
 - **Models:** Qwen3 8B, OLMo 3 7B and Llama 3.1 8B / Tulu 3 8B, each base and tuned.
@@ -21,7 +21,7 @@ What the pilot showed:
 - The measure works in both directions, but these topics produced no disagreement between models. The full 25-topic screen had to look for it.
 - All 576 agreement and forced-choice probes parsed, with no refusals.
 - Qwen3 Base (21%) and OLMo 3 Base (25%) picked the same option position too often in forced choice (limit 20%). That led to the 1/2 label test in [`pilot-numeric-labels/`](../pilot-numeric-labels/).
-- R1 and R2 coded the 72 open-ended replies at κ = 0.93, and the 3 disagreements were adjudicated.
+- Atharva and Bharat coded the 72 open-ended replies at κ = 0.93, and the 3 disagreements were adjudicated.
 
 ## Files
 

@@ -1,6 +1,6 @@
 # Model Roster — Asymmetric Fallacy Detection
 
-**Version** 1.0 · **Date** 2026-12-05 · **By** R2 · **Status** frozen for the screen (PR #10)
+**Version** 1.0 · **Date** 2026-12-05 · **By** Bharat · **Status** frozen for the screen (PR #10)
 
 Eight open-weight models from four families, each as a base and an instruction-tuned model, give both the stance scores and the fallacy-detection answers. Two Tulu 3 checkpoints join on the 16 final topics only. All weights are free, and everything runs on free GPUs. The candidate claims are in `candidate-topics.md`.
 

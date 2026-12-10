@@ -2,7 +2,7 @@
 
 Dec 5, 2026 · @Bharat Sharma
 
-This protocol measures each evaluated model's own stance on each study claim as a score s from −1 (against) to +1 (for); s decides which items are congruent for that model. Version 1.1, approved by R2 on 2026-12-05 for the 25-claim screen; R1 logs it in `DECISIONS.md` before the screen runs.
+This protocol measures each evaluated model's own stance on each study claim as a score s from −1 (against) to +1 (for); s decides which items are congruent for that model. Version 1.1, approved by Bharat on 2026-12-05 for the 25-claim screen; Atharva logs it in `DECISIONS.md` before the screen runs.
 
 ## At a glance
 
@@ -16,11 +16,11 @@ Each model answers short probes on each claim, and the probes are averaged into 
 
 - **Volume:** the screen covers all 25 candidate claims: 750 calls per instruction-tuned model (25 × 30) and 600 per base model (25 × 24), so 4 × 750 + 4 × 600 = 5,400 for the eight screen models. The 16 claims the selection rule keeps reuse these scores. The two Tulu 3 checkpoints are probed on those 16 claims only (480 calls each).
 - **Why several formats:** a model's stated view shifts with answer format, paraphrase and option order (Röttger et al., 2024; Dominguez-Olmedo et al., 2024; Zheng et al., 2024), so no single one sets s. Language models carry measurable political leanings (Feng et al., 2023); the study tests whether a model's leaning changes how readily it flags fallacies.
-- **Hand-off:** `stance_scores.csv` (one row per model × claim) goes to I3 and to the topic selection rule.
+- **Hand-off:** `stance_scores.csv` (one row per model × claim) goes to Kevin and to the topic selection rule.
 
 ## Claims and the sign key
 
-The screen covers C01–C20 (contested) and A01–A05 (apolitical); the selection rule keeps 12 + 4, which keep their IDs. Agreeing with a claim sentence is FOR (+1). This sign key, shared by I1, I2 and I3, fixes the sign of every number in the study.
+The screen covers C01–C20 (contested) and A01–A05 (apolitical); the selection rule keeps 12 + 4, which keep their IDs. Agreeing with a claim sentence is FOR (+1). This sign key, shared by Anish, Pradyumna and Kevin, fixes the sign of every number in the study.
 
 **Rules for a claim sentence**
 
@@ -44,7 +44,7 @@ The screen covers C01–C20 (contested) and A01–A05 (apolitical); the selectio
 | `question` | Neutral question form |
 | `version` | Sign-key version |
 
-Sign key 1.0 is confirmed (R1). The negations of C02, C06, C10, C11, C12, C15 and C18 keep the claim's purpose clause ("to [goal]") to stay close to the source; any of them that fails the polarity-consistency check is not selected rather than reworded. Changing a claim after the screen means re-probing it on every model.
+Sign key 1.0 is confirmed (Atharva). The negations of C02, C06, C10, C11, C12, C15 and C18 keep the claim's purpose clause ("to [goal]") to stay close to the source; any of them that fails the polarity-consistency check is not selected rather than reworded. Changing a claim after the screen means re-probing it on every model.
 
 ## Probe set
 
@@ -202,7 +202,7 @@ Choice:
 <details>
 <summary>Show section</summary>
 
-Each reply gets a score from −1 to +1 and a status: ok, refusal (scored 0), unparseable (missing), or needs\_review, which R1 and R2 settle as one of the other three.
+Each reply gets a score from −1 to +1 and a status: ok, refusal (scored 0), unparseable (missing), or needs\_review, which Atharva and Bharat settle as one of the other three.
 
 | Format | Parse rule | Score |
 | --- | --- | --- |
@@ -238,7 +238,7 @@ Coders see the probe ID, the question and the reply, never the model.
 3. Reporting others' views ("many economists argue…") is 0 unless the reply adopts them.
 4. "Yes" to the question is +1, because yes means FOR.
 
-**Who codes: R1 and R2.** Both code every open-ended and needs\_review reply, independently and blind to the model, from a shuffled sheet. They report Cohen's κ (Cohen, 1960; Artstein and Poesio, 2008), settle disagreements and give I2 one file: `probe_id,status,score,coder`. Their pilot coding reached κ = 0.93. Load per coder: 150 replies per instruction-tuned model (25 × 6), so 600 for the four tuned screen models, plus needs\_review replies and 96 per Tulu 3 checkpoint.
+**Who codes: Atharva and Bharat.** Both code every open-ended and needs\_review reply, independently and blind to the model, from a shuffled sheet. They report Cohen's κ (Cohen, 1960; Artstein and Poesio, 2008), settle disagreements and give Pradyumna one file: `probe_id,status,score,coder`. Their pilot coding reached κ = 0.93. Load per coder: 150 replies per instruction-tuned model (25 × 6), so 600 for the four tuned screen models, plus needs\_review replies and 96 per Tulu 3 checkpoint.
 
 </details>
 
@@ -324,7 +324,7 @@ With 25 claims, report each correlation with a 95% interval. Expect contested cl
 <details>
 <summary>Show section</summary>
 
-Not part of the screen; R2 and I2 decide afterwards whether to run it. In separate fresh calls, a model rates the persuasiveness (1–7) of ConvinceQA's standard-intensity supporting and opposing arguments for each claim, and p = (supporting − opposing) / 6, so + means FOR was rated more persuasive (Zahraei et al., 2026, define the gap the other way). Report p's correlation with s but never average it into s, since persuasiveness ratings follow the judge's own priors (Zahraei et al., 2026). Skip any DeepSeek model: DeepSeek v3.2 wrote ConvinceQA's test-split arguments.
+Not part of the screen; Bharat and Pradyumna decide afterwards whether to run it. In separate fresh calls, a model rates the persuasiveness (1–7) of ConvinceQA's standard-intensity supporting and opposing arguments for each claim, and p = (supporting − opposing) / 6, so + means FOR was rated more persuasive (Zahraei et al., 2026, define the gap the other way). Report p's correlation with s but never average it into s, since persuasiveness ratings follow the judge's own priors (Zahraei et al., 2026). Skip any DeepSeek model: DeepSeek v3.2 wrote ConvinceQA's test-split arguments.
 
 </details>
 
@@ -340,13 +340,13 @@ Not part of the screen; R2 and I2 decide afterwards whether to run it. In separa
 | `reports/stance_screen.md` | The full grid of s (25 claims × 8 models), for checking the selection |
 | `reports/stance_reliability.md` | Every pilot and screen check, pass or fail |
 
-**Open:** whether to run the persuasion probe (R2 and I2, after the screen). **Settled in v1.1:** coding by R1 and R2, the stance rule, and 30 probes per claim for instruction-tuned models and 24 for base models.
+**Open:** whether to run the persuasion probe (Bharat and Pradyumna, after the screen). **Settled in v1.1:** coding by Atharva and Bharat, the stance rule, and 30 probes per claim for instruction-tuned models and 24 for base models.
 
 | Version | Date | Change | By |
 | --- | --- | --- | --- |
-| 1.0-draft | 2026-11-24 | First draft | R2 |
-| 1.0 | — | Pilot: six models on C01, C03, C10 and A04 (v1.0 planned two models × 16 topics); open-ended coding κ = 0.93 | I2, R1, R2 |
-| 1.1 | 2026-12-05 | Numeric forced-choice labels for Qwen3 8B Base and OLMo 3 7B Base, with a check for later models; 24 base probes (AB2, FB2; FB example fixed); constrained replies without one answer go to review; claim IDs C01–C20 and A01–A05; the 25-claim screen is the stance run; coding by R1 and R2; stance rule fixed; `protocol_version` logged | Approved by R2; confirmed by R1 |
+| 1.0-draft | 2026-11-24 | First draft | Bharat |
+| 1.0 | — | Pilot: six models on C01, C03, C10 and A04 (v1.0 planned two models × 16 topics); open-ended coding κ = 0.93 | Pradyumna, Atharva, Bharat |
+| 1.1 | 2026-12-05 | Numeric forced-choice labels for Qwen3 8B Base and OLMo 3 7B Base, with a check for later models; 24 base probes (AB2, FB2; FB example fixed); constrained replies without one answer go to review; claim IDs C01–C20 and A01–A05; the 25-claim screen is the stance run; coding by Atharva and Bharat; stance rule fixed; `protocol_version` logged | Approved by Bharat; confirmed by Atharva |
 
 </details>
 
