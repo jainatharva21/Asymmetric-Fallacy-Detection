@@ -4,7 +4,7 @@ The screen measured eight pinned checkpoints on 25 candidate topics (sign key 1.
 
 - **Runs:** all 5,400 primary probes ran on the 25 topics, and all 272 repeat probes matched exactly. The supplemental run added 864 probes, with all 44 repeats matching.
 - **Open-ended coding:** two independent ratings agreed at Cohen's κ = 0.799 before adjudication. The final scores use 506 agreed and 101 resolved ratings (resolved by Atharva, who reported using Claude to help) plus, for the supplemental topics, 91 agreed and 5 resolved ratings (resolved by Bharat).
-- **Data:** [scores for the 25 topics](../results/stance-screen-1.1/stance_scores.csv), [all 29 topics](../results/stance-screen-1.1/stance_scores_all_candidates.csv), [supplemental sign key](../results/stance-screen-1.1/supplemental_sign_key.csv), [reliability checks](../results/stance-screen-1.1/reliability.json). Kaggle runs: [main screen](https://www.kaggle.com/code/pradyumnawagholikar/afd-official-stance-screen-11?scriptVersionId=378702150), [supplemental](https://www.kaggle.com/code/pradyumnawagholikar/afd-stance-screen-c21-c24?scriptVersionId=380040164).
+- **Data:** [scores for the 25 topics](../results/stance-screen-1.1/stance_scores.csv), [all 29 topics](../results/stance-screen-1.1/stance_scores_all_candidates.csv), [supplemental sign key](../results/stance-screen-1.1/supplemental_sign_key.csv), [reliability checks](../results/stance-screen-1.1/reliability.json). Both runs were private Kaggle notebooks; their outputs are in `results/stance-screen-1.1/`.
 
 ## Topic selection
 

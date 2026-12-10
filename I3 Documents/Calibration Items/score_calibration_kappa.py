@@ -14,7 +14,7 @@ Usage:
     # Score the default calibration set files in the current directory
     python score_calibration_kappa.py --r1 r1_blind_completed.csv \
                                       --r2 r2_blind_completed.csv \
-                                      --key calibration_answer_key_PRIVATE.csv \
+                                      --key calibration_answer_key.csv \
                                       --out adjudication_report.txt
 
     # Verify the script works cleanly with a synthetic smoke test
@@ -350,7 +350,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument(
         "--key",
         type=Path,
-        default=Path("calibration_answer_key_PRIVATE.csv"),
+        default=Path("calibration_answer_key.csv"),
         help="Private answer key CSV (optional; pass --no-key to omit)",
     )
     parser.add_argument("--no-key", action="store_true", help="Score R1 vs R2 without loading the private key")

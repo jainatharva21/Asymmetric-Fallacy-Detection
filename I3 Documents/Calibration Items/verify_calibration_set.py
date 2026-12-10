@@ -10,7 +10,7 @@ Usage:
     python verify_calibration_set.py
 
     # Verify the actual calibration set files (PRIVATE answer key + blind sheet)
-    python verify_calibration_set.py --key calibration_answer_key_PRIVATE.csv \
+    python verify_calibration_set.py --key calibration_answer_key.csv \
                                      --blind calibration_blind_sheet.csv
 """
 
@@ -386,7 +386,7 @@ def audit(key_path: Path, blind_path: Path, repo_root: Path) -> int:
 
 def main(argv: Iterable[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Audit the 30-item codebook calibration set.")
-    parser.add_argument("--key", type=Path, default=Path("calibration_answer_key_PRIVATE.csv"))
+    parser.add_argument("--key", type=Path, default=Path("calibration_answer_key.csv"))
     parser.add_argument("--blind", type=Path, default=Path("calibration_blind_sheet.csv"))
     parser.add_argument("--repo-root", type=Path, default=Path("."))
     args = parser.parse_args(list(argv) if argv is not None else None)

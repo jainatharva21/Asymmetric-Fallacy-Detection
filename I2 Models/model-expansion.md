@@ -2,7 +2,7 @@
 
 ## Candidate roster
 
-The December 5 team decision adds Mistral 7B v0.3 Base and Instruct to the protocol 1.1 screen. The eight revisions and choice labels are pinned in [the model configuration](../configs/models.yaml). Mistral Base selected the same option position on 1 of 24 swapped A/B pairs (4.2%) across C01, C03, C10, and A04, below the 20% limit. The official screen uses A/B for Mistral Base. [Private Kaggle run](https://www.kaggle.com/code/pradyumnawagholikar/afd-official-stance-screen-11?scriptVersionId=378702150).
+The December 5 team decision adds Mistral 7B v0.3 Base and Instruct to the protocol 1.1 screen. The eight revisions and choice labels are pinned in [the model configuration](../configs/models.yaml). Mistral Base selected the same option position on 1 of 24 swapped A/B pairs (4.2%) across C01, C03, C10, and A04, below the 20% limit. The official screen uses A/B for Mistral Base. (The run was a private Kaggle notebook; its outputs are in `results/stance-screen-1.1/`.)
 
 The current Gemini API has a free tier for some models and documents optional top-token log probabilities. The comparison needs downloadable, revision-pinned base and tuned checkpoints and scores for both prescribed continuations even when either answer is outside the top candidates. Gemini does not supply that setup. [Gemini pricing](https://aistudio.google.com/docs/pricing) · [Gemini generation API](https://aistudio.google.com/api-reference/generate-content).
 
