@@ -8,9 +8,9 @@ We tested 8 open models (OLMo 3, Llama 3.1 / Tulu 3, Qwen3 and Mistral, each in 
 
 ![Skill and threshold on arguments a model agrees with versus opposes](analysis/final_results/figures/fig_sdt_dumbbell_by_model.png)
 
-Every model is quicker to call an argument fallacious when it argues against the model's own stance. In the figure, the threshold $c$ (right) drops for every model on opposing arguments. Overall the threshold shift is $\gamma = -1.72$ (95% CI $[-1.91, -1.54]$), which means opposing arguments get flagged 44 to 48 percentage points more often, whether or not they actually contain a fallacy.
+Every model is quicker to call an argument fallacious when it argues against the model's own stance. In the figure, the threshold $c$ (right) drops for every model on opposing arguments. Overall the threshold shift is $\gamma = -1.72$ (95% CI $[-1.91, -1.54]$). Opposing arguments get flagged 42 percentage points more often on average, whether or not they actually contain a fallacy.
 
-Skill $d'$ (left) also drops a little on opposing arguments ($\delta = 0.43$, $[0.10, 0.77]$), so models are both stricter with the other side and slightly worse at telling a flawed argument from a sound one.
+Skill $d'$ (left) also drops a little on opposing arguments ($\delta = 0.43$, $[0.10, 0.77]$), but the drop is no longer reliable once the effects can differ by topic ($\delta = 0.37$, $[-0.27, 1.01]$). We therefore claim the threshold shift only.
 
 The gap grows with how strongly a model holds its view, from 35 points for weak stances to 51 for strong ones. It holds for all six fallacy types, and it is far larger than the shift caused by rewording an argument. The full tables are in [`analysis/final_results/`](analysis/final_results/).
 
@@ -45,5 +45,7 @@ The two notebooks are set up for Colab and clone the repository themselves, so t
 
 - Analysis and results: [open in Colab](https://colab.research.google.com/github/jainatharva21/Asymmetric-Fallacy-Detection/blob/main/analysis/Asymmetric_Fallacy_Detection.ipynb) (writes to `analysis/final_results/`)
 - Method and appendix figures: [open in Colab](https://colab.research.google.com/github/jainatharva21/Asymmetric-Fallacy-Detection/blob/main/analysis/report_figures/report_figures.ipynb)
+
+Two scripts cover the results the notebooks do not compute, such as the topic slopes and the same-argument comparison. Run `python analysis/srw_checks.py`, then `Rscript analysis/srw_models.R`.
 
 Item `EXP01_0122` is excluded from all analyses (garbled text). Raw ConvinceQA data and API keys are not in the repository.
