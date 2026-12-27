@@ -1,0 +1,30 @@
+Output of analysis/srw_checks.py and analysis/srw_models.R, run in Google Colab on December 26, 2026.
+
+--- srw_checks.py ---
+Gap 42.3 | topic bootstrap 95% CI [27.1 54.7] (ends move by about 0.2 with the seed)
+Gap on the controls 51.4
+Gap where the model leans for / against the claim 50.8 / 27.6
+Gap for each wording alone 28.8 / 32.8
+Gap by topic {'A01': 65.5, 'A02': 30.6, 'A03': 18.3, 'A05': 67.7, 'C01': 63.5, 'C02': 43.3, 'C03': 42.7, 'C05': 45.2, 'C08': -3.3, 'C10': 64.6, 'C12': 30.0, 'C13': 21.7, 'C15': 37.7, 'C18': 67.7, 'C19': -6.0, 'C22': 63.5}
+Topics: mean stance vs. flag rate against minus for, r = 0.92
+Clear stances in the majority direction 78 of 79
+Rewording flips 13.4% of decisions and moves the flag rate by 0.5 points
+Same argument, different models: without argument effects -36.6 [-47.6, -25.6]
+Same argument, different models: with argument effects    -4.9 [-12.2, 2.3]
+
+--- srw_models.R ---
+F = skill (d'), G = threshold shift (gamma), F:G = change in skill (delta), S = side of the claim
+
+ Intercepts only 
+    estimate    low   high     p
+F      1.680  1.393  1.967 0.000
+G     -1.722 -1.906 -1.539 0.000
+F:G    0.435  0.101  0.768 0.011
+S     -0.604 -0.772 -0.436 0.000
+
+ Topic slopes 
+    estimate    low   high     p
+F      1.879  1.561  2.198 0.000
+G     -1.635 -2.295 -0.976 0.000
+F:G    0.366 -0.276  1.007 0.264
+S     -1.000 -1.526 -0.474 0.000

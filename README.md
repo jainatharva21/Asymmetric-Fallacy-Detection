@@ -10,7 +10,7 @@ We tested 8 open models (OLMo 3, Llama 3.1 / Tulu 3, Qwen3 and Mistral, each in 
 
 Every model is quicker to call an argument fallacious when it argues against the model's own stance. In the figure, the threshold $c$ (right) drops for every model on opposing arguments. Overall the threshold shift is $\gamma = -1.72$ (95% CI $[-1.91, -1.54]$). Opposing arguments get flagged 42 percentage points more often on average, whether or not they actually contain a fallacy.
 
-Skill $d'$ (left) also drops a little on opposing arguments ($\delta = 0.43$, $[0.10, 0.77]$), but the drop is no longer reliable once the effects can differ by topic ($\delta = 0.37$, $[-0.27, 1.01]$). We therefore claim the threshold shift only.
+Skill $d'$ (left) also drops a little on opposing arguments ($\delta = 0.43$, $[0.10, 0.77]$), but the drop is no longer reliable once the effects can differ by topic ($\delta = 0.37$, $[-0.28, 1.01]$). We therefore claim the threshold shift only.
 
 The gap grows with how strongly a model holds its view, from 35 points for weak stances to 51 for strong ones. It holds for all six fallacy types, and it is far larger than the shift caused by rewording an argument. The full tables are in [`analysis/final_results/`](analysis/final_results/).
 
